@@ -13,7 +13,6 @@
   --surface: #ffffff;
   --surface-2: #f3f5f8;
   --fill: #e8edf5;
-  --shine: rgba(255, 255, 255, .55);
   --line: #e2e6ec;
   --ink: #14171d;
   --ink-2: #424852;
@@ -22,9 +21,6 @@
   --accent-text: #1B3A6B;
   --accent-ink: #ffffff;
   --accent-soft: rgba(27,58,107,.09);
-  --warn: #111111;
-  --ok: var(--accent-text);
-  --ok-soft: var(--accent-soft);
   --map-land: #F5F4F0;
   --map-water: #C5DDF5;
   --map-water-ink: #3e4248;
@@ -36,9 +32,7 @@
   --map-label: #424852;
   --shadow-1: 0 0 0 .5px rgba(0, 0, 0, .03), 0 1px 2px rgba(0, 0, 0, .03), 0 4px 14px rgba(0, 0, 0, .05);
   --shadow-2: 0 6px 24px rgba(0, 0, 0, .12);
-  --r-l: 20px;
   --r-m: 14px;
-  --r-s: 10px;
   --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", Roboto, "Malgun Gothic", sans-serif;
   --font-zh: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 }
@@ -264,8 +258,9 @@ details[open] > summary::after { transform: rotate(225deg); margin-block: 4px 0;
 .flt-t, .fl-route b { display: block; font-size: 21px; letter-spacing: -.03em; }
 .flt-row small { display: block; font-weight: 500; }
 .flt-arrow, .arrow { font-size: 20px; color: var(--accent); }
-/* On the day itself the rows behind us step back, still dark enough to read in full sun, and the one we are on is tinted. */
-.plan > .is-past { --ink: #4e5663; --ink-2: #4e5663; --accent: #4e5663; --walk: #4e5663; color: #4e5663; }
+/* On the day itself the rows behind us step back, still dark enough to read in full sun, and the one we are on is tinted.
+   A finished errand steps back the same way. */
+.plan > .is-past, .prep-done { --ink: #4e5663; --ink-2: #4e5663; --accent: #4e5663; --walk: #4e5663; color: #4e5663; }
 .is-past :is(time, .pc-meta, .chev) { color: inherit; }
 .is-past :is(.pc-badge, .plan-b) { color: inherit; background: var(--surface-2); }
 .is-past .pc-photo { opacity: .68; }
@@ -371,16 +366,10 @@ details[open] > summary::after { transform: rotate(225deg); margin-block: 4px 0;
 .mk:focus-visible .mk-hit { stroke: var(--accent); stroke-width: 2; }
 .mk-home rect { fill: var(--accent); stroke: var(--surface); stroke-width: 2.5; }
 .mk-home path { fill: none; stroke: var(--surface); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.mk-alt circle.mk-dot { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1.6; stroke-dasharray: 3 2; }
-.mk-alt .mk-num { fill: var(--ink); }
-.sd { stroke: var(--surface); stroke-width: 2; }
 .arw { fill: var(--accent); stroke: var(--surface); stroke-width: 1.2; }
 .lb { font: 700 13.5px var(--font); fill: var(--ink); paint-order: stroke; stroke: var(--map-land); stroke-width: 3.4px; stroke-linejoin: round; letter-spacing: -.01em; }
 .lb-dist { font: 600 13.5px var(--font); fill: var(--map-label); paint-order: stroke; stroke: var(--map-land); stroke-width: 3px; stroke-linejoin: round; letter-spacing: .04em; }
 .lb-water { font: 500 13.5px var(--font); fill: var(--map-water-ink); paint-order: stroke; stroke: var(--map-water); stroke-width: 3px; letter-spacing: .06em; }
-.lb-alt { font-weight: 600; fill: var(--ink-2); }
-.edge rect { fill: var(--surface); stroke: var(--line); }
-.edge text { font: 700 13.5px var(--font); fill: var(--ink); }
 .scale path { fill: none; stroke: var(--ink-2); stroke-width: 1.3; }
 .scale text { font: 600 13.5px var(--font); fill: var(--ink-2); paint-order: stroke; stroke: var(--map-land); stroke-width: 3px; }
 
@@ -452,17 +441,14 @@ dialog.mapdlg::backdrop { background: var(--bg); }
   .li-name { font-size: 16px; }
 }
 
-/* Photos fade in as they arrive and a soft sheen sweeps the empty frame meanwhile. A photo that never reports in still shows after 4s. */
+/* Photos fade in as they arrive, over their blurred preview. A photo that never reports in still shows after 4s. */
 img.ph { opacity: 0; animation: ph-show 0s 4s forwards; }
 img.ph.in, img.ph.lq { opacity: 1; animation: none; }
 img.ph.lq { background-size: cover; background-position: center; }
 @keyframes ph-show { to { opacity: 1; } }
 @media (prefers-reduced-motion: no-preference) {
   img.ph { transition: opacity .18s ease-out; }
-  .pc-photo::after, .ocard-ph::after, .gal-slide::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, transparent 30%, var(--shine) 50%, transparent 70%); transform: translateX(-100%); animation: sheen 1.5s ease-in-out infinite; }
-  @keyframes sheen { to { transform: translateX(100%); } }
 }
-.pc-photo.ld::after, .ocard-ph.ld::after, .gal-slide.ld::after, .gal-slide.pre::after { content: none; }
 
 /* Place details. Only the middle of the sheet scrolls. */
 dialog.sheet { width: min(100%, 620px); max-width: 100%; max-height: 95vh; max-height: min(95dvh, 100dvh - env(safe-area-inset-top)); padding: 0; border: 0; border-radius: 24px 24px 0 0; margin: auto auto 0; background: white; color: var(--ink); overflow: hidden; }
@@ -491,6 +477,7 @@ dialog.sheet[open] { display: flex; flex-direction: column; }
 .sh-names h3 { font-size: 24px; font-weight: 800; letter-spacing: -.04em; }
 .sh-zh, .sh-sum { font-size: 15px; font-weight: 500; color: var(--ink-2); }
 .sh-sum { margin-top: 4px; }
+.sh-about { margin-top: 13px; font-size: 16px; }
 .sh-map { display: flex; gap: 8px; margin: 13px 0; }
 .sh-map .btn { flex: 1; padding-inline: 4px; font-size: 15px; }
 .sh-map .btn-primary { flex-grow: 1.12; }
@@ -649,6 +636,8 @@ dialog.lightbox { inset: 0; border: 0; margin: 0; width: 100%; height: 100%; max
 .prep-what p + p, .prep-dl { margin-top: 5px; }
 .info, .prep-dl, .h-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 9px 12px; }
 .info dt, .prep-dl dt, .h-facts dt { color: var(--ink-2); font-weight: 650; }
+.info [lang="zh-CN"] { white-space: nowrap; }
+.offline-st { display: block; margin-top: 4px; font-size: 14.5px; font-weight: 650; color: var(--accent); }
 .hcard, .flight { border-radius: 16px; border: 1px solid var(--line); padding: 14px; }
 .hcard + .hcard, .flight + .flight { margin-top: 16px; }
 .h-top, .fl-when, .fl-meta { font-size: 14.5px; color: var(--ink-2); font-weight: 600; }
@@ -1061,7 +1050,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
 }
 </style>
 
-<div class="wrap narrow" id="herowrap">
+<div class="wrap narrow" id="herowrap" hidden>
   <header class="hero">
     <p class="eyebrow">2026년 12월 23일~28일<span class="sr-only"> </span><span class="sep" aria-hidden="true"> </span>5박 6일</p>
     <h1>광저우·선전 가족여행</h1>
@@ -1103,38 +1092,30 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       <ul class="bookings" id="bookings"></ul>
     </section>
     <section class="ref" id="errands" aria-labelledby="prep-h">
-      <div class="sec-head"><h2 id="prep-h">막내가 할 일</h2><span class="status">예약·표 순서</span></div>
+      <div class="sec-head"><h2 id="prep-h">막내가 할 일</h2><span class="status">날짜 순서</span></div>
       <ol class="prep" id="prep-list"></ol>
     </section>
     <section class="ref" id="apps" aria-labelledby="apps-h">
       <div class="sec-head"><h2 id="apps-h">앱과 돈</h2></div>
-      <dl class="info"><dt>결제</dt><dd>알리페이와 위챗페이에 해외 카드를 연결해요. 한 번에 200위안이 넘으면 수수료 3%가 붙을 수 있어요.</dd>
-        <dt>길 찾기</dt><dd>고덕 지도(高德地图)로 길을 보고 위챗 腾讯出行服务에서도 택시를 불러요.</dd>
-        <dt>오프라인</dt><dd>인터넷이 느리거나 이 페이지가 안 열리면 폰 갤러리 여행 폴더에서 바우처와 QR을 바로 봐요.</dd>
+      <dl class="info"><dt>결제</dt><dd>위챗페이와 알리페이에 해외 카드를 연결해 써요. 한 번에 200위안이 넘으면 수수료 3%가 붙을 수 있어요.</dd>
+        <dt>길 찾기</dt><dd>고덕 지도(<span lang="zh-CN">高德地图</span>)로 길을 보고 알리페이·위챗 디디(<span lang="zh-CN">滴滴</span>)나 <span lang="zh-CN">腾讯出行服务</span>로 택시를 불러요.</dd>
+        <dt>오프라인</dt><dd>인터넷이 느리거나 이 페이지가 안 열리면 폰 갤러리 여행 폴더에서 바우처와 QR을 바로 봐요.<span id="offline-status" class="offline-st" hidden></span></dd>
         <dt>여행비</dt><dd>날짜마다 ‘이날 드는 돈’을 확인해요.<br><a href="#cost">여행 경비 총액 보기</a></dd></dl>
     </section>
   </div>
 
   <div class="wrap narrow panel" id="panel-info" role="tabpanel" aria-labelledby="tab-info" hidden>
     <nav class="jump" aria-label="정보 바로가기">
-      <a href="#stay">숙소</a><a href="#sos">급할 때</a><a href="#flights">비행기</a><a href="#ids">예약 번호</a><a href="#cost">경비</a><a href="#robotaxi">로보택시</a>
+      <a href="#stay">숙소</a><a href="#ids">예약 번호</a><a href="#flights">비행기</a><a href="#sos">급할 때</a><a href="#robotaxi">로보택시</a><a href="#cost">경비</a><a href="#shop">기념품</a>
     </nav>
     <div id="stay-slot"></div>
-    <section class="ref" id="sos" aria-labelledby="sos-h">
-      <div class="sec-head"><h2 id="sos-h">급할 때</h2></div>
-      <div class="box box-sos">
-        <ul>
-          <li class="local-calls"><a href="tel:110">경찰 <b>110</b></a><a href="tel:120">구급차 <b>120</b></a>
-            <a href="tel:119">화재 <b>119</b></a><a href="tel:122">교통사고 <b>122</b></a></li>
-          <li><b>총영사관 긴급</b>24시간 당직 전화예요. 사건·사고가 나면 여기로 해요.
-            <a class="call urgent" href="tel:+86-139-2247-3457" data-icon="phone">+86-139-2247-3457</a></li>
-          <li><b>영사콜센터</b>24시간 한국어로 받아요. 병원이나 경찰서에서 말이 안 통하면 중국어 3자 통역도 해 줘요.
-            <a class="call" href="tel:+82-2-3210-0404" data-icon="phone">+82-2-3210-0404</a></li>
-          <li><b>주광저우 총영사관</b>평일 08:30~17:30에 받고, 선전도 이곳이 맡아요. <span lang="zh-CN">广州市海珠区赤岗领事馆区友邻三路18号</span>
-            <a class="call" href="tel:+86-20-2919-2999" data-icon="phone">+86-20-2919-2999</a></li>
-          <li><b>여권을 잃어버리면</b> 가까운 공안(경찰)에서 분실 증명 → 총영사관에서 여행증명서 → 출입경 관리국에서 출국 허가. 여권 사진면을 폰에 찍어 둬요</li>
-        </ul>
-      </div>
+
+    <section class="ref" id="ids" aria-labelledby="ids-h">
+      <div class="sec-head"><h2 id="ids-h">여권·예약 번호</h2><span class="status">비밀번호</span></div>
+      <p class="sec-lead">셋의 여권 번호와 항공권·예약 번호예요. 비밀번호를 한 번 넣으면 이 폰에서는 다음부터 바로 열려요. 번호를 누르면 복사돼요.</p>
+      <form class="vault-form" id="vault-form"><input type="password" id="vault-pw" autocomplete="current-password" placeholder="비밀번호" aria-label="비밀번호"><button type="submit" class="btn btn-primary">열기</button></form>
+      <p class="vault-msg" id="vault-msg" role="status"></p>
+      <div class="vault-out" id="vault-out" hidden></div>
     </section>
 
     <section class="ref" id="flights" aria-labelledby="fl-h">
@@ -1154,28 +1135,38 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
           <dt>짐</dt><dd>각자 부치는 짐 23kg 1개(세 변 합 158cm 이하)와 기내 8kg 1개(55×40×20cm)</dd>
           <dt>기내식</dt><dd>두 편 모두 나와요</dd>
           <dt>비자</dt><dd>필요 없어요. 한국 여권은 30일까지 무비자예요(2026년 12월 31일까지인 조치)</dd>
-          <dt>신고서</dt><dd>출발 전날 온라인으로 셋 다 써 둬요. <br><a href="#errands">준비 탭에서 작성 방법 보기</a></dd>
+          <dt>신고서</dt><dd>셋 다 써 뒀어요. QR은 폰 갤러리에 있어요.<br><a href="#errands">준비 탭에서 확인하기</a></dd>
           <dt>시각</dt><dd>모두 현지 시각이에요. 중국이 한국보다 1시간 느려요</dd>
         </dl>
       </div>
     </section>
 
-    <section class="ref" id="ids" aria-labelledby="ids-h">
-      <div class="sec-head"><h2 id="ids-h">여권·예약 번호</h2><span class="status">비밀번호</span></div>
-      <p class="sec-lead">셋의 여권 번호와 항공권·예약 번호예요. 비밀번호를 한 번 넣으면 이 폰에서는 다음부터 바로 열려요. 번호를 누르면 복사돼요.</p>
-      <form class="vault-form" id="vault-form"><input type="password" id="vault-pw" autocomplete="current-password" placeholder="비밀번호" aria-label="비밀번호"><button type="submit" class="btn btn-primary">열기</button></form>
-      <p class="vault-msg" id="vault-msg" role="status"></p>
-      <div class="vault-out" id="vault-out" hidden></div>
+    <section class="ref" id="sos" aria-labelledby="sos-h">
+      <div class="sec-head"><h2 id="sos-h">급할 때</h2></div>
+      <div class="box box-sos">
+        <ul>
+          <li class="local-calls"><a href="tel:110">경찰 <b>110</b></a><a href="tel:120">구급차 <b>120</b></a>
+            <a href="tel:119">화재 <b>119</b></a><a href="tel:122">교통사고 <b>122</b></a></li>
+          <li><b>총영사관 긴급</b>24시간 당직 전화예요. 사건·사고가 나면 여기로 해요.
+            <a class="call urgent" href="tel:+86-139-2247-3457" data-icon="phone">+86-139-2247-3457</a></li>
+          <li><b>영사콜센터</b>24시간 한국어로 받아요. 병원이나 경찰서에서 말이 안 통하면 중국어 3자 통역도 해 줘요.
+            <a class="call" href="tel:+82-2-3210-0404" data-icon="phone">+82-2-3210-0404</a></li>
+          <li><b>주광저우 총영사관</b>평일 08:30~17:30에 받고, 선전도 이곳이 맡아요. <span lang="zh-CN">广州市海珠区赤岗领事馆区友邻三路18号</span>
+            <a class="call" href="tel:+86-20-2919-2999" data-icon="phone">+86-20-2919-2999</a></li>
+          <li><b>여권을 잃어버리면</b> 가까운 공안(경찰)에서 분실 증명 → 총영사관에서 여행증명서 → 출입경 관리국에서 출국 허가. 여권 사진면을 폰에 찍어 둬요</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="ref" id="robotaxi" aria-labelledby="rt-h">
+      <div class="sec-head"><h2 id="rt-h">로보택시</h2><span class="status">위챗 로그인 완료</span></div>
+      <dl class="info"><dt>광저우</dt><dd>25일 14:35 하이주습지 북문에서 광저우타워 광장까지 <span lang="zh-CN">文远出行</span>(WeRide)으로 한 번 타요.</dd>
+        <dt>선전</dt><dd><span lang="zh-CN">小马智行</span>(Pony)으로 26일 두 번, 27일 세 번 타요. 27일 아침 탕천 갈 때만 일반 택시예요. 앱에서 가까운 승하차 지점을 골라요.</dd>
+        <dt>배차</dt><dd>10분 안에 차가 잡히지 않으면 일반 택시로 가요.</dd></dl>
     </section>
 
     <div id="cost-slot"></div>
 
-    <section class="ref" id="robotaxi" aria-labelledby="rt-h">
-      <div class="sec-head"><h2 id="rt-h">로보택시</h2><span class="status">위챗 로그인 완료</span></div>
-      <dl class="info"><dt>광저우</dt><dd>25일 14:35 하이주습지 북문에서 광저우타워 광장까지 文远出行(WeRide)으로 한 번 타요.</dd>
-        <dt>선전</dt><dd>小马智行(Pony)으로 26일 두 번, 27일 세 번 타요. 27일 아침 탕천 갈 때만 일반 택시예요. 앱에서 가까운 승하차 지점을 골라요.</dd>
-        <dt>배차</dt><dd>10분 안에 차가 잡히지 않으면 일반 택시로 가요.</dd></dl>
-    </section>
     <section class="ref" id="shop" aria-labelledby="shop-h">
       <div class="sec-head"><h2 id="shop-h">기념품</h2></div>
       <p>24일엔 연향루 본점에서 맛만 보고 25일 저녁 베이징루에서 과자를 골라요. 성분표 보는 법과 직원에게 보여 줄 중국어는 베이징루 안내에 있어요.</p>
@@ -1420,9 +1411,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       routeTitle: "순서",
       facts: [["체크인","13:15쯤 열림 · 14:15 마감"],["탑승","15:45 시작 · 16:15 출발"],["짐","각자 23kg 1개 + 기내 8kg"],["비행","4시간 15분 · 기내식"]],
       about: "중국남방항공은 제1터미널에서 타요. 카운터 위치는 당일 출발 안내판이나 항공사 앱에서 확인해요.",
-      route: [["12:30","엄마와 막내가 인천공항1터미널역 개찰구 앞에서 만나 3층 카운터로 가요."],["13:15","3층 CZ3062 카운터 앞에서 형과 만나 체크인·짐 부치기(마감 14:15, 세 변 합 158cm 이하)"],["13:45","4층 손수헌에서 점심"],["14:35","보안검색과 출국 심사. 스마트패스를 등록해 뒀으면 더 빨리 들어가요."],["15:15","면세구역에서 쉬다가 탑승구 위치 확인"],["15:45","탑승"]],
-      tips: ["보조배터리는 용량(Wh·mAh) 표기가 선명한 100Wh 이하만 기내로 가져가요."],
-      ops: [["체크인이 늦어지면","13:30 이후엔 14:15 마감 전에 짐부터 부쳐요.","점심은 4층 푸드엠파이어에서 20분 안에 먹어요."]]
+      route: [["12:30","엄마와 막내가 인천공항1터미널역 개찰구 앞에서 만나 3층 카운터로 가요."],["13:15","3층 CZ3062 카운터 앞에서 형과 만나 체크인·짐 부치기(마감 14:15, 세 변 합 158cm 이하)"],["13:45","4층 손수헌에서 점심"],["14:35","보안검색과 출국 심사. 스마트패스를 등록해 뒀으면 더 빨리 들어가요."],["15:15","면세구역에서 쉬다가 탑승구 위치 확인"],["15:45","탑승"]]
     },
     icnlunch: {
       name: "손수헌",
@@ -1439,10 +1428,10 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       city: "gz",
       map: "广州白云国际机场T2航站楼",
       facts: [["입국·짐 찾기","1시간 안팎 · 붐비면 더 걸려요"],["디디 타는 곳","P8 주차빌딩 2층"]],
-      story: [["광저우는 왜 '양의 도시'일까요?","옛날 광저우에 흉년이 들었을 때, 다섯 신선이 숫양 다섯 마리를 타고 내려와 벼 이삭을 나눠 주고 떠났대요. 양들은 돌이 되어 남았고요. 그래서 지금도 광저우를 '양청(羊城)', '이삭의 도시 수이청(穗城)'이라고 불러요. 사진은 웨슈 공원에 있는 오양 석상이에요. 2,200년 넘은 도시에 오신 걸 환영해요!","story-fiverams"]],
-      route: [["내리면","비행기 모드를 끄고 eSIM을 켜요. 한국 유심은 끄지 말고, 설정 → 연결 → SIM 관리자에서 모바일 데이터=eSIM · 데이터 자동 전환=끄기 · 데이터 로밍=켜기로 맞춰요."],["입국","入境(Arrivals) 표지를 따라 외국인(外国人) 줄에서 입국 심사. 여권을 내고 지문을 찍어요. 신고서를 못 썼으면 줄 앞의 안내 코드를 찍어 써요."],["짐","각자 캐리어를 찾아 초록색 无申报通道(Nothing to declare)로 나가요."],["호출","위의 '숙소 주소 보여주기'에서 중국어 이름을 복사해요. 알리페이 디디(滴滴出行)나 위챗 디디(滴滴服务)의 도착지에 붙여 넣고, 타는 곳을 P8 주차빌딩 2층(P8停车楼2F)으로 골라 불러요. 캐리어가 커서 트렁크에 안 들어갈 것 같으면 6인승(六座)으로 불러요."],["타기","승차장의 차 부르는 화면(叫号屏)에 앱에 뜬 차 번호를 넣어요. 그래야 밖에서 기다리던 차가 3분쯤 뒤 승차장으로 들어와요."]],
+      story: [["광저우는 왜 '양의 도시'일까요?","옛날 광저우에 흉년이 들었을 때, 다섯 신선이 숫양 다섯 마리를 타고 내려와 벼 이삭을 나눠 주고 떠났대요. 양들은 돌이 되어 남았고요. 그래서 지금도 광저우를 '양청(<span class=\"nowrap\" lang=\"zh-CN\">羊城</span>)', '이삭의 도시 수이청(<span class=\"nowrap\" lang=\"zh-CN\">穗城</span>)'이라고 불러요. 사진은 웨슈 공원에 있는 오양 석상이에요. 2,200년 넘은 도시에 오신 걸 환영해요!","story-fiverams"]],
+      route: [["내리면","비행기 모드를 끄고 eSIM을 켜요. 한국 유심은 끄지 말고, 설정 → 연결 → SIM 관리자에서 모바일 데이터=eSIM · 데이터 자동 전환=끄기 · 데이터 로밍=켜기로 맞춰요."],["입국","<span class=\"nowrap\" lang=\"zh-CN\">入境</span>(Arrivals) 표지를 따라 외국인(<span class=\"nowrap\" lang=\"zh-CN\">外国人</span>) 줄에서 입국 심사. 여권을 내고 지문을 찍어요. 입국신고서 QR은 폰 갤러리에 있어요. 안 열리면 줄 앞 안내 코드로 다시 써요."],["짐","각자 캐리어를 찾아 초록색 <span class=\"nowrap\" lang=\"zh-CN\">无申报通道</span>(Nothing to declare)로 나가요."],["호출","위의 '숙소 주소 보여주기'에서 중국어 이름을 복사해요. 알리페이 디디(<span class=\"nowrap\" lang=\"zh-CN\">滴滴出行</span>)나 위챗 디디(<span class=\"nowrap\" lang=\"zh-CN\">滴滴服务</span>)의 도착지에 붙여 넣고, 타는 곳을 P8 주차빌딩 2층(<span class=\"nowrap\" lang=\"zh-CN\">P8停车楼2F</span>)으로 골라 불러요. 캐리어가 커서 트렁크에 안 들어갈 것 같으면 6인승(<span class=\"nowrap\" lang=\"zh-CN\">六座</span>)으로 불러요."],["타기","승차장의 차 부르는 화면(<span class=\"nowrap\" lang=\"zh-CN\">叫号屏</span>)에 앱에 뜬 차 번호를 넣어요. 그래야 밖에서 기다리던 차가 3분쯤 뒤 승차장으로 들어와요."]],
       info: [["정식 차 확인","승차장 화면에 <span class=\"nowrap\" lang=\"zh-CN\">无效车辆</span>(무효 차량)이 뜨면 정식 디디 차가 아니에요. 취소하고 다시 불러요."],["세관","고기가 든 음식과 생과일·채소는 가져올 수 없어요."]],
-      tips: ["디디가 안 되면 도착층 택시 승강장(出租车)에서 택시를 타고, 기사님께 <button type=\"button\" class=\"linkbtn showzh\" data-place=\"hotelgz\">숙소 주소</button>를 보여 줘요.","말을 걸어오는 호객 차량은 타지 않아요."]
+      tips: ["디디가 안 되면 도착층 택시 승강장(<span class=\"nowrap\" lang=\"zh-CN\">出租车</span>)에서 택시를 타고, 기사님께 <button type=\"button\" class=\"linkbtn showzh\" data-place=\"hotelgz\">숙소 주소</button>를 보여 줘요.","말을 걸어오는 호객 차량은 타지 않아요."]
     },
     hotelgz: {
       name: "이미 호텔 베이징루 성심대성당점",
@@ -1450,11 +1439,9 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       addr: "广东广州越秀区一德路202号",
       city: "gz",
       map: "逸米酒店 圣心大教堂店",
-      facts: [["방","가족실 · 퀸 1 + 싱글 1"],["체크인","14:00부터 · 프런트 24시간"],["체크아웃","26일 12:00까지"],["예약","확정 · 12/23 18:00까지 무료 취소"]],
-      about: "성심대성당 옆에서 3박 해요. 늦은 체크인을 승인받았어요.",
-      links: [["실제 방 사진 보기(트립닷컴)","https://kr.trip.com/hotels/detail/?hotelId=116872790&checkIn=2026-12-23&checkOut=2026-12-26&adult=3&children=0&crn=1&curr=KRW"]],
-      info: [["주변","린지 죽집까지 걸어서 8분이에요."]],
-      ops: [["늦게 도착하면","22:30이 넘으면 죽집은 건너뛰고 편의점에서 야식과 아침거리를 한꺼번에 사요."]]
+      facts: [["방","가족실 · 퀸 1 + 싱글 1"],["체크인","14:00부터 · 프런트 24시간"],["체크아웃","26일 12:00까지"]],
+      about: "성심대성당 옆에서 3박 해요.",
+      links: [["실제 방 사진 보기(트립닷컴)","https://kr.trip.com/hotels/detail/?hotelId=116872790&checkIn=2026-12-23&checkOut=2026-12-26&adult=3&children=0&crn=1&curr=KRW"]]
     },
     latenight: {
       name: "린지 죽집",
@@ -1464,7 +1451,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       map: "林记粥品店 海珠南路",
       facts: [["비용","60~90위안"],["영업","07:30~새벽 01:30"]],
       eat: [["咸瘦肉粥","함수육죽","짭짤한 살코기를 넣어 뭉근하게 끓인 부드러운 광둥식 죽"],["咸煎饼","함전병","겉은 바삭하고 속은 부드러워 죽에 곁들이기 좋은 짭짤한 튀김빵"]],
-      way: "숙소 앞 이더루(一德路)를 따라 서쪽으로 가다가 하이주난루(海珠南路)에서 오른쪽으로 꺾어요",
+      way: "숙소 앞 이더루(<span class=\"nowrap\" lang=\"zh-CN\">一德路</span>)를 따라 서쪽으로 가다가 하이주난루(<span class=\"nowrap\" lang=\"zh-CN\">海珠南路</span>)에서 오른쪽으로 꺾어요",
       tips: ["늦었거나 자리가 없을 때도 숙소 근처 편의점에서 간단히 사 와요."]
     },
     panxi: {
@@ -1533,7 +1520,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       facts: [["예약 입장","09:00~13:00"],["결제","확정 완료 · 3명 30위안"],["걷기","평지, 문턱 조금"],["입장","여권 + 주문 바코드"]],
       about: "1888~1894년 광둥 72개 현의 진(陈)씨들이 함께 지은 사당 겸 서원이에요. 건물 19채가 세 줄로 이어지고, 지붕과 벽이 도자 인형·회반죽·나무·돌·벽돌 조각으로 덮여 있어요. 지금은 광둥 민간공예 박물관이에요.",
       story: [["진씨 72개 문중이 함께 지은 '연합 사당'","여기는 한 집안 사당이 아니에요. 1888년, 광둥 72개 현의 진(陈)씨 문중이 돈을 모아 6년 동안 지었어요. 과거 시험을 보러 광저우에 온 진씨 집안 젊은이들이 묵으며 공부하던 기숙 서원이기도 해서, 정식 이름도 '진씨서원(陈氏书院)'이에요.","chen-1"],["지붕 위에 사는 사람들, 찾아보세요","고개를 들어 지붕 꼭대기를 보세요. 포산 석만(石湾) 가마에서 구운 도자 인형들이 옛이야기 장면을 연기하고 있어요. 사람, 말, 누각까지 지붕 하나가 무대 하나예요. 셋이서 누가 더 재밌는 장면을 찾나 내기해 봐요.","chen-5"],["그림이 아니라 벽돌이에요","정면 양쪽 회색 벽은 그림이 아니라 벽돌을 한 장씩 깎아 붙인 벽돌 조각(砖雕)이에요. 가까이 가면 사람 얼굴 표정과 나뭇잎 결까지 보여요. 이런 솜씨 덕분에 1959년부터 이곳이 광둥민간공예박물관이 됐어요.","chen-4"]],
-      route: [["09:00","여권 원본과 위챗 주문 바코드(QR)를 보여 주고 입장. 정문: 대문에 그린 수호신 그림과 앞벽의 큰 벽돌 조각"],["09:15","가운데 축을 따라 중심 건물 취현당(聚贤堂)"],["09:30","마당 가운데서 지붕 용마루의 도자 인형(陶塑) 올려다보기"],["09:45","양옆 회랑과 전시실: 상아 조각, 자수 같은 공예품"]],
+      route: [["09:00","<b>정문</b> 여권 원본과 위챗 주문 바코드(QR)를 보여 주고 들어가요. 대문에 그린 수호신 그림과 앞벽의 벽돌 조각을 봐요."],["09:15","<b>취현당</b> 가운데 길을 따라 중심 건물로 이동"],["09:30","<b>마당</b> 지붕 용마루의 도자 인형 올려다보기"],["09:45","<b>회랑과 전시실</b> 상아 조각과 자수 감상"]],
       info: [["가족사진","정문 앞 광장 끝에서 찍으면 지붕 장식까지 셋이 한 장에 들어와요"]]
     },
     shamian: {
@@ -1579,7 +1566,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       addr: "广州市海珠区 海珠国家湿地公园北门",
       city: "gz",
       map: "海珠湿地 北门",
-      story: [["도심 한가운데 여의도 4배 습지","하이주습지는 광저우 도심 한가운데 있는 국가습지공원이에요. 넓이가 약 11㎢로 서울 여의도의 4배쯤 돼요. 도시의 물을 걸러 준다고 해서 '광저우의 콩팥'이라는 별명이 있어요.","haizhu-4"],["과일나무 둑과 물고기 연못","이곳은 원래 '과기어당(果基鱼塘)' 농사터였어요. 연못에서 물고기를 키우고, 연못 바닥 진흙을 퍼 올려 둑의 리치·용안 나무 거름으로 써요. 물고기와 과일나무가 서로 돕는 주강 삼각주의 옛 농법이에요.","haizhu-ai-1"]],
+      story: [["도심 한가운데 여의도 4배 습지","하이주습지는 광저우 도심 한가운데 있는 국가습지공원이에요. 넓이가 약 11㎢로 서울 여의도의 4배쯤 돼요. 도시의 물을 걸러 준다고 해서 '광저우의 콩팥'이라는 별명이 있어요.","haizhu-4"],["과일나무 둑과 물고기 연못","이곳은 원래 '과기어당(<span class=\"nowrap\" lang=\"zh-CN\">果基鱼塘</span>)' 농사터였어요. 연못에서 물고기를 키우고, 연못 바닥 진흙을 퍼 올려 둑의 리치·용안 나무 거름으로 써요. 물고기와 과일나무가 서로 돕는 주강 삼각주의 옛 농법이에요.","haizhu-ai-1"]],
       facts: [["입장권","무료 또는 1장 20위안 안팎"],["산책","50~60분"]],
       route: [["13:00","북문에서 입장권 확인"],["13:10","낙우송 단풍이 비치는 수로를 따라 데크 길 산책"],["14:10","호숫가에 앉아 쉬고 북문으로 돌아오기"]],
       ops: [["입장권","23일 광저우에 도착하면 위챗 습지 예매 화면(<span class=\"nowrap\" lang=\"zh-CN\">海珠湿地</span>)에서 먼저 확인해요. 안 열리면 당일 북문 매표소에서 여권을 보여 주고 사요."]]
@@ -1600,11 +1587,10 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       city: "gz",
       map: "海心桥",
       about: "광저우타워와 주장신청을 잇는 보행자 전용 아치 다리예요. 예약 없이 보안검색만 통과해 강 한가운데서 광저우타워와 도심 야경을 정면으로 봐요.",
-      story: [["'가는 허리'를 정면에서 보는 무료 다리","광저우타워는 높이 600m로, 아래와 위를 비틀어 허리를 잘록하게 만든 모양이라 '샤오만야오(小蛮腰, 가는 허리)'라는 별명이 있어요. 2021년 개통한 하이신차오는 보행자 전용 다리로, 예약 없이 누구나 무료로 건널 수 있어요.","tower-6"]],
+      story: [["'가는 허리'를 정면에서 보는 무료 다리","광저우타워는 높이 600m로, 아래와 위를 비틀어 허리를 잘록하게 만든 모양이라 '샤오만야오(<span class=\"nowrap\" lang=\"zh-CN\">小蛮腰</span>, 가는 허리)'라는 별명이 있어요. 2021년 개통한 하이신차오는 보행자 전용 다리로, 예약 없이 누구나 무료로 건널 수 있어요.","tower-6"]],
       facts: [["비용","무료 · 예약 없음"],["점등","18:30–19:00"],["개방","07:00–23:00"]],
       route: [["19:00","보안검색을 통과해 무료 진입해요."],["19:15","다리 한가운데서 불 켜진 광저우타워와 도심 야경을 찍어요."],["19:35","베이징루로 택시 이동(15분)해요."]],
-      info: [["가족사진","19:15쯤 다리 중앙에서 불 켜진 광저우타워를 뒤에 두고"]],
-      ops: [["바람이 차거나 피곤하면","하이신차오를 생략하고 혜식가에서 바로 베이징루로 가면 20:55쯤 숙소에 일찍 돌아와요."]]
+      info: [["가족사진","19:15쯤 다리 중앙에서 불 켜진 광저우타워를 뒤에 두고"]]
     },
     gzsouth: {
       name: "광저우남역 · G6029",
@@ -1623,7 +1609,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       city: "sz",
       map: "WESU微宿服务公寓 深圳大学店",
       links: [["실제 방 사진 보기(트립닷컴)","https://kr.trip.com/hotels/detail/?hotelId=114219186&checkIn=2026-12-26&checkOut=2026-12-28&adult=3&children=0&crn=1&curr=KRW"]],
-      facts: [["건물","阳光粤海花园 2F동"],["프런트","8층 821호"],["숙박","방 2개와 거실 · 조식 없음"]],
+      facts: [["건물","<span class=\"nowrap\" lang=\"zh-CN\">阳光粤海花园</span> 2F동"],["프런트","8층 821호"],["숙박","방 2개와 거실 · 조식 없음"]],
       route: [["12:20","안내 데스크에서 821호로 연락하면 직원이 내려와요. 엘리베이터는 카드가 있어야 타요."],["이어서","내려온 직원에게 짐을 맡기고 점심 먹으러 가요."],["20:00","돌아와서 체크인해요. 새벽 체크아웃도 승인받았어요."]],
       ops: [["직원에게 보여줄 중국어","您好，我们预订了微宿深圳大学店。请帮忙联系2F栋8楼821房的工作人员，下来接我们寄存行李、办理入住。","예약한 손님이에요. 짐 보관과 체크인을 위해 2F동 8층 821호 직원이 내려오도록 연락해 주세요."],["직원이 없으면","공식 위챗 <span class=\"nowrap\" lang=\"zh-CN\">微宿酒店服务公寓6</span>이나 트립닷컴 채팅으로 도착했다고 알려요. 5분간 답이 없으면 트립닷컴 고객센터에 숙소로 전화해 달라고 부탁해요."],["급할 때 연락처","숙소 전화·위챗 <a class=\"linkbtn\" href=\"tel:+8617796332383\">17796332383</a>","트립닷컴 한국어 24시간 <a class=\"linkbtn\" href=\"tel:1666-0060\">1666-0060</a>","중국에서 안 걸리면 <a class=\"linkbtn\" href=\"tel:+82-2-6917-8777\">+82-2-6917-8777</a>"]]
     },
@@ -1634,8 +1620,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       city: "sz",
       map: "小炳胜 海岸城",
       facts: [["위치","B1층 045호"],["점심","200~300위안"]],
-      eat: [["秘制黑叉烧","흑차슈","진한 양념을 입혀 윤기 나게 구운 달콤짭짤하고 부드러운 돼지고기"],["招积茄子","자오지 가지","달콤한 옷을 입혀 겉은 바삭하고 속은 부드럽게 튀긴 가지"],["澳门虾酱啫生菜","새우장 상추 뚝배기","짭조름한 새우장으로 뜨거운 뚝배기에 볶아 낸 아삭한 상추"]],
-      ops: [["번호표","점심은 11:00~15:00에 해요. 번호표는 현장에서만 줘서 도착하자마자 받아요."],["다른 식당","30분 이상 기다리면 같은 지하 1층 대용수하(<span class=\"nowrap\" lang=\"zh-CN\">大榕树下顺德菜</span>)나 서구 1층 당궁소취(<span class=\"nowrap\" lang=\"zh-CN\">唐宫小聚</span>)로 옮겨요."]]
+      eat: [["秘制黑叉烧","흑차슈","진한 양념을 입혀 윤기 나게 구운 달콤짭짤하고 부드러운 돼지고기"],["招积茄子","자오지 가지","달콤한 옷을 입혀 겉은 바삭하고 속은 부드럽게 튀긴 가지"],["澳门虾酱啫生菜","새우장 상추 뚝배기","짭조름한 새우장으로 뜨거운 뚝배기에 볶아 낸 아삭한 상추"]]
     },
     inno100: {
       name: "INNO100 글로벌 이노베이션 플래그십",
@@ -1654,7 +1639,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       addr: "深圳市南山区 深圳人才公园潮汐广场",
       city: "sz",
       map: "深圳人才公园 潮汐广场",
-      story: [["봄 죽순과 봄 누에고치","호수 건너 끝이 뾰족한 빌딩은 화룬그룹 본사 '춘순(春笋, 봄 죽순)', 그 옆 하얀 경기장은 선전만체육센터 '춘젠(春茧, 봄 누에고치)'이에요. 둘을 합쳐 '비 온 뒤 죽순처럼 솟고, 고치를 깨고 나비가 된다'는 선전의 성장 이야기를 담았대요.","story-chunsun"],["인구 30만에서 1,700만으로","선전은 1980년 경제특구가 되기 전엔 인구 30만 명쯤의 작은 바오안현이었어요. 지금은 1,700만 명이 넘는 도시예요. 인재공원은 2017년 문을 연, 중국에서 처음으로 '인재'를 주제로 만든 공원이에요.","talent-3"]],
+      story: [["봄 죽순과 봄 누에고치","호수 건너 끝이 뾰족한 빌딩은 화룬그룹 본사 '춘순(<span class=\"nowrap\" lang=\"zh-CN\">春笋</span>, 봄 죽순)', 그 옆 하얀 경기장은 선전만체육센터 '춘젠(<span class=\"nowrap\" lang=\"zh-CN\">春茧</span>, 봄 누에고치)'이에요. 둘을 합쳐 '비 온 뒤 죽순처럼 솟고, 고치를 깨고 나비가 된다'는 선전의 성장 이야기를 담았대요.","story-chunsun"],["인구 30만에서 1,700만으로","선전은 1980년 경제특구가 되기 전엔 인구 30만 명쯤의 작은 바오안현이었어요. 지금은 1,700만 명이 넘는 도시예요. 인재공원은 2017년 문을 연, 중국에서 처음으로 '인재'를 주제로 만든 공원이에요.","talent-3"]],
       facts: [["간식과 커피","90~150위안"],["드론 대기","20~50분"]],
       route: [["15:10","차오시 광장(<span class=\"nowrap\" lang=\"zh-CN\">潮汐广场</span>)의 드론 수령함에서 간식부터 주문해요."],["15:20","구현각(<span class=\"nowrap\" lang=\"zh-CN\">求贤阁</span>) 근처 로봇 카페(<span class=\"nowrap\" lang=\"zh-CN\">智魔方</span>)에서 로봇 바리스타 아이바오(<span class=\"nowrap\" lang=\"zh-CN\">爱宝</span>)를 만나요."],["수령","앱에 뜬 도착 예정 시각 5~10분 전까지 수령함으로 돌아와 드론을 기다려요."]],
       ops: [["드론 주문","위챗 드론 배달 앱(<span class=\"nowrap\" lang=\"zh-CN\">美团无人机</span>) → 주문하기(<span class=\"nowrap\" lang=\"zh-CN\">我要下单</span>) → 배달 앱(<span class=\"nowrap\" lang=\"zh-CN\">美团外卖</span>)에서 주문해요. 잘 안 되면 현장 직원에게 부탁해요."],["오늘 드론이 쉬면","27일 탕천을 13:30에 마치고, 완샹톈디에서 15:50에 나와 드론에 40분을 먼저 써요."],["직원에게 보여줄 중국어","我们是韩国游客，可以帮我们点无人机外卖吗？用支付宝付款。","알리페이로 낼게요. 드론 배달 주문을 도와주세요."]]
@@ -1667,7 +1652,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       map: "阿奇拉汤泉生活",
       facts: [["마사지","중국식 또는 태국식 90분"],["사우나","24시간 이용권"]],
       about: "과일과 음료, 아이스크림을 즐기고 게임과 VR도 해 볼 수 있어요. 따로 주문하는 식사는 별도예요.",
-      ops: [["가는 길","09:15 오픈런 대기를 피하려고 일반 택시로 바로 가요."],["입장과 마사지","여권 원본과 트립닷컴 전자표(QR) 3장을 보여 줘요. 들어가자마자 마사지 시간부터 잡아요."],["쉬는 시간","09:30부터 기본 4시간이에요. 드론을 다시 보러 가지 않으면 15:00, 늦어도 16:00까지 추가금 없이 쉬어도 돼요."],["취소","30분 이상 기다려야 하면 쓰기 전에 세 장을 한꺼번에 무료로 취소해요. 한두 장만 환불받을 수는 없어요."]]
+      ops: [["가는 길","09:15에 일반 택시로 출발해 09:30 문 열 때 들어가요."],["입장과 마사지","여권 원본과 트립닷컴 전자표(QR) 3장을 보여 줘요. 들어가자마자 마사지 시간부터 잡아요."],["쉬는 시간","09:30부터 기본 4시간이에요. 드론을 다시 보러 가지 않으면 15:00, 늦어도 16:00까지 추가금 없이 쉬어도 돼요."],["취소","30분 이상 기다려야 하면 쓰기 전에 세 장을 한꺼번에 무료로 취소해요. 한두 장만 환불받을 수는 없어요."]]
     },
     szbay: {
       name: "선전만 바닷가 일몰",
@@ -1687,10 +1672,9 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       addr: "深圳市南山区欢乐海岸 曲水湾2栋2号负1层GA",
       city: "sz",
       map: "八合里 欢乐海岸",
-      story: [["소 한 마리, 열 가지 넘는 부위","차오산(潮汕) 사람들은 소 한 마리를 열 가지 넘는 부위로 나눠요. 잡은 지 몇 시간 안 된 고기를 맑은 육수에 몇 초만 데쳐 먹어요. 부위마다 데치는 시간이 달라서 점원이 알려 줘요.","szdinner-1"],["'식신'의 오줌싸개 완자","손으로 두드려 만든 소고기 완자는 튀어 오를 만큼 탱탱해요. 주성치 영화 '식신'의 '오줌싸개 소고기 완자(撒尿牛丸)'가 바로 이 완자예요. 뜨거우니 조심해서 깨물어요.","story-beefball"]],
+      story: [["소 한 마리, 열 가지 넘는 부위","차오산(<span class=\"nowrap\" lang=\"zh-CN\">潮汕</span>) 사람들은 소 한 마리를 열 가지 넘는 부위로 나눠요. 잡은 지 몇 시간 안 된 고기를 맑은 육수에 몇 초만 데쳐 먹어요. 부위마다 데치는 시간이 달라서 점원이 알려 줘요.","szdinner-1"],["'식신'의 오줌싸개 완자","손으로 두드려 만든 소고기 완자는 튀어 오를 만큼 탱탱해요. 주성치 영화 '식신'의 '오줌싸개 소고기 완자(<span class=\"nowrap\" lang=\"zh-CN\">撒尿牛丸</span>)'가 바로 이 완자예요. 뜨거우니 조심해서 깨물어요.","story-beefball"]],
       facts: [["저녁","250~350위안"],["영업","10:00–23:00"]],
-      eat: [["吊龙","댜오룽","촉촉한 육즙과 고소한 기름이 어우러진 대표 소고기 부위"],["匙柄","츠빙","결이 고와 부드럽고 살짝 씹는 맛이 좋은 담백한 소고기"],["手打牛肉丸","소고기 완자","손으로 두드려 빚어 탱글탱글하고 육즙 가득한 완자"]],
-      ops: [["줄서기","일몰을 보며 17:30에 중국 맛집 앱(<span class=\"nowrap\" lang=\"zh-CN\">大众点评</span>)에서 줄서기(<span class=\"nowrap\" lang=\"zh-CN\">排队</span>)를 눌러요."],["다른 식당","만석이면 걸어서 5분 거리의 순더 요리집(<span class=\"nowrap\" lang=\"zh-CN\">巡味顺德菜</span>)이나 거위 요리집(<span class=\"nowrap\" lang=\"zh-CN\">陈鹏鹏卤鹅饭店</span>)으로 가요."]]
+      eat: [["吊龙","댜오룽","촉촉한 육즙과 고소한 기름이 어우러진 대표 소고기 부위"],["匙柄","츠빙","결이 고와 부드럽고 살짝 씹는 맛이 좋은 담백한 소고기"],["手打牛肉丸","소고기 완자","손으로 두드려 빚어 탱글탱글하고 육즙 가득한 완자"]]
     },
     mixcworld: {
       name: "완샹톈디 (MixC World)",
@@ -1699,7 +1683,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       city: "sz",
       map: "深圳万象天地",
       facts: [["영업","10:00–22:00"],["간식·카페","60~100위안"]],
-      about: "간단히 먹고 화웨이 독채 매장의 스마트홈부터 샤오미홈 1호점과 NIO 전기차까지 둘러봐요. 옷과 잡화를 볼 시간도 있어요.",
+      about: "화웨이 독채 매장의 스마트홈, 샤오미홈 1호점, NIO 전기차가 볼거리예요. 옷과 잡화를 볼 시간도 있어요.",
       ops: [["어제 드론을 못 받았다면","15:50에 나와 인재공원 드론 배달에 40분을 먼저 써요."]]
     },
     seaworld: {
@@ -1707,9 +1691,9 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       zh: "蛇口海上世界",
       city: "sz",
       map: "海上世界",
-      facts: [["머무는 시간","1시간 10분"],["비용","무료"],["걷기","광장·바닷가 산책"],["분수쇼","무료, 19:00부터"]],
-      about: "1980년대부터 이곳에 정박한 옛 프랑스 여객선 명화호(明华轮)를 중심으로 바닷가 식당과 카페, 가게가 모인 곳이에요. 바닷가 카페에서 쉬다가 해 지는 걸 보고, 명화호 위에서 저녁을 먹으며 배 뒤 광장의 무료 분수쇼를 봐요.",
-      story: [["바닷가에 올라앉은 프랑스 여객선","명화호(明华轮)는 1960년대 프랑스에서 만든 호화 여객선 '앙세르빌(Ancerville)'호예요. 중국이 사들인 뒤 1983년부터 이곳 바닷가에 올려놓고 호텔과 놀이 시설로 썼어요. 1984년 1월 26일 덩샤오핑이 이 배에 올라 '해상세계(海上世界)'라는 이름을 직접 써 줬어요.","seaworld-3"],["'시간은 돈, 효율은 생명'","서커우(蛇口)는 1979년 중국 개혁개방의 첫 공업단지가 생긴 곳이에요. '시간은 돈, 효율은 생명'이라는 유명한 구호가 여기서 나왔고, 지금도 서커우에 이 구호 간판이 서 있어요.","story-shekou"]],
+      facts: [["머무는 시간","1시간 5분"],["비용","무료"],["걷기","광장·바닷가 산책"],["분수쇼","무료, 19:00부터"]],
+      about: "1980년대부터 이곳에 정박한 옛 프랑스 여객선 명화호(<span class=\"nowrap\" lang=\"zh-CN\">明华轮</span>)를 중심으로 바닷가 식당과 카페, 가게가 모인 곳이에요. 바닷가 카페에서 쉬다가 해 지는 걸 보고, 명화호 위에서 저녁을 먹으며 배 뒤 광장의 무료 분수쇼를 봐요.",
+      story: [["바닷가에 올라앉은 프랑스 여객선","명화호(<span class=\"nowrap\" lang=\"zh-CN\">明华轮</span>)는 1960년대 프랑스에서 만든 호화 여객선 '앙세르빌(Ancerville)'호예요. 중국이 사들인 뒤 1983년부터 이곳 바닷가에 올려놓고 호텔과 놀이 시설로 썼어요. 1984년 1월 26일 덩샤오핑이 이 배에 올라 '해상세계(<span class=\"nowrap\" lang=\"zh-CN\">海上世界</span>)'라는 이름을 직접 써 줬어요.","seaworld-3"],["'시간은 돈, 효율은 생명'","서커우(<span class=\"nowrap\" lang=\"zh-CN\">蛇口</span>)는 1979년 중국 개혁개방의 첫 공업단지가 생긴 곳이에요. '시간은 돈, 효율은 생명'이라는 유명한 구호가 여기서 나왔고, 지금도 서커우에 이 구호 간판이 서 있어요.","story-shekou"]],
       route: [["16:50","바닷가 카페에서 쉬며 명화호 앞 광장 구경"],["17:30","바닷가에서 해 질 녘, 일몰 17:45쯤"]],
       info: [["가족사진","17:30쯤 명화호 앞 광장에서, 배 전체가 들어오게"],["분수쇼","명화호 뒤 광장에서 19:00부터 21:00까지 30분마다 해요. 날씨가 나쁘면 취소돼요."],["명화호","3층만 유료"]]
     },
@@ -1730,8 +1714,8 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       city: "sz",
       map: "欢乐海岸",
       facts: [["머무는 시간","30분"],["비용","무료"],["걷기","평지"],["예약","없음"]],
-      about: "수변 상업지구 환러하이안(欢乐海岸)에 2015년 문을 연 DJI 첫 플래그십 매장이 있어요. 4층, 4,000㎡ 가까이로 새로 꾸몄고, 드론과 짐벌 카메라를 직접 만져 볼 수 있어요. 물가 산책로와 카페가 많아 쉬어 가기 좋아요.",
-      story: [["대학생이 세운 세계 1위 드론 회사","DJI는 2006년 홍콩과기대 학생이던 왕타오(汪滔)가 선전에서 창업했어요. 지금은 세계 민간 드론의 70% 넘게 만들어요. 이 매장은 2015년 문을 연 DJI의 첫 플래그십이에요. BYD, 화웨이, 텐센트 본사도 모두 선전에 있어요.","dji-1"]],
+      about: "수변 상업지구 환러하이안(<span class=\"nowrap\" lang=\"zh-CN\">欢乐海岸</span>)에 2015년 문을 연 DJI 첫 플래그십 매장이 있어요. 4층, 4,000㎡ 가까이로 새로 꾸몄고, 드론과 짐벌 카메라를 직접 만져 볼 수 있어요. 물가 산책로와 카페가 많아 쉬어 가기 좋아요.",
+      story: [["대학생이 세운 세계 1위 드론 회사","DJI는 2006년 홍콩과기대 학생이던 왕타오(<span class=\"nowrap\" lang=\"zh-CN\">汪滔</span>)가 선전에서 창업했어요. 지금은 세계 민간 드론의 70% 넘게 만들어요. 이 매장은 2015년 문을 연 DJI의 첫 플래그십이에요. BYD, 화웨이, 텐센트 본사도 모두 선전에 있어요.","dji-1"]],
       route: [["16:30","DJI 매장에서 드론·카메라 구경. 사지 않아도 직접 만져 볼 수 있어요."],["16:50","환러하이안 물가를 따라 선전만 쪽으로"]],
       info: [["위치","환러하이안 안쪽 취수이완(<span class=\"nowrap\" lang=\"zh-CN\">曲水湾</span>) C구역"],["영업","토요일은 10:00~22:30에 열어요."]]
     },
@@ -1743,8 +1727,8 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       map: "广东省博物馆",
       facts: [["입장 시간","09:00~10:00"],["비용","무료 · 예약 확정"],["걷기","실내, 의자 많음"],["입장","서문 · 여권 원본"]],
       about: "보석함 모양 건물에 광둥의 역사와 공예, 자연사 전시가 모여 있어요. 차오저우 목각과 단계 벼루 같은 광둥 공예가 볼거리예요. 바로 옆에 자하 하디드가 설계한 광저우대극원과 화청광장이 있어요.",
-      story: [["보물 상자 모양 박물관","2010년에 지은 박물관 건물은 광둥 전통 보물 상자(宝盒)를 본떴어요. 상자 속에 광둥의 보물을 담는다는 뜻이에요. 건너편의 둥근 자갈 두 개 같은 건물은 자하 하디드가 설계한 광저우대극원이에요.","gdmuseum-3"],["안쪽에 또 안쪽, 차오저우 목각","여기서 꼭 볼 건 차오저우 목각(潮州木雕)이에요. 나무 한 덩어리를 여러 겹으로 파고 금박을 입혀서, 앞의 조각 사이로 안쪽 조각이 또 보여요. 몇 겹인지 세어 보세요.","story-woodcarving"]],
-      route: [["09:00","서문(西门) 개인 입구에서 여권 원본을 보여 주고 들어가요. 한 번 나오면 다시 못 들어가요."],["09:10","광둥 역사 전시"],["09:50","차오저우 목각·도자기 같은 공예 전시"],["10:30","자연사 전시나 기념품점"],["10:50","밖으로 나와 광저우대극원과 화청광장 보기"]],
+      story: [["보물 상자 모양 박물관","2010년에 지은 박물관 건물은 광둥 전통 보물 상자(<span class=\"nowrap\" lang=\"zh-CN\">宝盒</span>)를 본떴어요. 상자 속에 광둥의 보물을 담는다는 뜻이에요. 건너편의 둥근 자갈 두 개 같은 건물은 자하 하디드가 설계한 광저우대극원이에요.","gdmuseum-3"],["안쪽에 또 안쪽, 차오저우 목각","여기서 꼭 볼 건 차오저우 목각(<span class=\"nowrap\" lang=\"zh-CN\">潮州木雕</span>)이에요. 나무 한 덩어리를 여러 겹으로 파고 금박을 입혀서, 앞의 조각 사이로 안쪽 조각이 또 보여요. 몇 겹인지 세어 보세요.","story-woodcarving"]],
+      route: [["09:00","서문(<span class=\"nowrap\" lang=\"zh-CN\">西门</span>) 개인 입구에서 여권 원본을 보여 주고 들어가요. 한 번 나오면 다시 못 들어가요."],["09:10","광둥 역사 전시"],["09:50","차오저우 목각·도자기 같은 공예 전시"],["10:30","자연사 전시나 기념품점"],["10:50","밖으로 나와 광저우대극원과 화청광장 보기"]],
       ops: [["예약","위챗 박물관 예약 화면(<span class=\"nowrap\" lang=\"zh-CN\">省博预约</span>)에서 3명 무료 예약이 확정됐어요. 예약 상태는 <span class=\"nowrap\" lang=\"zh-CN\">待使用</span>(사용 전)로 보여요.","10:00 전에만 들어가면 17:00 폐관까지 천천히 봐도 돼요."],["10시가 지나면","유료 특별전 표(1장 50위안)를 현장에서 사서 들어가요. 안 되면 남월왕박물원(<span class=\"nowrap\" lang=\"zh-CN\">南越王博物院</span>)으로 가요."]]
     },
     whiteswan: {
@@ -1764,7 +1748,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       city: "gz",
       map: "北京路步行街",
       story: [["2,000년 동안 광저우의 중심","베이징루는 기원전 남월국 때부터 2,000년 넘게 광저우 관청이 있던 중심 길이에요. 그래서 지금도 광저우에서 가장 붐비는 거리예요.","beijinglu-2"],["유리 바닥 아래 11겹의 길","길 가운데 유리 바닥을 내려다보세요. 당나라부터 중화민국 때까지 11개 시대의 길바닥이 층층이 쌓여 있어요. 2002년 공사 중에 발견됐어요. 천 년 넘는 시간을 발밑에 두고 걷는 거예요.","beijinglu-3"]],
-      route: [["먼저","연향루에서 선물 과자를 사요."],["다음","옆 대불사(大佛寺)의 조명을 5분만 봐요. 외관은 무료예요."],["마지막","MINISO LAND와 유리 아래 천년 옛길을 보고 택시로 숙소에 가요."]],
+      route: [["먼저","연향루에서 선물 과자를 사요."],["다음","옆 대불사(<span class=\"nowrap\" lang=\"zh-CN\">大佛寺</span>)의 조명을 5분만 봐요. 외관은 무료예요."],["마지막","MINISO LAND와 유리 아래 천년 옛길을 보고 택시로 숙소에 가요."]],
       ops: [["도착 시간에 따라","20:45 전이면 연향루 <span class=\"nowrap\" lang=\"zh-CN\">北京路313号</span>점이나 <span class=\"nowrap\" lang=\"zh-CN\">光明广场店</span>부터 가요. 21:00에 닫아요.","20:45~21:30이면 <span class=\"nowrap\" lang=\"zh-CN\">北京路238号</span> <span class=\"nowrap\" lang=\"zh-CN\">名盛广场店</span>이 열었는지 봐요. 닫았으면 26일 선전 하이안청의 마트 Ole'에서 사요.","21:30이 넘으면 쇼핑을 접고 바로 숙소로 가요."],["한국에 가져갈 과자","아몬드 과자(<span class=\"nowrap\" lang=\"zh-CN\">杏仁饼</span>) 철통이나 호두 과자(<span class=\"nowrap\" lang=\"zh-CN\">核桃酥</span>)가 좋아요. 성분표(<span class=\"nowrap\" lang=\"zh-CN\">配料表</span>)에 식물성 기름(<span class=\"nowrap\" lang=\"zh-CN\">植物油</span>)을 썼는지 보고, 동물성 재료가 없을 때만 골라요.","닭 과자(<span class=\"nowrap\" lang=\"zh-CN\">鸡仔饼</span>)와 라오포빙(<span class=\"nowrap\" lang=\"zh-CN\">老婆饼</span>), 노른자 과자(<span class=\"nowrap\" lang=\"zh-CN\">蛋黄酥</span>), 고기 가루(<span class=\"nowrap\" lang=\"zh-CN\">肉松</span>)는 한국에 가져가지 않아요. 애매하면 입국할 때 신고하고 확인해요."],["직원에게 보여줄 중국어","我要带回韩国，请问哪款不含猪油、肥肉、肉松和蛋黄？","돼지기름·비계·육송·노른자가 없는 제품은 어떤 건가요?"]]
     },
     huishijia: {
@@ -1773,10 +1757,9 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       addr: "广州市海珠区滨江西路172号",
       city: "gz",
       map: "惠食佳 滨江大公馆店",
-      story: [["지글지글 소리가 이름인 '저저바오'","광둥어로 뜨거운 뚝배기에서 나는 '지글지글' 소리를 '저저(啫啫)'라고 불러요. 혜식가는 1992년 광저우에서 문을 열어 이 뚝배기 볶음을 대표 요리로 키워 냈고, 다큐멘터리 '혀끝으로 만나는 중국'에도 나왔어요.","huishijia-1"],["바삭한 껍질의 고법 비둘기 구이","광둥에서 비둘기 구이(烧乳鸽)는 귀한 손님이나 기념일에 올리는 별미예요. 껍질은 바삭하고 속살은 촉촉하게 구워 내요.","taiping-4"]],
-      facts: [["저녁","500~600위안"],["영업","17:30~22:30 · 위챗 惠食佳"]],
-      eat: [["啫啫牛舌","우설 저저바오","뜨거운 뚝배기에서 지글지글 볶아 낸 쫄깃하고 고소한 소 혀"],["古法烧乳鸽","고법 비둘기 구이","껍질은 바삭하고 속살은 촉촉하게 구워 낸 광둥 대표 별미"],["姜撞奶雪糕","생강우유 아이스크림","은은한 생강 향으로 입가심하기 좋은 부드러운 우유 아이스크림"]],
-      ops: [["공식 미니프로그램·오픈런","위챗 공식 미니프로그램(<span class=\"nowrap\" lang=\"zh-CN\">惠食佳</span> → <span class=\"nowrap\" lang=\"zh-CN\">惠食佳滨江大公馆</span> · <span class=\"nowrap\" lang=\"zh-CN\">1~3人 小桌</span>)에서 원격 줄서기(<span class=\"nowrap\" lang=\"zh-CN\">立即取号</span>)와 대기 팀 수를 확인해요. <span class=\"nowrap\" lang=\"zh-CN\">美味不用等</span>은 미연결이에요.","저녁 영업은 17:30 시작이에요. 16:35에 출발해 17:00쯤 미리 도착해 1부 입장을 노려요. 순번이 지나면 처음부터 다시 뽑아야(<span class=\"nowrap\" lang=\"zh-CN\">过号需重新取号</span>) 해서 호명 전 매장 앞에 있어요.","대기가 40분 이상이거나 마감이면 10m 옆 저바(<span class=\"nowrap\" lang=\"zh-CN\">啫八 滨江店</span>, <span class=\"nowrap\" lang=\"zh-CN\">滨江西路174号</span>)로 옮겨요. 저녁 17:50 시작이고 3인은 <span class=\"nowrap\" lang=\"zh-CN\">中桌(3~5人)</span>이며, 같은 <span class=\"nowrap\" lang=\"zh-CN\">惠食佳</span> 미니프로그램에서 원격 줄서기가 돼요.","둘 다 만석이면 택시로 5~10분 거리의 해안루(<span class=\"nowrap\" lang=\"zh-CN\">海晏楼 滨江东路店</span>)로 가요. 지쳤으면 타워 광장 안에서 먹어요."],["현지 확인","성탄절(12/25) 10% 추가요금 여부와 <span class=\"nowrap\" lang=\"zh-CN\">立即取号</span> 최종 발권 통과 여부는 당일 현장에서 확인해요."]]
+      story: [["지글지글 소리가 이름인 '저저바오'","광둥어로 뜨거운 뚝배기에서 나는 '지글지글' 소리를 '저저(<span class=\"nowrap\" lang=\"zh-CN\">啫啫</span>)'라고 불러요. 혜식가는 1992년 광저우에서 문을 열어 이 뚝배기 볶음을 대표 요리로 키워 냈고, 다큐멘터리 '혀끝으로 만나는 중국'에도 나왔어요.","huishijia-1"],["바삭한 껍질의 고법 비둘기 구이","광둥에서 비둘기 구이(<span class=\"nowrap\" lang=\"zh-CN\">烧乳鸽</span>)는 귀한 손님이나 기념일에 올리는 별미예요. 껍질은 바삭하고 속살은 촉촉하게 구워 내요.","taiping-4"]],
+      facts: [["저녁","500~600위안"],["영업","17:30~22:30 · 위챗 <span class=\"nowrap\" lang=\"zh-CN\">惠食佳</span>"]],
+      eat: [["啫啫牛舌","우설 저저바오","뜨거운 뚝배기에서 지글지글 볶아 낸 쫄깃하고 고소한 소 혀"],["古法烧乳鸽","고법 비둘기 구이","껍질은 바삭하고 속살은 촉촉하게 구워 낸 광둥 대표 별미"],["姜撞奶雪糕","생강우유 아이스크림","은은한 생강 향으로 입가심하기 좋은 부드러운 우유 아이스크림"]]
     },
     cathedral: {
       name: "석실 성심대성당",
@@ -1808,8 +1791,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       map: "广州K11购物艺术中心",
       addr: "广州市天河区珠江东路 广州K11购物艺术中心",
       facts: [["점심","150~250위안"],["출발","12:40"]],
-      about: "박물관에서 걸어가 쇼핑몰 안에서 점심을 먹어요. 오후 산책 전까지 실내에서 쉬어요.",
-      ops: [["현장 대안","K11이 붐비면 바로 옆 IGC(天汇广场) 식당가로 가요."]]
+      about: "점심 손님이 몰리는 12시 전에 도착해요. 오후 산책 전까지 실내에서 쉬어요."
     },
     towerplaza: {
       name: "광저우타워 광장",
@@ -1818,7 +1800,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       map: "广州塔广场",
       city: "gz",
       facts: [["카페","60~100위안"],["나가요","16:35"]],
-      about: "광저우타워 바로 아래 새로 문을 연 대형 광장이에요. 전망대에 오르지 않고 타워 전경 사진을 찍고 실내 카페에서 다리를 쉬어요.",
+      about: "광저우타워 바로 아래 새로 문을 연 대형 광장이에요. 전망대에는 오르지 않아요.",
       ops: [["사진 자리","지하 2층 야외 광장(B2)과 1층 테라스에서 타워가 한 장에 다 담겨요."],["카페와 저녁 줄서기","실내 카페(아마수작 <span class=\"nowrap\" lang=\"zh-CN\">阿嬷手作</span> · UCC Coffee)에서 쉬어요. 위챗 공식 미니프로그램(<span class=\"nowrap\" lang=\"zh-CN\">惠食佳</span>)으로 혜식가 대기 상황을 확인하고 16:35에 출발해요."]]
     }
   };
@@ -1826,26 +1808,23 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
   /* ---------- days ---------- */
   // No midday return to the hotel: each day leaves in the morning and comes back at night (user, 2026-11-01).
   var DAYS = [
-    { id: "d1", at: [["모여요","12:30"],["돌아와요","22:55"]], meet: [["12:30","엄마·막내","인천공항1터미널역 개찰구 앞","인천공항1터미널역"],["13:15","형","3층 남방항공 카운터 앞"]], num: "23", dow: "수", dowL: "수요일", cities: ["gz"], where: "인천 → 광저우", cover: ["hotelgz"], wx: "광저우 아침\u00a012°\u00a0→\u00a0낮\u00a022°", tz: "중국이 1시간 느려요", money: [["항공권","왕복, 994,200원",true],["점심","손수헌, 약 4.5만 원",false],["택시","공항 → 숙소, 100~130위안",false],["야식","린지 죽집, 60~90위안",false],["편의점","내일 아침 30~50위안",false]],
+    { id: "d1", at: [["모여요","12:30"],["돌아와요","22:55"]], meet: [["12:30","엄마·막내","인천공항1터미널역 개찰구 앞"],["13:15","형","3층 남방항공 카운터 앞"]], num: "23", dow: "수", dowL: "수요일", cities: ["gz"], where: "인천 → 광저우", cover: ["hotelgz"], wx: "광저우 아침\u00a012°\u00a0→\u00a0낮\u00a021°", money: [["항공권","왕복, 994,200원",true],["점심","손수헌, 약 4.5만 원",false],["택시","공항 → 숙소, 100~130위안",false],["야식","린지 죽집, 60~90위안",false],["편의점","내일 아침 30~50위안",false]],
       opts: { "1": {
         title: "광저우로 떠나는 날",
         shortLead: "한식으로 든든히 먹고, 밤에는 따끈한 죽 한 그릇",
-        lead: "인천에서 함께 점심을 먹고 16:15에 출발해요. 광저우에 내리면 19:30, 한국보다 한 시간 느려요.",
         walk: "적음",
-        move: "비행기 4시간 15분 → 택시 45~60분",
-        todo: ["입국신고서 QR 3장(갤러리 저장 확인)","인천공항에서 eSIM 등록 · 광저우에서 켜기"],
-        rain: "공항에서 바로 택시를 타고 호텔로 가요. 비가 세면 야식은 가까운 편의점에서 사요.",
+        todo: ["입국신고서 QR 3장(갤러리 저장 확인)","인천공항에서 eSIM 등록 · 광저우에서 켜기",'밤에 위챗 <span class="nowrap" lang="zh-CN">海珠湿地</span>에서 25일 입장 확인'],
         items: [
-          { type: "part", name: "인천공항", zone: "한국 시간", note: "12:30 도착 → 16:15 출발" },
-          { type: "rest", t: "12:30", k: "한국 시간", text: "엄마·막내 공항역에서 만나기", icon: "pin" },
+          { type: "part", name: "인천공항", zone: "한국 시간" },
+          { type: "rest", t: "12:30", k: "한국 시간", text: "엄마·막내 공항역에서 만나기" },
           { type: "leg", mode: "walk", text: "3층 체크인 카운터로 · 엘리베이터 10분" },
           { t: "13:15", k: "한국 시간", end: "13:40", p: "icn", name: "형 합류 · 짐 부치기", sum: "3층 카운터에서 형과 만나 함께 짐을 부쳐요" },
           { type: "leg", mode: "walk", text: "4층 서편 식당가로 · 3분" },
           { t: "13:45", k: "한국 시간", end: "14:30", p: "icnlunch", name: "점심 · 손수헌", sum: "4층 서편 한식당. 고추장 불고기 비빔밥과 명란 순두부" },
           { type: "leg", mode: "walk", text: "3층 출국장으로 · 3분" },
-          { type: "rest", t: "14:35", k: "한국 시간", text: "보안검색과 출국 심사", sub: "면세구역에서 탑승구를 확인하고 15:45에 탑승해요", icon: "flight" },
+          { type: "rest", t: "14:35", k: "한국 시간", text: "보안검색과 출국 심사", sub: "면세구역에서 탑승구를 확인하고 15:45에 탑승해요" },
           { type: "flight", t: "16:15", k: "한국 시간", arr: "19:30", no: "CZ3062", from: "인천 1터미널", to: "광저우 2터미널", dur: "4시간 15분", note: "기내식으로 저녁", text: "CZ3062 광저우행" },
-          { type: "part", name: "광저우", zone: "중국 시간", note: "한국보다 1시간 느려요" },
+          { type: "part", name: "광저우", zone: "중국 시간" },
           { t: "19:30", end: "20:30", p: "can", name: "입국 심사·짐 찾기", sum: "제2터미널. 입국 심사, 짐 찾기, P8 승차장에서 디디 택시" },
           { type: "leg", mode: "taxi", text: "택시 45~60분 · 100~130위안" },
           { t: "21:30", p: "hotelgz", name: "숙소 체크인", sum: "이미 호텔에서 늦은 체크인을 승인했어요." },
@@ -1854,13 +1833,11 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
           { type: "leg", mode: "walk", text: "걸어서 8분" },
           { type: "rest", t: "22:55", text: "숙소", sub: "오는 길에 편의점에서 24일 아침거리를 사요" }
         ] } } },
-    { id: "d2", at: [["나가요","08:40"],["돌아와요","22:15"]], num: "24", dow: "목", dowL: "목요일", cities: ["gz"], where: "광저우 서관 → 주강", wx: "아침 15° → 낮 22°", sun: "17:48", money: [["택시","3~4번 45~65위안"],["입장","진가사 30위안",true],["브런치","판시주자 190~300위안"],["간식","남신·연향루 40~70위안"],["차","백천아빈관 200~300위안"],["저녁","교미식가 300~450위안"],["유람선","2층 88,800원",true],["편의점","내일 아침 30~50위안"]], cover: ["chen"],
+    { id: "d2", at: [["나가요","08:40"],["돌아와요","22:15"]], num: "24", dow: "목", dowL: "목요일", cities: ["gz"], where: "광저우 서관 → 주강", wx: "아침\u00a014°\u00a0→\u00a0낮\u00a022°", sun: "17:48", money: [["택시","3~4번 45~65위안"],["입장","진가사 30위안",true],["브런치","판시주자 190~300위안"],["간식","남신·연향루 40~70위안"],["차","백천아빈관 200~300위안"],["저녁","교미식가 300~450위안"],["유람선","2층 88,800원",true],["편의점","내일 아침 30~50위안"]], cover: ["chen"],
       opts: { "1": {
         title: "서관 골목과 주강의 밤",
         shortLead: "정원 딤섬, 폭포 옆 차 한잔, 밤 유람선까지 쉬엄쉬엄",
-        lead: "정원에서 딤섬을 먹고 사몐의 가로수 길을 걸어요. 저녁엔 유람선 2층에서 주강의 불빛을 봐요.",
         walk: "6~7km",
-        move: "택시 3~4번 · 45~65위안",
         todo: [["여권 원본", "진가사·유람선 입장 확인"], ["진가사 주문 바코드", "위챗 예매 내역"], ["유람선 전자표(QR) 3장", "톈쯔 부두 19:55 검표"], ["바람막이", "저녁 강바람 대비"]],
         items: [
           { type: "part", name: "오전", zone: "서관" },
@@ -1873,33 +1850,30 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
           { type: "leg", mode: "walk", text: "걸어서 5분" },
           { t: "12:15", end: "12:55", p: "yongqingfang", name: "영경방과 이소룡 조상집", sum: "지붕 있는 옛 상가 거리와 이소룡 조상집, 공예 가게" },
           { type: "leg", mode: "walk", text: "걸어서 2분" },
-          { p: "opera", badge: "가볍게", t: "13:00", end: "13:20", name: "광둥오페라박물관 정원", sum: "연못과 회랑을 따라 건물 바깥만 가볍게 둘러봐요." },
+          { p: "opera", badge: "가볍게", t: "13:00", end: "13:20", name: "광둥오페라박물관 정원", sum: "연못과 회랑을 따라 건물 바깥만 둘러봐요." },
           { type: "part", name: "오후", zone: "상하주·사몐" },
           { type: "leg", mode: "walk", text: "걸어서 15분" },
-          { p: "dessert", t: "13:35", end: "14:35", name: "남신과 연향루", sum: "우유 디저트 두 그릇을 주문하고 연향루 본점에선 과자를 낱개로 맛봐요." },
+          { p: "dessert", t: "13:35", end: "14:35", name: "남신과 연향루", sum: "우유 디저트 두 그릇과 연향루의 낱개 과자" },
           { type: "leg", mode: "walk", text: "걸어서 15분 · 1km" },
-          { p: "shamian", t: "14:55", end: "15:50", name: "사몐 섬 산책", sum: "반얀나무 그늘 아래 붉은 벽돌 건물과 성당을 찾아봐요." },
+          { p: "shamian", t: "14:55", end: "15:50", name: "사몐 섬 산책", sum: "반얀나무 그늘 아래 붉은 벽돌 건물과 성당" },
           { type: "leg", mode: "walk", text: "걸어서 5분" },
           { p: "whiteswan", t: "15:55", end: "17:20", name: "백천아빈관에서 차 한잔", sum: "로비 정원의 폭포 옆에서 쉬어 가요." },
           { type: "part", name: "저녁", zone: "주강" },
           { type: "leg", mode: "walk", text: "걸어서 2분 · 沙面南街52号" },
           { p: "cantodinner", t: "17:25", end: "19:25", name: "사몐 교미식가", sum: "차슈와 새우, 채소, 볶음쌀국수로 먹는 광둥식 저녁" },
           { type: "leg", mode: "taxi", showTime: true, text: "19:25 부두로 출발 · 택시\u00a010~15분 · 13~18위안" },
-          { p: "cruise", t: "19:55", end: "21:40", name: "주강 유람선 2층", sum: "톈쯔 부두 19:55 검표 → 20:25 출항. 배정된 2층 204번 테이블에 셋이 앉아요.", durText: "20:25 출항" },
+          { p: "cruise", t: "19:55", end: "21:40", name: "주강 유람선 2층", sum: "2층 자리에 앉아 주강 야경을 봐요.", durText: "20:25 출항" },
           { type: "leg", mode: "walk", text: "걸어서 20분 · 1.3km" },
-          { p: "cathedral", badge: "선택", t: "22:00", end: "22:10", name: "성심대성당 앞", sum: "불이 켜져 있으면 트리와 두 첨탑을 5~10분만 보고 가요." },
+          { p: "cathedral", badge: "선택", t: "22:00", end: "22:10", name: "성심대성당 앞", sum: "불이 켜져 있으면 트리와 두 첨탑을 5~10분 봐요." },
           { type: "leg", mode: "walk", text: "걸어서 5분" },
           { type: "rest", t: "22:15", text: "숙소", sub: "이때쯤 도착이 목표예요. 편의점에서 내일 아침거리를 사요." }
         ] } } },
-    { id: "d3", at: [["나가요","08:25"],["돌아와요","21:15"]], num: "25", dow: "금", dowL: "금요일", cities: ["gz"], cover: ["haixin"], where: "광저우 하이주", wx: "아침\u00a012°\u00a0→\u00a0낮\u00a017°", sun: "17:48", money: [["택시","5~6번 95~135위안"],["로보택시","WeRide 15~25위안"],["입장","박물관 무료 · 습지 0~60위안"],["점심","K11·IGC 150~250위안"],["카페","타워 광장 60~100위안"],["저녁","혜식가 500~600위안"],["편의점","내일 아침 30~50위안"]],
+    { id: "d3", at: [["나가요","08:25"],["돌아와요","21:15"]], num: "25", dow: "금", dowL: "금요일", cities: ["gz"], cover: ["haixin"], where: "광저우 하이주", wx: "아침\u00a012°\u00a0→\u00a0낮\u00a016°", sun: "17:48", money: [["택시","5~6번 95~135위안"],["로보택시","WeRide 15~25위안"],["입장","박물관 무료 · 습지 0~60위안"],["점심","K11·IGC 150~250위안"],["카페","타워 광장 60~100위안"],["저녁","혜식가 500~600위안"],["편의점","내일 아침 30~50위안"]],
       opts: { "1": {
         title: "낙우송 습지와 주강 무료 야경",
         shortLead: "박물관과 단풍 든 습지, 타워 야경까지 천천히",
-        lead: "박물관을 보고 낙우송이 물든 습지를 걸어요. 로보택시로 타워 광장에서 쉰 뒤 미슐랭 저녁과 하이신차오 야경으로 마무리해요.",
         walk: "5~6km",
-        move: "택시 5~6번 · WeRide 1번",
         todo: [["여권 원본", "박물관 09:00~10:00 입장 확인"], ["경량 패딩과 머플러", "밤 강바람 대비"], ["접이식 우산", "약한 비가 올 수 있어요"]],
-        rain: "습지 대신 타워 광장에서 쉬어요. 밤에 바람이 차거나 비가 오면 하이신차오를 생략하고 베이징루로 바로 가요.",
         items: [
           { type: "part", name: "오전", zone: "주장신청" },
           { type: "leg", mode: "taxi", text: "08:25 출발 · 택시 25~35분", bring: "여권 · 경량 패딩·우산 (표는 막내 폰)" },
@@ -1927,11 +1901,8 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       opts: { "1": {
         title: "고속철로 선전까지",
         shortLead: "기차로 36분, 드론 간식과 바다 노을까지 느긋하게",
-        lead: "36분이면 선전이에요. 인재공원에서 드론이 배달하는 간식을 기다리며 로봇이 내린 커피를 마셔요.",
         walk: "5~6km",
-        move: "택시 3번 · 고속철 · Pony.ai 2번",
         todo: [["여권 원본", "고속철 탑승 확인"], ["G6029 개찰구", "역 전광판에서 다시 확인"], ["두꺼운 겉옷과 머플러", "아침 8°, 해 질 녘 바닷가도 쌀쌀해요"]],
-        rain: "드론이 쉬면 로봇 커피를 마시고 실내 매장에서 더 둘러봐요. 드론은 내일 오후에 다시 시도해요.",
         items: [
           { type: "part", name: "오전", zone: "광저우 → 선전" },
           { type: "rest", t: "09:00", text: "숙소 체크아웃", sub: "09:15까지 짐을 챙겨 나와요." },
@@ -1946,7 +1917,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
           { type: "leg", mode: "walk", text: "걸어서 15~20분 · 1.3km" },
           { p: "inno100", t: "14:00", end: "15:00", name: "INNO100 체험 매장", sum: "킥스타터 공식 매장에서 AI 스마트글래스와 줄 없는 기타를 만져 봐요." },
           { type: "leg", mode: "walk", text: "걸어서 8~10분" },
-          { p: "talent", t: "15:10", end: "16:15", name: "인재공원 · 드론 배달", sum: "간식을 먼저 주문하고 로봇 바리스타 아이바오(爱宝)를 보러 가요." },
+          { p: "talent", t: "15:10", end: "16:15", name: "인재공원 · 드론 배달", sum: '간식을 먼저 주문하고 로봇 바리스타 아이바오(<span class="nowrap" lang="zh-CN">爱宝</span>)를 보러 가요.' },
           { type: "leg", mode: "robo", text: "16:15 출발 · Pony.ai 10~15분" },
           { p: "dji", badge: "가볍게", t: "16:30", end: "17:00", name: "환러하이안 DJI", sum: "드론과 짐벌 카메라를 구경하고 바닷가로 걸어요." },
           { type: "part", name: "저녁", zone: "선전만" },
@@ -1957,15 +1928,12 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
           { type: "leg", mode: "robo", text: "19:35 출발 · Pony.ai 20분" },
           { type: "rest", t: "20:00", text: "숙소 체크인", sub: "내일 아침거리를 사고 맡긴 짐을 찾아요." }
         ] } } },
-    { id: "d5", at: [["나가요","09:15"],["돌아와요","19:50"]], num: "27", dow: "일", dowL: "일요일", cities: ["sz"], cover: ["seaworld","szbay"], where: "선전 난산", wx: "아침\u00a06°\u00a0→\u00a0낮\u00a016°", sun: "17:45", money: [["택시","아치라 15~20위안"],["로보택시","3번 55~70위안"],["탕천","아치라 235,880원",true],["간식","완샹톈디 60~100위안"],["카페","해상세계 80~120위안"],["저녁","남해춘 600~700위안"],["편의점","새벽 아침 20~40위안"]],
+    { id: "d5", at: [["나가요","09:15"],["돌아와요","19:50"]], num: "27", dow: "일", dowL: "일요일", cities: ["sz"], cover: ["seaworld","szbay"], where: "선전 난산", wx: "아침\u00a06°\u00a0→\u00a0낮\u00a015°", sun: "17:45", money: [["택시","아치라 15~20위안"],["로보택시","3번 55~70위안"],["탕천","아치라 235,880원",true],["간식","완샹톈디 60~100위안"],["카페","해상세계 80~120위안"],["저녁","남해춘 600~700위안"],["편의점","새벽 아침 20~40위안"]],
       opts: { "1": {
         title: "탕천에서 쉬고 바다로",
         shortLead: "탕천에서 푹 쉬고, 배 위에서 맛보는 마지막 저녁",
-        lead: "오전엔 사우나와 마사지로 피로를 풀어요. 오후엔 완샹톈디를 둘러보고 배 위 테라스에서 저녁을 먹어요.",
         walk: "4~5km",
-        move: "택시 1번 · Pony.ai 3번",
         todo: [["탕천 전자표(QR) 3장", "아치라 입장 시 제시"], ["여권 원본", "탕천 신분 확인·로보택시"], ["두꺼운 겉옷과 머플러", "아침 6°, 저녁엔 배 위 테라스"], "내일 05:20 공항 택시 예약","짐 싸고 22:00 전에 자기"],
-        rain: "남해춘에 실내석을 요청해요. 분수쇼가 취소되면 식사 후 일찍 돌아와요.",
         items: [
           { type: "part", name: "오전", zone: "난산 탕천" },
           { type: "leg", mode: "taxi", text: "09:15 출발 · 택시 8~10분", bring: "여권 · 두꺼운 겉옷·머플러 (QR은 막내 폰)" },
@@ -1981,23 +1949,20 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
           { type: "leg", mode: "robo", text: "19:25 출발 · Pony.ai 20분" },
           { type: "rest", t: "19:50", text: "숙소 복귀", sub: "내일 아침거리를 사고 짐을 다 싸 둬요." }
         ] } } },
-    { id: "d6", at: [["나가요","05:20"],["인천 도착","12:35"]], num: "28", dow: "월", dowL: "월요일", cities: ["sz"], where: "선전 → 인천", wx: "선전 아침\u00a07°", tz: "중국이 1시간 느려요", money: [["택시","숙소 → 공항(새벽), 80~100위안",false]],
+    { id: "d6", at: [["나가요","05:20"],["인천 도착","12:35"]], num: "28", dow: "월", dowL: "월요일", cities: ["sz"], where: "선전 → 인천", wx: "선전 아침\u00a07°", money: [["택시","숙소 → 공항(새벽), 80~100위안",false]],
       opts: { "1": {
         title: "다시 인천으로",
         shortLead: "새벽에 조금 일찍 나서면, 점심때는 인천이에요",
-        lead: "04:40에 일어나 예약해 둔 택시로 공항에 가요. 한국 시간 낮 12:35에 인천에 도착해요.",
         walk: "적음",
-        move: "택시 1번 · 80~100위안",
         todo: [["05:20 예약한 차 확인", "새벽 7°라 겉옷은 입고 나가요"],"보조배터리는 기내로","세금 환급품은 짐을 부치기 전에 확인"],
-        rain: "출발 직전 예약 차량과 만날 위치를 확인하고 로비에서 기다려요.",
         items: [
-          { type: "part", name: "선전", zone: "중국 시간", note: "한국보다 1시간 느려요" },
+          { type: "part", name: "선전", zone: "중국 시간" },
           { type: "rest", t: "04:40", text: "기상, 짐 확인", sub: "전날 사 둔 것으로 간단히 먹어요. 여권 셋과 보조배터리는 들고 타는 가방에" },
           { type: "leg", mode: "taxi", showTime: true, text: "05:20 공항 택시 출발 · 20~30분" },
           { t: "05:45", end: "08:15", p: "szx", name: "바오안공항 3터미널", sum: "06:15에 체크인이 열려요. 짐 부치고 출국 심사" },
           { type: "flight", t: "08:15", arr: "12:35", arrK: "한국 시간", no: "CZ3089", from: "선전 3터미널", to: "인천 1터미널", dur: "3시간 20분", note: "기내식으로 아침", text: "CZ3089 인천행" },
-          { type: "part", name: "인천공항", zone: "한국 시간", note: "12:35 도착" },
-          { type: "rest", t: "12:35", k: "한국 시간", text: "인천공항 제1터미널 도착", sub: "입국 심사와 짐 찾기, 세관 신고를 마치고 나와요.", icon: "pin" },
+          { type: "part", name: "인천공항", zone: "한국 시간" },
+          { type: "rest", t: "12:35", k: "한국 시간", text: "인천공항 제1터미널 도착", sub: "입국 심사와 짐 찾기, 세관 신고를 마치고 나와요." },
           { type: "rest", t: "13:30", k: "한국 시간", text: "집으로" }
         ] } } }
   ];
@@ -2025,19 +1990,19 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     return "url('data:image/svg+xml," + encodeURIComponent(svg) + "')";
   }
   // Photos ship as WebP in two widths: img/s/ is 480px for cards, img/ is 960px for the gallery.
-  // opt.eager loads a photo at the top of the screen first; opt.pre lays the small photo (often already loaded) over the preview.
+  // opt.eager loads a photo at the top of the screen first.
   function thumbHTML(id, sizes, opt) {
-    opt = opt || {};
-    var bg = [opt.pre ? "url(img/s/" + id + ".webp)" : "", lqURL(id)].filter(Boolean).join(",");
+    var bg = lqURL(id);
     return '<img class="ph' + (bg ? " lq" : "") + '" src="img/s/' + id + '.webp"' + (sizes ? ' srcset="img/s/' + id + '.webp 480w, img/' + id + '.webp 960w" sizes="' + sizes + '"' : "") +
-      ' alt=""' + (opt.eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async"' + (bg ? ' style="background-image:' + bg + '"' : "") + ">";
+      ' alt=""' + (opt && opt.eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async"' + (bg ? ' style="background-image:' + bg + '"' : "") + ">";
   }
-  function photoIn(img) { img.classList.add("in"); if (img.parentNode) img.parentNode.classList.add("ld"); }
+  function photoIn(img) { img.classList.add("in"); }
   ["load", "error"].forEach(function (t) { document.addEventListener(t, function (e) { if (e.target.classList && e.target.classList.contains("ph")) photoIn(e.target); }, true); });
-  // Photos already in the cache show at once, without the fade.
-  new MutationObserver(function (list) {
+  // Photos already in the cache show at once, without the fade. Only the day view and the popups bring in new ones.
+  var cachedPhotos = new MutationObserver(function (list) {
     list.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.querySelectorAll) n.querySelectorAll("img.ph:not(.in)").forEach(function (img) { if (img.complete && img.naturalWidth) photoIn(img); }); }); });
-  }).observe(document.body, { childList: true, subtree: true });
+  });
+  ["view", "sh-body"].forEach(function (id) { cachedPhotos.observe(document.getElementById(id), { childList: true, subtree: true }); });
   function cityNames(day) { return day.cities.map(function (c) { return CITY[c]; }).join(" → "); }
 
   /* ---------- date bar ---------- */
@@ -2243,10 +2208,10 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     return ids.slice(0, n);
   }
   function overviewHTML() {
-    var cards = DAYS.map(function (d) {
+    var cards = DAYS.map(function (d, i) {
       var o = optOf(d), id = dayPhotos(d, 1)[0];
       return '<div class="ov-day"><button type="button" class="ocard" data-v="' + d.id + '"><span class="ocard-ph">' +
-        thumbHTML(id, "92px") + '</span><span class="ocard-body"><small>12/' + d.num + '(' + d.dow + ')' + SEP +
+        thumbHTML(id, "92px", { eager: i < 3 }) + '</span><span class="ocard-body"><small>12/' + d.num + '(' + d.dow + ')' + SEP +
         (d.where || cityNames(d)) + '</small><b>' + o.title + '</b><span>' + d.at[0][1] + "~" + d.at[1][1] +
         CHEVRON + '</span></span></button>' +
         (filmOn(d) ? '<button type="button" class="ov-film" data-film="' + d.id + '" aria-label="12월 ' + d.num + '일 영상">' + ICONS.play + '영상</button>' : "") + '</div>';
@@ -2307,8 +2272,9 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
 
   /* ---------- day view ---------- */
   function dayHTML(day) {
-    var o = optOf(day);
-    var list = o.items.map(function (it, i) { return itemHTML(day, it, i); }).join("");
+    var o = optOf(day), shown = 0;
+    // The first three photos are on the first screen, so they do not wait their turn.
+    var list = o.items.map(function (it, i) { return itemHTML(day, it, i, !!it.p && shown++ < 3); }).join("");
     var hasFilm = filmOn(day);
     if (hasFilm) filmWarm(day);
     var stats = '<dl class="dv-min-stats" data-nokrw>' +
@@ -2387,7 +2353,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       if (item === "박물관 무료 · 습지") item = "습지";
       if (item === "숙소 → 공항(새벽)") item = "새벽 공항";
       if (item === "드론·로봇 커피") item = "드론·커피";
-      var name = (label === "로보택시" ? "무인택시" : label) + (item ? (item.endsWith("번") ? " " : SEP) + item : "");
+      var name = label + (item ? (item.endsWith("번") ? " " : SEP) + item : "");
       var row = '<li><span class="dm-k">' + ICONS[COST_ICON[label] || "bowl"] + '<span>' + name + '</span>' + '</span>' + price(range[0], range[1], !!(m[2] && range[2])) + '</li>';
       if (m[2]) {
         paidLo += range[0]; paidHi += range[1]; paidInWon = paidInWon || range[2];
@@ -2429,7 +2395,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     while (i && items[i - 1].type === "part") i--;
     var leg = items[i - 1];
     if (!leg || leg.type !== "leg") return meta(activity);
-    var mode = leg.mode === "robo" ? "무인택시" : MOVE_WORD[leg.mode];
+    var mode = MOVE_WORD[leg.mode];
     if (leg.text.includes("엘리베이터")) mode = "엘리베이터";
     var minutes = legBrief({ mode: leg.mode, legs: [leg] }).min;
     // The way there comes first. The arrow stays with the words after it when the line wraps.
@@ -2441,7 +2407,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     var at = leg && leg.type === "leg" && !leg.showTime && /^(\d{2}:\d{2}) 출발/.exec(leg.text);
     return at ? { i: i, t: at[1] } : null;
   }
-  function itemHTML(day, it, i) {
+  function itemHTML(day, it, i, eager) {
     var row = ' data-row="' + i + '"';
     if (it.type === "part") return '<li class="part-h"><b>' + it.name + '</b>' + SEP + '<span>' + it.zone + '</span></li>';
     if (it.type === "leg") {
@@ -2474,7 +2440,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     var endTime = it.end ? '<small>~' + it.end + '</small>' : "";
     var alternative = PLAN_B[day.id] && PLAN_B[day.id][it.p];
     var change = alternative ? '<span class="plan-b" id="plan-b-' + i + '" data-nokrw><b>' + alternative.tag + '</b> <span>' + meta(alternative.text) + '</span></span>' : "";
-    var photo = ph.length ? '<span class="pc-photo">' + thumbHTML(ph[0][0]) + (isAI(ph[0][0]) ? AI_TAG : "") + "</span>" : "";
+    var photo = ph.length ? '<span class="pc-photo">' + thumbHTML(ph[0][0], "", { eager: eager }) + (isAI(ph[0][0]) ? AI_TAG : "") + "</span>" : "";
     return '<li' + row + (alternative ? ' data-plan-kind="' + alternative.kind + '"' : "") + '>' + '<button type="button" class="pcard" data-day="' + day.id + '" data-i="' + i + '" data-key="' + it.p + '" aria-haspopup="dialog">' +
       '<time>' + it.t + endTime + '</time><span class="pc-copy"><b class="pc-name">' + name + '</b><span class="pc-meta">' + stopCue(day, it, i) + '</span></span>' + photo + CHEVRON + change + '</button></li>';
   }
@@ -2498,7 +2464,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     var slides = ph.map(function (x, i) {
       // The first slide shows the card's small photo (usually cached) until the large one arrives.
       var bg = [i ? "" : "url(img/s/" + x[0] + ".webp)", lqURL(x[0])].filter(Boolean).join(",");
-      return '<figure class="gal-slide' + (i ? "" : " pre") + '"' + (bg ? ' style="background-image:' + bg + '"' : "") + '><img class="ph" src="img/' + x[0] + '.webp" alt="' + x[1] + '"' +
+      return '<figure class="gal-slide"' + (bg ? ' style="background-image:' + bg + '"' : "") + '><img class="ph" src="img/' + x[0] + '.webp" alt="' + x[1] + '"' +
         (i > 1 ? ' loading="lazy"' : "") + (i ? "" : ' fetchpriority="high"') + ' decoding="async">' + (isAI(x[0]) ? AI_TAG : "") + "</figure>";
     }).join("");
     var controls = ph.length > 1 ?
@@ -2591,51 +2557,40 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     });
   }
   function sectionHTML(title, body) { return '<section class="sh-sec"><h4>' + title + "</h4>" + body + "</section>"; }
-  // Route steps carry clock times, or "+N" minutes from the stop's start when a place appears at different times.
-  function stepTime(label, start) {
-    if (label.charAt(0) !== "+") return label;
-    var n = Number(label.slice(1));
-    if (start) { var m = toMin(start) + n; return pad(Math.floor(m / 60)) + ":" + pad(m % 60); }
-    return n ? n + "분 뒤" : "시작";
-  }
-  // Only the short labels and the passages condensed for field use differ from the full guides.
+  // Dish pictures that come in 960px only. pwa/build.mjs checks this list against the files.
+  var BIG_ONLY = { "icnlunch-3": 1, "panxi-6": 1, "panxi-7": 1, "panxi-8": 1, "panxi-9": 1, "dessert-5": 1 };
+  // What a popup says differently from PLACES: a shorter title, a picture for each dish, and tips that stand in for the place's own.
   var COMPACT_STOPS = {
-    icn: { tips: [["짐부터 부치면", "마감은 14:15예요. 점심은 4층 푸드엠파이어에서 20분 안에 먹어요."],
+    icn: { tips: [["늦게 도착하면", "14:15 마감 전에 짐부터 부쳐요. 점심은 4층 푸드엠파이어에서 20분 안에 먹어요."],
       ["기내 짐", "보조배터리는 용량(Wh·mAh) 표기가 선명한 100Wh 이하만 기내로 가져가요."]] },
     icnlunch: { dishes: ["icnlunch-1", "icnlunch-3"] },
     latenight: { dishes: ["latenight-3"] },
     hotelgz: { tips: [["주변", "린지 죽집까지 걸어서 8분이에요."], ["편의점에 가면", "야식과 24일 아침거리를 한꺼번에 사요."]] },
-    k11: { tips: [["중국어 이름", "IGC 쇼핑몰은 天汇广场이에요."]] },
+    k11: { tips: [["IGC 중국어 이름", '<span class="nowrap" lang="zh-CN">天汇广场</span> · K11 바로 옆 쇼핑몰이에요.']] },
     huishijia: { dishes: [null, "taiping-4"], tips: [["줄서기", '위챗 공식 미니프로그램(<span class="nowrap" lang="zh-CN">惠食佳</span> · <span class="nowrap" lang="zh-CN">1~3人 小桌</span>)에서 원격 줄서기(<span class="nowrap" lang="zh-CN">立即取号</span>)를 확인해요. 순번이 지나면 처음부터 다시 뽑아야 해요.'],
       ["도착", "저녁 영업은 17:30 시작이에요. 16:35에 출발해 17:00쯤 미리 도착하고, 대기가 40분이 안 되면 기다려요."],
       ["다른 식당", '40분 이상이거나 마감이면 10m 옆 저바(<span class="nowrap" lang="zh-CN">啫八 滨江店</span> · 저녁 17:50 시작 · 3인은 <span class="nowrap" lang="zh-CN">中桌</span> · 같은 미니프로그램 원격 줄서기 가능)로 옮겨요. 둘 다 만석이면 택시로 5~10분 거리의 해안루(<span class="nowrap" lang="zh-CN">海晏楼 滨江东路店</span>)나 타워 광장 안에서 먹어요.'],
-      ["현지 확인", "12/25 성탄절 10% 추가요금 여부와 최종 발권 통과는 당일 확인해요."]] },
+      ["현지 확인", "12/25 성탄절 10% 추가요금 여부와 번호표가 실제로 나오는지는 당일 확인해요."]] },
     haixin: { tips: [["가족사진", "19:15쯤 다리 중앙에서 불 켜진 광저우타워를 뒤에 두고 찍어요."], ["피곤하면", "혜식가에서 바로 베이징루로 가면 20:55쯤 숙소에 도착해요."]] },
     szlunch: { dishes: ["szlunch-1"], tips: [["번호표", "점심은 11:00~15:00에 해요. 번호표는 현장에서만 줘서 도착하자마자 받아요."],
-      ["다른 식당", '같은 지하 1층 대용수하(<span class="nowrap" lang="zh-CN">大榕树下顺德菜</span>)나 서구 1층 당궁소취(<span class="nowrap" lang="zh-CN">唐宫小聚</span>)로 옮겨요.']] },
+      ["30분 이상 기다리면", '같은 지하 1층 대용수하(<span class="nowrap" lang="zh-CN">大榕树下顺德菜</span>)나 서구 1층 당궁소취(<span class="nowrap" lang="zh-CN">唐宫小聚</span>)로 옮겨요.']] },
     szdinner: { dishes: ["szdinner-1"], tips: [["줄서기", '일몰을 보며 17:30에 중국 맛집 앱(<span class="nowrap" lang="zh-CN">大众点评</span>)에서 줄서기(<span class="nowrap" lang="zh-CN">排队</span>)를 눌러요.'],
       ["다른 식당", '순더 요리집(<span class="nowrap" lang="zh-CN">巡味顺德菜</span>)이나 거위 요리집(<span class="nowrap" lang="zh-CN">陈鹏鹏卤鹅饭店</span>)으로 가요. 걸어서 5분이에요.']] },
     seadinner: { dishes: ["seadinner-ai-1"] },
-    chen: {
-      steps: ["<b>정문</b> 여권 원본과 위챗 주문 바코드(QR)를 보여 주고 들어가요. 대문에 그린 수호신 그림과 앞벽의 벽돌 조각을 봐요.", "<b>취현당</b> 가운데 길을 따라 중심 건물로 이동",
-        "<b>마당</b> 지붕 용마루의 도자 인형 올려다보기", "<b>회랑과 전시실</b> 상아 조각과 자수 감상"],
-      tips: [["가족사진", "정문 앞 광장 끝에서 찍으면 지붕 장식까지 한 장에 담겨요."],
-        ["환불", "못 가게 되면 24일 18:00 전에 위챗에서 전액 환불받아요."]]
-    },
+    chen: { tips: [["가족사진", "정문 앞 광장 끝에서 찍으면 지붕 장식까지 한\u00a0장에 담겨요."],
+      ["환불", "못 가게 되면 24일 18:00 전에 위챗에서 전액 환불받아요."]] },
     panxi: { dishes: ["panxi-6", "panxi-7", "panxi-8", "panxi-9", "panxi-10"] },
     yongqingfang: { title: "영경방" },
-    opera: { sum: "연못과 회랑을 따라 건물 바깥만 둘러봐요." },
-    dessert: { title: "남신과 연향루", sum: "우유 디저트 두 그릇과 연향루의 낱개 과자", dishes: ["dessert-2", "dessert-5"],
+    dessert: { title: "남신과 연향루", dishes: ["dessert-2", "dessert-5"],
       tips: [["시식", '닭 과자(<span lang="zh-CN">鸡仔饼</span>)는 돼지비계가 들어 한국에 못 가져가요. 여기서 맛만 봐요.']] },
-    shamian: { title: "사몐 섬", sum: "반얀나무 그늘 아래 붉은 벽돌 건물과 성당" },
+    shamian: { title: "사몐 섬" },
     whiteswan: { title: "백천아빈관" },
     cantodinner: { dishes: ["qiaomei-2", "qiaomei-1"] },
-    cruise: { title: "주강 유람선", sum: "2층 자리에 앉아 주강 야경을 봐요." },
-    cathedral: { sum: "불이 켜져 있으면 트리와 두 첨탑을 5~10분 봐요." }
+    cruise: { title: "주강 유람선" }
   };
   function compactFacts(key, p) {
     var facts = p.facts || [];
-    if (key === "beijinglu") facts = [["연향루", "北京路313号 · 21:00 마감"], ["대불사 야경", "19:00~21:30"]];
+    if (key === "beijinglu") facts = [["연향루", '<span lang="zh-CN">北京路313号</span> · 21:00 마감'], ["대불사 야경", "19:00~21:30"]];
     if (key === "chen") {
       var byLabel = Object.fromEntries(facts);
       facts = [["예약 입장", byLabel["예약 입장"]], ["입장 준비", byLabel["입장"]],
@@ -2689,10 +2644,11 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       return "<li" + attr + ">" + label + meta(t[1]) + "</li>";
     }).join("") + "</ul></section>";
   }
+  // Folded at the foot of the popup. Without stories there is nothing to fold: compactBody shows `about` itself.
   function compactStories(p) {
-    var stories = p.story || [];
-    if (!p.about && !stories.length) return "";
-    var title = '<span class="tale-t"><b>알고 보면 더 재밌는 <span class="nowrap">이야기' + SEP + (stories.length + (p.about ? 1 : 0)) + '</span></b>' + (stories.length ? '<span class="sr-only"> </span><small>' + stories[0][0] + '</small>' : "") + '</span>';
+    var stories = p.story;
+    if (!stories) return "";
+    var title = '<span class="tale-t"><b>알고 보면 더 재밌는 <span class="nowrap">이야기' + SEP + (stories.length + (p.about ? 1 : 0)) + '</span></b>' + '<span class="sr-only"> </span><small>' + stories[0][0] + '</small></span>';
     return '<details class="tale"><summary>' + ICONS.book + title + '</summary><div class="tale-b">' + (p.about ? "<p>" + p.about + "</p>" : "") +
       stories.map(function (s) {
         var pic = s[2] ? '<span class="tale-ph">' + thumbHTML(s[2], "(min-width: 600px) 520px, 92vw") + (isAI(s[2]) ? AI_TAG : "") + "</span>" : "";
@@ -2702,20 +2658,20 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
   function compactBody(key, ctx) {
     var p = PLACES[key], brief = COMPACT_STOPS[key] || {};
     var h = '<div class="sh-overview"><div class="sh-title"><div class="sh-names"><h3 id="sh-name">' + meta(brief.title || p.name) + '</h3>' +
-      (p.zh ? '<span class="sh-zh" lang="zh-CN">' + meta(p.zh) + '</span>' : "") + '</div><p class="sh-sum">' + meta(brief.sum || ctx.sum || "") + '</p>' +
-      placeActions(key, p, !!ctx.from && ctx.from.mode === "walk") + '</div>' + galleryHTML(key) + compactFacts(key, p) + '</div>';
+      (p.zh ? '<span class="sh-zh" lang="zh-CN">' + meta(p.zh) + '</span>' : "") + '</div>' + (ctx.sum ? '<p class="sh-sum">' + meta(ctx.sum) + '</p>' : "") +
+      placeActions(key, p, !!ctx.from && ctx.from.mode === "walk") + '</div>' + galleryHTML(key) + compactFacts(key, p) + (p.about && !p.story ? '<p class="sh-about">' + p.about + '</p>' : "") + '</div>';
     if (p.eat) {
       var menu = p.eat.some(function (e) { return /[\u4e00-\u9fff]/.test(e[0]); }) ?
         '<button type="button" class="btn show-menu" data-menu="' + key + '" aria-haspopup="dialog">' + ICONS.expand + '메뉴 크게 보여주기</button>' : "";
       h += '<section class="sh-sec"><div class="sh-sec-head"><h4>먹을 것<span class="h4-sub">' + SEP + p.eat.length + '</span></h4>' + menu + '</div><div class="eat">' + p.eat.map(function (e, i) {
         var pic = brief.dishes && brief.dishes[i];
-        return '<div><span class="dish-photo">' + (pic ? '<img class="ph" loading="lazy" decoding="async" src="img/' + pic + '.webp" alt="">' + (isAI(pic) ? AI_TAG : "") : ICONS.bowl) + '</span><b>' + (e[1] || e[0]) + '</b>' +
-          (e[1] ? '<span lang="zh-CN">' + e[0] + '</span>' : "") + (e[3] ? '<span class="eat-p">' + e[3] + '</span>' : "") + (e[2] ? "<p>" + e[2] + "</p>" : "") + '</div>';
+        return '<div><span class="dish-photo">' + (pic ? '<img class="ph" loading="lazy" decoding="async" src="img/' + (BIG_ONLY[pic] ? "" : "s/") + pic + '.webp" alt="">' + (isAI(pic) ? AI_TAG : "") : ICONS.bowl) + '</span><b>' + (e[1] || e[0]) + '</b>' +
+          (e[1] ? '<span lang="zh-CN">' + e[0] + '</span>' : "") + (e[2] ? "<p>" + e[2] + "</p>" : "") + '</div>';
       }).join("") + '</div></section>';
     }
-    if (p.route) h += sectionHTML(p.routeTitle || "이렇게 돌아봐요", '<ol class="route">' + p.route.map(function (r, i) {
+    if (p.route) h += sectionHTML(p.routeTitle || "이렇게 돌아봐요", '<ol class="route">' + p.route.map(function (r) {
       // A step may carry a sentence for the staff, shown where it is needed.
-      return '<li><span class="rt-t">' + stepTime(r[0], ctx.start) + '</span><span>' + (brief.steps && brief.steps[i] || r[1]) + '</span>' +
+      return '<li><span class="rt-t">' + r[0] + '</span><span>' + r[1] + '</span>' +
         (r[2] ? '<div class="staff-tip">' + phraseHTML("직원에게 보여줄 중국어", r[2], r[3], key) + '</div>' : "") + '</li>';
     }).join("") + '</ol>');
     return h + compactGo(key, p, ctx) + compactTips(p, brief, ctx.planB, key) + compactStories(p);
@@ -2795,8 +2751,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     var zoned = o.items.some(function (x) { return x.k; });
     var when = '<span class="when-date">12/' + day.num + '(' + day.dow + ')' + SEP + it.t + (it.end ? '~' + it.end : "") + '</span>' +
       '<span class="when-extra">' + (zoned ? (it.k || "중국 시간") : "") + (it.end ? ' (' + dur(it.t, it.end) + ')' : "") + '</span>';
-    openSheet({ key: it.p, when: when, ctx: { name: it.name, sum: it.sum, from: from, to: to, toName: toName,
-      start: it.t, arrive: arrive, depart: depart, planB: PLAN_B[dayId] && PLAN_B[dayId][it.p] },
+    openSheet({ key: it.p, when: when, ctx: { sum: it.sum, from: from, to: to, toName: toName, arrive: arrive, depart: depart, planB: PLAN_B[dayId] && PLAN_B[dayId][it.p] },
       nav: { dayId: dayId, route: route, list: list, pos: list.indexOf(i), names: list.map(function (k) { return footName(o.items[k].p); }) } });
   }
   shPrev.addEventListener("click", function () { if (nav && nav.pos > 0) openStop(nav.dayId, nav.list[nav.pos - 1]); });
@@ -3104,7 +3059,6 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       if (self.moved) return;
       var m = e.target.closest("[data-k]");
       if (m && opts.onPick) opts.onPick(m.getAttribute("data-k"), e.detail === 0);
-      else if (!m && opts.onBlank && !e.target.closest("button")) opts.onBlank();
     });
     if (opts.gestures) this.bindGestures();
   }
@@ -3189,7 +3143,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     var onscreen = list.filter(function (o) { return o.x > -40 && o.x < W + 40 && o.y > -40 && o.y < H + 40; });
     // Let each visible stop keep an independent touch area. A fine leader
     // connects displaced numbers back to their actual position on the route.
-    var pins = onscreen.filter(function (o) { return o.m.kind !== "dot" && o.x >= 0 && o.y >= 0 && o.x <= W && o.y <= H; });
+    var pins = onscreen.filter(function (o) { return o.x >= 0 && o.y >= 0 && o.x <= W && o.y <= H; });
     if (W >= 100 && H >= 100) {
       for (var pass = 0; pass < 5; pass++) {
         relax(pins, pins.length > 6 && H > 245 ? 61 : 46, W, H);
@@ -3210,14 +3164,11 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     var labels = [];
     list.forEach(function (o) {
       var m = o.m, inside = o.x >= 8 && o.x <= W - 8 && o.y >= 8 && o.y <= H - 8;
-      if (!inside) {
-        if (m.edge && sc.from) h += self.edge(sc.from, o, m.edge, m.dim, taken);
-        return;
-      }
-      var r = m.kind === "dot" ? 6 : m.cur ? 22 : 16;
+      if (!inside) return;
+      var r = m.cur ? 22 : 16;
       taken.push([o.x - r, o.y - r, o.x + r, o.y + r]);
       h += markSVG(m, o.x, o.y);
-      if (m.label && !fast) labels.push({ text: m.label, x: o.x, y: o.y, r: r, cls: "lb" + (m.kind === "alt" ? " lb-alt" : "") + (m.dim ? " rt-dim" : ""), pri: m.pri == null ? 2 : m.pri });
+      if (m.label && !fast) labels.push({ text: m.label, x: o.x, y: o.y, r: r, cls: "lb" + (m.dim ? " rt-dim" : ""), pri: m.pri == null ? 2 : m.pri });
     });
     if (!fast) {
       (MAPLBL[sc.city] || []).forEach(function (l) {
@@ -3229,16 +3180,6 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     }
     h += this.scale();
     this.ov.innerHTML = h;
-  };
-  MapView.prototype.edge = function (from, o, text, dim, taken) {
-    var f = this.scr(from), W = this.W, H = this.H, m = 18, dx = o.x - f[0], dy = o.y - f[1], t = 1;
-    if (dx < 0) t = Math.min(t, (m - f[0]) / dx); else if (dx > 0) t = Math.min(t, (W - m - f[0]) / dx);
-    if (dy < 0) t = Math.min(t, (m - f[1]) / dy); else if (dy > 0) t = Math.min(t, (H - m - f[1]) / dy);
-    var x = f[0] + dx * t, y = f[1] + dy * t;
-    var ar = ["→", "↘", "↓", "↙", "←", "↖", "↑", "↗"][((Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) % 8) + 8) % 8];
-    var w = Math.round(textW(text) + 30), bx = Math.max(6, Math.min(W - w - 6, x - w / 2)), by = Math.max(6, Math.min(H - 58, y - 12));
-    taken.push([bx, by, bx + w, by + 24]);
-    return '<g class="edge' + (dim ? " rt-dim" : "") + '"><rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + w + '" height="24" rx="12"/><text x="' + (bx + w / 2).toFixed(1) + '" y="' + (by + 16).toFixed(1) + '" text-anchor="middle">' + text + " " + ar + "</text></g>";
   };
   MapView.prototype.scale = function () {
     var mpp = 10 / this.s, steps = [50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000], d = steps[0];
@@ -3290,8 +3231,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
   };
   function markSVG(m, x, y) {
     var t = 'transform="translate(' + x.toFixed(1) + " " + y.toFixed(1) + ')"', k = m.k ? ' data-k="' + m.k + '" tabindex="0" role="button" aria-label="' + (m.aria || m.label || "") + '"' : "";
-    if (m.kind === "dot") return '<circle class="sd' + (m.dim ? " rt-dim" : "") + '" r="5" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" style="fill:' + m.color + '"/>';
-    var cls = "mk" + (m.kind === "home" ? " mk-home" : m.kind === "alt" ? " mk-alt" : "") + (m.cur ? " selected" : "");
+    var cls = "mk" + (m.kind === "home" ? " mk-home" : "") + (m.cur ? " selected" : "");
     var inner = m.kind === "home" ? '<rect x="-17" y="-14" width="34" height="28" rx="10"/>' + '<g transform="scale(1.45)">' + HOUSE + '</g>'
       : '<circle class="mk-dot" r="' + (m.cur ? 18 : 15) + '"/><text class="mk-num" dy="4.8">' + (m.num == null ? "" : m.num) + "</text>";
     return "<g class=\"" + cls + '" ' + t + k + ">" + (m.k ? '<circle class="mk-hit" r="23"/>' : "") + (m.cur ? '<circle class="mk-ring" r="21"/>' : "") + inner + "</g>";
@@ -3551,8 +3491,11 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     }
   };
   // Single published family artifact URL; #d<n>only opens straight into that day's film.
-  var GUIDE_URL = "https://tsagi2045.github.io/gzsz-2026-x7k9/";
-  function filmShareUrl(dayId) { return GUIDE_URL + "#" + dayId + "only"; }
+  var GUIDE_URL = "https://claude.ai/artifact/YFqHovdQMxY8fFXiCZxAP4";
+  // The copy on GitHub Pages hands out its own address.
+  function filmShareUrl(dayId) {
+    return (location.hostname.endsWith(".github.io") ? location.origin + location.pathname : GUIDE_URL) + "#" + dayId + "only";
+  }
   var FILM_MUSIC = { "audio/film-3.mp3": "Guzheng City", "audio/film-4.mp3": "Chill Wave" };
   var FILM_PREVIEW = "", FILM_TRACK = "";
   function filmOn(day) { var X = FILM[day.id]; return !!X && (X.live || FILM_PREVIEW === day.id); }
@@ -3735,7 +3678,13 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     var recapItems = X.recapItems ? X.recapItems : pre.map(function (c) { return { key: c.key, t: c.t, name: c.name, what: c.recapWhat || c.what, ph: c.ph }; }).concat(stops.slice(1, n + 1));
     return { day: day, o: o, city: city, X: X, pre: pre, post: post, cuts: cuts, leg1Scene: leg1Scene, n: n, stops: stops, pinIds: pinIds, pinOf: pinOf, legs: legs, pts: stops.map(function (s) { return s.pt; }), scenes: S, placeScene: placeScene, groups: G, total: at, leave: leave, back: back, mood: mood, cover: cover, coverStop: coverStop, coverPh: coverPh, recapItems: recapItems };
   }
-  function filmLen(day) { var s = Math.round(filmModel(day).total / 1000); return Math.floor(s / 60) + ":" + pad(s % 60); }
+  // The banner shows this on every draw of a day. A preview link can change the film, so it is part of the memo's name.
+  var FILM_LEN = {};
+  function filmLen(day) {
+    var id = day.id + ":" + FILM_PREVIEW;
+    if (!FILM_LEN[id]) { var s = Math.round(filmModel(day).total / 1000); FILM_LEN[id] = Math.floor(s / 60) + ":" + pad(s % 60); }
+    return FILM_LEN[id];
+  }
   // A camera frames a box of the map inside the picture, leaving `p` (top, right, bottom, left) clear; world * s + (tx, ty) = screen.
   function camOf(b, W, H, p, minSpan, maxS) {
     var w = Math.max(b[2] - b[0], minSpan, 1), h = Math.max(b[3] - b[1], minSpan, 1), iw = W - p[1] - p[3], ih = H - p[0] - p[2], s = Math.min(iw / w, ih / h, maxS);
@@ -4740,7 +4689,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     var p = PLACES[h.key];
     return '<article class="hcard"><div class="h-top"><span>' + meta(h.label) + '</span><span class="booking-badge confirmed">' + ICONS.check + ' ' + h.status + '</span></div>' +
       '<h3>' + p.name + '</h3><p class="h-price">' + manwon(h.price) + ' 결제</p>' + travelActions(h.key) +
-      '<dl class="h-facts"><dt>방</dt><dd>' + meta(h.room) + "</dd><dt>위치</dt><dd>" + h.near + "</dd><dt>시간</dt><dd>" + meta(h.times) + '</dd><dt>취소</dt><dd>' + h.cancel + "</dd></dl></article>";
+      '<dl class="h-facts"><dt>방</dt><dd>' + meta(h.room) + "</dd><dt>위치</dt><dd>" + h.near + "</dd><dt>시간</dt><dd>" + meta(h.times) + "</dd>" + (h.cancel ? "<dt>취소</dt><dd>" + h.cancel + "</dd>" : "") + "</dl></article>";
   }
   function staysHTML() {
     return '<section class="ref" id="stay" aria-labelledby="stay-h"><div class="sec-head"><h2 id="stay-h">숙소</h2></div>' +
@@ -4789,7 +4738,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
         return true;
       }
       if (a === "open") { stopPlay(); openStop(dm.day.id, Number(mb.dataset.i)); return true; }
-      if (a === "hotel") { stopPlay(); var hp = PLACES[mb.dataset.key]; if (hp) openSheet({ key: mb.dataset.key, when: "숙소 안내", ctx: { sum: hp.about || "" } }); return true; }
+      if (a === "hotel") { stopPlay(); var hp = PLACES[mb.dataset.key]; if (hp) openSheet({ key: mb.dataset.key, when: "숙소 안내", ctx: {} }); return true; }
       if (a === "play") { startPlay(); return true; }
       if (a === "next") { stopPlay(); dm.k = Math.min(dm.r.stops.length - 1, dm.k + 1); renderDayMap(true); return true; }
     }
@@ -4861,7 +4810,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     ["haizhu", false, "12/25 하이주습지", "광저우 도착 후 위챗 확인 · 안 열리면 북문 매표소 현장 구매"]
   ];
   function bookingBadge(b) {
-    return '<span class="booking-badge' + (b[1] ? ' confirmed">' + ICONS.check + ' 예약 확정' : '">예약 예정') + "</span>";
+    return '<span class="booking-badge' + (b[1] ? ' confirmed">' + ICONS.check + ' 예약 확정' : '">현지 확인') + "</span>";
   }
   function bookingsHTML() {
     // What is still open comes first; the settled ones need only a tick.
@@ -4892,16 +4841,16 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       ["위챗 확인", '광저우 도착 후 위챗 <span class="nowrap" lang="zh-CN">海珠湿地</span>에서 25일 입장을 확인해요. 한국에서는 접속이 막혀 있어 현지에서만 볼 수 있어요.'],
       ["안 열리면", "25일 습지 북문 매표소에서 여권 원본으로 현장 구매(1장 20위안 안팎)하면 돼요."]] },
     { when: "12월 25일 오후 (현지)", title: "혜식가 대기·추가요금 확인", rows: [
-      ["줄서기", '타워 광장 카페에서 위챗 공식 미니프로그램(<span class="nowrap" lang="zh-CN">惠食佳</span>)으로 대기 팀 수와 <span class="nowrap" lang="zh-CN">立即取号</span> 최종 발권 통과 여부를 확인해요.'],
+      ["줄서기", '타워 광장 카페에서 위챗 공식 미니프로그램(<span class="nowrap" lang="zh-CN">惠食佳</span>)으로 대기 팀 수를 보고, <span class="nowrap" lang="zh-CN">立即取号</span>를 눌러 번호표가 실제로 나오는지 확인해요.'],
       ["추가요금", "성탄절 10% 추가요금 적용 여부는 입장 시 확인해요."]] },
-    { when: "12월 27일 밤", title: "공항 택시 예약", rows: ["다음 날 05:20 출발로 예약해요. 짐이 늘었으면 6인승(六座)으로 불러요."] }
+    { when: "12월 27일 밤", title: "공항 택시 예약", rows: ['다음 날 05:20 출발로 예약해요. 짐이 늘었으면 6인승(<span class="nowrap" lang="zh-CN">六座</span>)으로 불러요.'] }
   ];
   function prepRowsHTML(rows) {
     if (!Array.isArray(rows[0])) return rows.map(function (r) { return "<p>" + r + "</p>"; }).join("");
     return '<dl class="prep-dl">' + rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("") + "</dl>";
   }
   function prepHTML() {
-    return PREP.map(function (p) { return "<li" + (p.done ? ' class="prep-done"' : "") + '><p class="prep-when">' + (p.done || p.when) + '</p><div class="prep-what"><p><b>' + p.title + "</b></p>" + prepRowsHTML(p.rows) + "</div></li>"; }).join("");
+    return PREP.map(function (p) { return "<li" + (p.done ? ' class="prep-done"' : "") + '><p class="prep-when">' + meta(p.when + (p.done ? " · " + p.done : "")) + '</p><div class="prep-what"><p><b>' + p.title + "</b></p>" + prepRowsHTML(p.rows) + "</div></li>"; }).join("");
   }
   var nowEl = document.getElementById("now");
   function chinaNow() {
@@ -4989,7 +4938,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       var day = n.y === 2026 && n.m === 12 ? DAYS.filter(function (d) { return Number(d.num) === n.d; })[0] : null;
       if (!day) { nowEl.hidden = true; return; }
       var at = momentsAt(day, n.min), cur = at.cur, nxt = at.nxt;
-      html = '<div class="now-top"><span class="now-badge">여행 ' + (1 - left) + '일차</span><span class="now-sub">12월 ' + day.num + "일 " + day.dowL + SEP + "지금 " + pad(Math.floor(n.min / 60)) + ":" + pad(n.min % 60) + "</span></div>" +
+      html = '<div class="now-top"><span class="now-badge">여행 ' + (1 - left) + '일차</span><span class="now-sub">12월 ' + day.num + "일 " + day.dowL + SEP + "중국 시각 " + pad(Math.floor(n.min / 60)) + ":" + pad(n.min % 60) + "</span></div>" +
         (cur ? '<p class="now-row"><small>지금</small><span><b>' + meta(cur.name) + "</b>" + SEP + (cur.k && cur.end && !cur.endK ? cur.t + "(한국 시간)~" + cur.end : !cur.k && cur.end && cur.endK ? cur.t + "(중국 시간)~" + cur.end + "(한국 시간)" : cur.t + (cur.end ? "~" + cur.end : "") + (cur.k || cur.endK ? "(한국 시간)" : "")) + "</span></p>" : "") +
         '<p class="now-row"><small>다음</small><span>' + (nxt ? "<b>" + meta(nxt.name) + "</b>" + SEP + nxt.t + (nxt.k ? "(한국 시간)" : "") : "오늘 일정은 끝났어요. 푹 쉬어요") + "</span></p>" +
         '<button type="button" class="btn btn-primary" data-v="' + day.id + '">오늘 일정 보기</button>';
@@ -5002,8 +4951,8 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
   /* ---------- cards for drivers, hosts and restaurant staff ---------- */
   var TAXI_NOTE = {
     cruise: "성탄 전야 통제 시 해주광장(海珠广场) 하차 후 강변길 도보 8분",
-    hotelsz: "1층 건물 안내 데스크(一楼物业前台)에서 8층 821호 직원 호출",
-    can: "디디는 P8 주차빌딩 2층(P8停车楼2F) · 호출 화면에 차 번호 입력",
+    hotelsz: '1층 건물 안내 데스크(<span class="nowrap" lang="zh-CN">一楼物业前台</span>)에서 8층 821호 직원 호출',
+    can: '디디는 P8 주차빌딩 2층(<span class="nowrap" lang="zh-CN">P8停车楼2F</span>) · 호출 화면에 차 번호 입력',
     gzsouth: "광저우남역 도착 후 여권 원본 실명 확인 · 개찰구 6/B6 전광판 확인"
   };
   // A second drop-off for when the road to the first is closed, with the walk from there. Every card opens on the first.
@@ -5166,10 +5115,9 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(copy).then(ok, fail); else fail(); } catch (err) { fail(); }
   });
   document.addEventListener("click", function (e) {
-    // A button names a place (its card follows PLACES, so a booking fix shows everywhere) or carries the text itself.
+    // The button names a place and its card follows PLACES, so a booking fix shows everywhere.
     var b = e.target.closest(".showzh"), p = b && PLACES[b.dataset.place];
     if (p) showZh(p.zh, p.addr, p.name, b.dataset.place);
-    else if (b) showZh(b.dataset.zh, b.dataset.addr, b.dataset.ko);
   });
 
   /* ---------- start ---------- */
@@ -5233,6 +5181,61 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
   wonify(document.body);
   if (onlyId && FILM[onlyId]) openFilmOnly(onlyId);
   else if (TAB_OF[hash]) goTo(hash);
+
+  /* ---------- the copy on GitHub Pages also opens without the internet ---------- */
+  // Nothing past this line runs in the Claude artifact or in a plain local test: no worker, no manifest, no extra request.
+  // pwa/build.mjs makes that copy; ?pwa=1 turns this on when it is tried out on this computer.
+  var PWA_ON = location.hostname.endsWith(".github.io") || ((location.hostname === "127.0.0.1" || location.hostname === "localhost") && location.search.indexOf("pwa=1") >= 0);
+  if (PWA_ON) (function () {
+    [["manifest", "manifest.webmanifest"], ["apple-touch-icon", "icon-192.png"]].forEach(function (l) {
+      var link = document.createElement("link");
+      link.rel = l[0]; link.href = l[1];
+      document.head.appendChild(link);
+    });
+    var sw = navigator.serviceWorker, net = navigator.connection, line = document.getElementById("offline-status");
+    var reg = null, busy = false, timer = 0, pause = 30000;
+    function say(text) { line.innerHTML = meta(text); line.hidden = false; }
+    if (!sw) { say("이 창에서는 저장이 안 돼요. 크롬이나 기본 브라우저로 열어 주세요."); return; }
+    function held() { return filmDlg.open || !!(net && net.saveData); }
+    // The worker stores up to n more files and answers { done, total, saved }.
+    function ask(n) {
+      return new Promise(function (ok, no) {
+        var ch = new MessageChannel();
+        ch.port1.onmessage = function (e) { ok(e.data); };
+        setTimeout(no, 60000, new Error("no answer from the worker"));
+        reg.active.postMessage({ save: n }, [ch.port2]);
+      });
+    }
+    // Five files at a time until all are there. A playing film or the phone's data saver holds it; the events below start it again.
+    function step() {
+      if (!reg || busy) return;
+      var n = held() ? 0 : 5;
+      busy = true;
+      clearTimeout(timer);
+      ask(n).catch(function (err) { console.warn("offline copy:", err); return null; }).then(function (r) {
+        busy = false;
+        if (r && r.done === r.total) { say("다 저장했어요. 인터넷이 없어도 영상과 지도까지 열려요."); return; }
+        if (r && !held() && (r.saved || !n)) { pause = 30000; say("이 폰에 저장하는 중 · " + r.done + "/" + r.total); step(); return; }
+        say("와이파이에서 이 페이지를 열어 두면 이어서 저장해요.");
+        // nothing came through, so it waits a little longer each time
+        if (!held()) { timer = setTimeout(step, pause); pause = Math.min(pause * 2, 600000); }
+      });
+    }
+    window.addEventListener("load", function () {
+      say("이 폰에 저장하는 중이에요.");
+      sw.register("sw.js").then(function () { return sw.ready; }).then(function (r) {
+        reg = r;
+        filmDlg.addEventListener("close", step);
+        if (net && net.addEventListener) net.addEventListener("change", step);
+        window.addEventListener("online", function () { pause = 30000; step(); });
+        sw.addEventListener("controllerchange", step);
+        step();
+      }).catch(function (err) {
+        console.warn("offline copy:", err);
+        say("이 창에서는 저장이 안 돼요. 크롬이나 기본 브라우저로 열어 주세요.");
+      });
+    });
+  })();
 })();
 </script>
 </html>

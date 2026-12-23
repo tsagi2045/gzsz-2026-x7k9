@@ -100,7 +100,7 @@ details[open] > summary::after { transform: rotate(225deg); margin-block: 4px 0;
 /* The line is painted on a real space. A space at the end of a line collapses, so a wrapped row never ends in a stray line. */
 .sep { word-spacing: .7em; background: linear-gradient(currentColor, currentColor) 50% 55% / 1px .78em no-repeat; opacity: .28; }
 /* Flex rows would drop a lone space, and the film keeps its own look: there it stays a box. */
-:is(.part-h, .plan-b-note, .btn, .leg-go, .stop) > .sep, .dm-receipts summary .sep, .tale summary .sep, .fm .sep { display: inline-block; width: 1px; height: .78em; background: currentColor; margin: 0 .48em; vertical-align: -.08em; flex: none; }
+:is(.part-h, .btn, .leg-go, .stop) > .sep, .dm-receipts summary .sep, .tale summary .sep, .fm .sep { display: inline-block; width: 1px; height: .78em; background: currentColor; margin: 0 .48em; vertical-align: -.08em; flex: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .tabs {
   position: fixed; z-index: 20; left: 50%; transform: translateX(-50%); width: min(calc(100% - 28px), 452px);
@@ -213,14 +213,13 @@ details[open] > summary::after { transform: rotate(225deg); margin-block: 4px 0;
 .dv-utility { position: sticky; top: calc(var(--date-h) + env(safe-area-inset-top)); z-index: 3; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; background: white; padding: 2px 0; border-bottom: 1px solid var(--line); }
 .dv-utility h3 { font-size: 16px; font-weight: 750; }
 .dv-utility h3 span { color: var(--accent); }
-.plan-b-switch, .plan-b-note { display: flex; align-items: center; gap: 5px; min-height: 48px; font-size: 14.5px; font-weight: 700; }
-.plan-b-switch .ic, .plan-b-note .ic { width: 16px; height: 16px; color: var(--accent); }
-.plan-b-switch span { margin-left: 3px; border-radius: 16px; width: 39px; height: 24px; padding: 3px; background: #778190; }
-.plan-b-switch span::before { content: ""; display: block; background: white; width: 18px; height: 18px; border-radius: 50%; box-shadow: 0 1px 3px #0002; }
+.plan-b-switch { display: flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; font-weight: 650; color: var(--ink-2); }
+.plan-b-switch[aria-checked=true] { color: var(--accent); }
+.plan-b-switch span { margin-left: 2px; border-radius: 16px; width: 38px; height: 22px; padding: 2px; background: #cfd5df; }
+.plan-b-switch span::before { content: ""; display: block; background: white; width: 18px; height: 18px; border-radius: 50%; box-shadow: 0 1px 2px rgba(0,0,0,.16); }
 .plan-b-switch[aria-checked=true] span { background: var(--accent); }
-.plan-b-switch[aria-checked=true] span::before { transform: translateX(15px); }
-.plan-b-note, .plan-b { display: none; }
-.plan-b-on .plan-b-note { display: flex; width: 100%; background: var(--accent-soft); font-size: 14px; color: var(--accent); padding: 7px 10px; border-radius: 10px; margin-top: 10px; min-height: 38px; }
+.plan-b-switch[aria-checked=true] span::before { transform: translateX(16px); }
+.plan-b { display: none; }
 .plan { --time: 55px; }
 .plan > li { scroll-margin-top: calc(var(--date-h) + env(safe-area-inset-top) + 58px); }
 .plan > li:not(:last-child) { border-bottom: 1px solid var(--line); }
@@ -235,9 +234,8 @@ details[open] > summary::after { transform: rotate(225deg); margin-block: 4px 0;
 .pc-meta { color: var(--ink-2); font-size: 14px; line-height: 1.5; font-weight: 500; letter-spacing: -.03em; }
 .pc-photo { height: 48px; border-radius: 10px; }
 .pc-photo .ai-tag, .dish-photo .ai-tag { inset: auto 0 0; padding: 0; text-align: center; }
-.plan-b-on .plan-b { display: flex; grid-column: 2/-1; gap: 8px; align-items: start; padding: 9px 10px; border-radius: 11px; background: #eff4fb; color: var(--accent); font-size: 14px; font-weight: 550; line-height: 1.55; }
-.plan-b b { flex: none; font-weight: 750; }
-[data-plan-kind=wait] .plan-b { background: #fff5e5; color: #793e06; }
+.plan-b-on .plan-b { display: flex; grid-column: 2/-1; gap: 7px; align-items: baseline; margin-top: 2px; padding: 2px 0 2px 10px; border-left: 2px solid var(--accent); background: transparent; color: var(--ink-2); font-size: 14px; font-weight: 500; line-height: 1.5; letter-spacing: -.02em; word-break: keep-all; }
+.plan-b b { flex: none; font-size: 13.5px; font-weight: 700; color: var(--accent); }
 .rest-line { display: grid; grid-template-columns: var(--time) 1fr; padding: 12px 0; font-size: 16px; font-weight: 650; line-height: 1.5; }
 .rest-line small { display: block; font-size: 15px; font-weight: 500; margin-top: 3px; }
 .rest-line .bring { font-size: 14px; letter-spacing: -.03em; }
@@ -247,22 +245,33 @@ details[open] > summary::after { transform: rotate(225deg); margin-block: 4px 0;
 .plan > li.part-h:first-child { padding-top: 9px; }
 .part-h b { font-weight: 780; }
 .part-h span:last-child { font-size: 15px; font-weight: 550; color: var(--ink-2); }
-.train-time, .flt { background: var(--surface-2); border-radius: var(--r-m); padding: 13px; }
+.train-time { background: var(--surface-2); border-radius: var(--r-m); padding: 13px; }
+.flt { background: #f8f9fb; border: 1px solid var(--line); border-radius: 16px; padding: 13px 15px 12px; }
 .train-time .ic { width: 24px; height: 24px; margin-right: 4px; }
 .train-time small { display: block; margin-top: 2px; font-weight: 550; font-size: 15px; }
-.plan > li:is(.train-time, .p-flight) { margin-block: 10px; border-bottom: 0; }
-.flt-head { font-size: 15px; color: var(--ink-2); margin-bottom: 9px; }
-.flt-head b, .fl-no { color: var(--accent); }
-.flt-row, .fl-route { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; font-size: 15.5px; font-weight: 600; line-height: 1.45; }
+.plan > li:is(.train-time, .p-flight) { margin-block: 12px; border-bottom: 0; }
+.flt-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); margin-bottom: 10px; }
+.flt-head b, .fl-no { color: var(--accent); font-weight: 750; letter-spacing: .01em; }
+.flt-row { display: grid; grid-template-columns: auto minmax(34px, 1fr) auto; align-items: center; gap: 10px; font-size: 14.5px; font-weight: 650; line-height: 1.4; }
+.fl-route { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; font-size: 15.5px; font-weight: 600; line-height: 1.45; }
 .flt-row p:last-child, .fl-route span:last-child { text-align: right; }
-.flt-t, .fl-route b { display: block; font-size: 21px; letter-spacing: -.03em; }
-.flt-row small { display: block; font-weight: 500; }
-.flt-arrow, .arrow { font-size: 20px; color: var(--accent); }
+.flt-t { display: block; font-size: 22px; font-weight: 780; line-height: 1.2; letter-spacing: -.03em; font-variant-numeric: tabular-nums; margin-bottom: 2px; }
+.fl-route b { display: block; font-size: 21px; letter-spacing: -.03em; }
+.flt-row small { display: block; font-size: 13.5px; font-weight: 500; color: var(--ink-2); }
+.flt-track { display: flex; align-items: center; gap: 6px; align-self: start; margin-top: 6px; color: var(--accent); }
+.flt-track::before, .flt-track::after { content: ""; flex: 1; height: 1px; background: #cbd3df; }
+.flt-track .ic { width: 15px; height: 15px; flex: none; }
+.flt-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 0; margin-top: 11px; padding-top: 10px; border-top: 1px dashed #d3dae4; font-size: 13.5px; font-weight: 500; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.flt-foot b { color: var(--ink); font-weight: 700; }
+.flt-foot .sep { display: inline-block; width: 1px; height: .78em; background: #c2cad6; margin: 0 .52em; vertical-align: -.08em; flex: none; }
+.arrow { font-size: 20px; color: var(--accent); }
 /* On the day itself the rows behind us step back, still dark enough to read in full sun, and the one we are on is tinted.
    A finished errand steps back the same way. */
 .plan > .is-past, .prep-done { --ink: #4e5663; --ink-2: #4e5663; --accent: #4e5663; --walk: #4e5663; color: #4e5663; }
 .is-past :is(time, .pc-meta, .chev) { color: inherit; }
-.is-past :is(.pc-badge, .plan-b) { color: inherit; background: var(--surface-2); }
+.is-past .pc-badge { color: inherit; background: var(--surface-2); }
+.is-past .plan-b { color: inherit; background: transparent; border-left-color: rgba(78,86,99,.35); }
+.is-past .plan-b b { color: inherit; }
 .is-past .pc-photo { opacity: .68; }
 .plan > .is-now:not(.train-time, .p-flight) { margin-inline: -8px; padding-inline: 8px; border-color: transparent; border-radius: 14px; background: var(--accent-soft); }
 .is-now .pc-badge:not(.confirmed) { background: rgba(255,255,255,.82); }
@@ -272,7 +281,7 @@ details[open] > summary::after { transform: rotate(225deg); margin-block: 4px 0;
 /* Daily budget, receipts and packing */
 .dv-extras { margin-top: 12px; padding-top: 22px; border-top: 1px solid var(--line); }
 .dm-head small { font-size: 13.5px; font-weight: 550; margin-left: 4px; color: var(--ink-2); }
-.dm-receipts summary .sep, .plan-b-note .sep { margin-inline: .16em; }
+.dm-receipts summary .sep { margin-inline: .16em; }
 .dm-currency, .map-cities { display: flex; padding: 3px; align-items: center; background: var(--surface-2); border-radius: 30px; }
 .dm-currency button, .map-cities button { text-align: center; font-size: 14.5px; font-weight: 700; color: var(--ink-2); padding-inline: 12px; border-radius: 24px; min-width: 52px; }
 .dm-currency button[aria-pressed=true], .map-cities button[aria-pressed=true], .stop[aria-pressed=true] { color: white; background: var(--accent); border-color: var(--accent); }
@@ -550,10 +559,9 @@ dialog.lightbox { inset: 0; border: 0; margin: 0; width: 100%; height: 100%; max
 .sh-tips .ic { width: 16px; height: 16px; vertical-align: middle; }
 /* A phone number to call from a popup keeps a full touch target. */
 .sh-tips a.linkbtn { display: inline-flex; align-items: center; min-height: 44px; }
-.sh-tips [data-plan-kind] { padding: 12px 14px; border-radius: 12px; color: var(--accent); font-weight: 550; background: #eff4fb; }
-.sh-tips [data-plan-kind=wait] { background: #fff5e5; color: #793e06; }
-.sh-tips [data-plan-kind] b { color: inherit; }
-.sh-tips [data-plan-kind] + li { border: 0; margin-top: 4px; }
+.sh-tips [data-plan-kind] { padding: 3px 0 3px 12px; margin: 10px 0; min-height: 0; border-left: 2.5px solid var(--accent); border-radius: 0; color: var(--ink); font-weight: 500; background: transparent; }
+.sh-tips [data-plan-kind] b { color: var(--accent); font-size: 14.5px; }
+.sh-tips [data-plan-kind] + li { border-top: 1px solid var(--line); }
 .staff-tip > div, .sh-sec-head { display: flex; gap: 6px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 .sh-sec-head { margin-bottom: 6px; }
 .sh-sec-head h4 { margin-bottom: 0; }
@@ -1411,7 +1419,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       routeTitle: "순서",
       facts: [["체크인","13:15쯤 열림 · 14:15 마감"],["탑승","15:45 시작 · 16:15 출발"],["짐","각자 23kg 1개 + 기내 8kg"],["비행","4시간 15분 · 기내식"]],
       about: "중국남방항공은 제1터미널에서 타요. 카운터 위치는 당일 출발 안내판이나 항공사 앱에서 확인해요.",
-      route: [["12:40","엄마와 막내가 인천공항 1터미널 파리바게트에서 만나 3층 카운터로 가요."],["13:15","3층 CZ3062 카운터 앞에서 형과 만나 체크인·짐 부치기(마감 14:15, 세 변 합 158cm 이하)"],["13:45","4층 손수헌에서 점심"],["14:35","보안검색과 출국 심사. 스마트패스를 등록해 뒀으면 더 빨리 들어가요."],["15:15","면세구역에서 쉬다가 탑승구 위치 확인"],["15:45","탑승"]]
+      route: [["12:40","가족 모두 인천공항 1터미널 파리바게트에서 만나요."],["12:45","4층 서편 손수헌에서 점심(만석이면 같은 층 푸드엠파이어)"],["13:35","3층 CZ3062 카운터에서 체크인·짐 부치기(마감 14:15, 세 변 합 158cm 이하)"],["14:15","보안검색과 출국 심사. 스마트패스를 등록해 뒀으면 더 빨리 들어가요."],["15:15","면세구역에서 쉬다가 탑승구 위치 확인"],["15:45","탑승"]]
     },
     icnlunch: {
       name: "손수헌",
@@ -1419,7 +1427,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       facts: [["점심 값","세 그릇 4.5만원"],["영업","매일 06:00~22:00"],["예약","안 받아요"]],
       about: "아워홈이 2025년 6월에 연 한식당이에요. 중국에 가기 전 마지막 한식이에요.",
       eat: [["보리 고추장 불고기 비빔밥","","고추장 불고기를 얹어 매콤달콤하게 비벼 먹는 든든한 한 그릇"],["우삼겹 명란 순두부 뚝배기","","고소한 우삼겹과 짭조름한 명란을 넣어 끓인 부드러운 순두부찌개"]],
-      tips: ["자리가 없으면 같은 층 푸드코트 푸드엠파이어로 가요."]
+      tips: ["14:15 체크인 마감에 맞춰 13:30쯤 식사를 마치고 3층 카운터로 내려가요."]
     },
     can: {
       name: "광저우 바이윈공항 2터미널",
@@ -1808,7 +1816,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
   /* ---------- days ---------- */
   // No midday return to the hotel: each day leaves in the morning and comes back at night (user, 2026-11-01).
   var DAYS = [
-    { id: "d1", at: [["모여요","12:40"],["돌아와요","22:55"]], meet: [["12:40","엄마·막내","인천공항 1터미널 파리바게트"],["13:15","형","3층 남방항공 카운터 앞"]], num: "23", dow: "수", dowL: "수요일", cities: ["gz"], where: "인천 → 광저우", cover: ["hotelgz"], wx: "광저우 아침\u00a012°\u00a0→\u00a0낮\u00a021°", money: [["항공권","왕복, 994,200원",true],["점심","손수헌, 약 4.5만 원",false],["택시","공항 → 숙소, 100~130위안",false],["야식","린지 죽집, 60~90위안",false],["편의점","내일 아침 30~50위안",false]],
+    { id: "d1", at: [["모여요","12:40"],["돌아와요","22:55"]], meet: [["12:40","가족 모두","인천공항 1터미널 파리바게트"]], num: "23", dow: "수", dowL: "수요일", cities: ["gz"], where: "인천 → 광저우", cover: ["hotelgz"], wx: "광저우 아침\u00a012°\u00a0→\u00a0낮\u00a021°", money: [["항공권","왕복, 994,200원",true],["점심","손수헌, 약 4.5만 원",false],["택시","공항 → 숙소, 100~130위안",false],["야식","린지 죽집, 60~90위안",false],["편의점","내일 아침 30~50위안",false]],
       opts: { "1": {
         title: "광저우로 떠나는 날",
         shortLead: "한식으로 든든히 먹고, 밤에는 따끈한 죽 한 그릇",
@@ -1816,14 +1824,14 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
         todo: ["입국신고서 QR 3장(갤러리 저장 확인)","인천공항에서 eSIM 등록 · 광저우에서 켜기",'밤에 위챗 <span class="nowrap" lang="zh-CN">海珠湿地</span>에서 25일 입장 확인'],
         items: [
           { type: "part", name: "인천공항", zone: "한국 시간" },
-          { type: "rest", t: "12:40", k: "한국 시간", text: "엄마·막내 파리바게트에서 만나기" },
-          { type: "leg", mode: "walk", text: "3층 체크인 카운터로 이동" },
-          { t: "13:15", k: "한국 시간", end: "13:40", p: "icn", name: "형 합류 · 짐 부치기", sum: "3층 카운터에서 형과 만나 함께 짐을 부쳐요" },
+          { type: "rest", t: "12:40", k: "한국 시간", text: "가족 모두 파리바게트에서 만나기" },
           { type: "leg", mode: "walk", text: "4층 서편 식당가로 · 3분" },
-          { t: "13:45", k: "한국 시간", end: "14:30", p: "icnlunch", name: "점심 · 손수헌", sum: "4층 서편 한식당. 고추장 불고기 비빔밥과 명란 순두부" },
+          { t: "12:45", k: "한국 시간", end: "13:30", p: "icnlunch", name: "점심 · 손수헌", sum: "4층 서편 한식당. 고추장 불고기 비빔밥과 명란 순두부" },
+          { type: "leg", mode: "walk", text: "3층 남방항공 카운터로 · 3분" },
+          { t: "13:35", k: "한국 시간", end: "14:05", p: "icn", name: "체크인 · 짐 부치기", sum: "3층 남방항공 카운터에서 함께 짐을 부쳐요 · 14:15 마감" },
           { type: "leg", mode: "walk", text: "3층 출국장으로 · 3분" },
-          { type: "rest", t: "14:35", k: "한국 시간", text: "보안검색과 출국 심사", sub: "면세구역에서 탑승구를 확인하고 15:45에 탑승해요" },
-          { type: "flight", t: "16:15", k: "한국 시간", arr: "19:30", no: "CZ3062", from: "인천 1터미널", to: "광저우 2터미널", dur: "4시간 15분", note: "기내식으로 저녁", text: "CZ3062 광저우행" },
+          { type: "rest", t: "14:15", k: "한국 시간", text: "보안검색과 출국 심사", sub: "면세구역에서 탑승구를 확인하고 15:45에 탑승해요" },
+          { type: "flight", t: "16:15", k: "한국 시간", arr: "19:30", no: "CZ3062", from: "인천 1터미널", to: "광저우 2터미널", dur: "4시간 15분", board: "15:45", seats: "53H·53J·53K", meal: "기내식", note: "기내식으로 저녁", text: "CZ3062 광저우행" },
           { type: "part", name: "광저우", zone: "중국 시간" },
           { t: "19:30", end: "20:30", p: "can", name: "입국 심사·짐 찾기", sum: "제2터미널. 입국 심사, 짐 찾기, P8 승차장에서 디디 택시" },
           { type: "leg", mode: "taxi", text: "택시 45~60분 · 100~130위안" },
@@ -1960,7 +1968,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
           { type: "rest", t: "04:40", text: "기상, 짐 확인", sub: "전날 사 둔 것으로 간단히 먹어요. 여권 셋과 보조배터리는 들고 타는 가방에" },
           { type: "leg", mode: "taxi", showTime: true, text: "05:20 공항 택시 출발 · 20~30분" },
           { t: "05:45", end: "08:15", p: "szx", name: "바오안공항 3터미널", sum: "06:15에 체크인이 열려요. 짐 부치고 출국 심사" },
-          { type: "flight", t: "08:15", arr: "12:35", arrK: "한국 시간", no: "CZ3089", from: "선전 3터미널", to: "인천 1터미널", dur: "3시간 20분", note: "기내식으로 아침", text: "CZ3089 인천행" },
+          { type: "flight", t: "08:15", arr: "12:35", arrK: "한국 시간", no: "CZ3089", from: "선전 3터미널", to: "인천 1터미널", dur: "3시간 20분", board: "07:45", seats: "33A·33B·33C", meal: "기내식", note: "기내식으로 아침", text: "CZ3089 인천행" },
           { type: "part", name: "인천공항", zone: "한국 시간" },
           { type: "rest", t: "12:35", k: "한국 시간", text: "인천공항 제1터미널 도착", sub: "입국 심사와 짐 찾기, 세관 신고를 마치고 나와요." },
           { type: "rest", t: "13:30", k: "한국 시간", text: "집으로" }
@@ -2035,9 +2043,9 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
   var tab = "plan", tabsEl = document.getElementById("tabs"), bar = document.querySelector(".datebar"), heroWrap = document.getElementById("herowrap");
   var PLAN_B = {
     d1: {
+      icnlunch: { tag: "만석", kind: "wait", text: "자리 없으면 같은 층 푸드엠파이어로" },
       can: { tag: "호출", kind: "wait", text: "안 잡히면 도착층 택시 타기" },
       hotelgz: { tag: "지연", kind: "wait", text: "22:30 넘으면 죽집 대신 편의점" },
-      icn: { tag: "지연", kind: "wait", text: "13:30 넘으면 짐부터 부치기" },
       latenight: { tag: "비·피로", kind: "rain", text: "가까운 편의점 야식으로" }
     },
     d2: {
@@ -2085,11 +2093,10 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
   function timelineHTML(day, list) {
     var stops = optOf(day).items.filter(function (it) { return it.p; });
     var options = PLAN_B[day.id], count = options && stops.filter(function (it) { return options[it.p]; }).length;
-    return '<section class="tl"><div class="dv-now" hidden></div><div class="dv-utility">' +
+    return '<section class="tl"><div class="dv-utility">' +
       '<h3>' + planTitle(day) + '<span>' + stops.length + '곳</span></h3>' +
-      (count ? '<button type="button" class="plan-b-switch" role="switch" aria-checked="false" aria-controls="day-plan plan-b-note">' + ICONS.bolt + '플랜B<span></span></button>' : "") +
-      '</div>' + (count ? '<div class="plan-b-note" id="plan-b-note" role="status">' + ICONS.bolt + '플랜B' + SEP + '대안 ' + count + '곳 표시 중</div>' : "") +
-      '<ol class="plan" id="day-plan">' + list + '</ol></section>';
+      (count ? '<button type="button" class="plan-b-switch" role="switch" aria-checked="false" aria-controls="day-plan">플랜B<span></span></button>' : "") +
+      '</div><ol class="plan" id="day-plan">' + list + '</ol></section>';
   }
   function todayDay() { var n = chinaNow(); return n.y === 2026 && n.m === 12 ? DAYS.filter(function (d) { return Number(d.num) === n.d; })[0] || null : null; }
   function updateHero() {
@@ -2290,7 +2297,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     var todoAcc = '<section class="dv-todo-acc"><h3>챙길 것 <span class="dv-cnt" aria-live="polite">' + todoCount(day) + '</span></h3><ul class="checks">' + o.todo.map(function (t, k) {
       return Array.isArray(t) ? chkHTML(todoKey(day, k), t[0], t[1]) : chkHTML(todoKey(day, k), t);
     }).join("") + "</ul></section>";
-    return '<article class="dv dv-min" aria-label="12월 ' + day.num + '일 일정">' + headMin + meetHTML(day) + timelineHTML(day, list) +
+    return '<article class="dv dv-min" aria-label="12월 ' + day.num + '일 일정">' + headMin + timelineHTML(day, list) +
       '<div class="dv-extras">' + moneyHTML(day) + todoAcc + "</div></article>";
   }
   function tempShort(wx) { var m = wx.match(/\d+(?=°)/g) || []; return m.length > 1 ? m[0] + "~" + m[1] + "°" : (m[0] || "") + "°"; }
@@ -2382,7 +2389,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
   }
   // Short activity cues supplement the film for the airport legs and long captions.
   var CUES = {
-    icn: "3층 카운터", icnlunch: "한식", can: "2터미널 · P8 승차장", hotelgz: "이미 호텔",
+    icn: "3층 카운터 · 14:15 마감", icnlunch: "4층 서편 · 한식", can: "2터미널 · P8 승차장", hotelgz: "이미 호텔",
     panxi: "정원 딤섬", lizhiwan: "돌다리와 옛집", opera: "연못과 회랑", dessert: "우유 디저트", whiteswan: "폭포·1시간\u00a0반\u00a0휴식",
     cruise: "19:55 검표", cathedral: "트리와 첨탑",
     haizhu: "낙우송 산책", robotaxi: "북문 승차", haixin: "보행교 산책",
@@ -2391,6 +2398,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
   };
   function stopCue(day, it, i) {
     var scene = FILM[day.id].at[it.p], activity = CUES[it.p] || (scene && scene[0]) || PLACES[it.p].name;
+    if (it.p === "icn" || it.p === "icnlunch") return meta(activity);
     var items = optOf(day).items;
     while (i && items[i - 1].type === "part") i--;
     var leg = items[i - 1];
@@ -2424,8 +2432,13 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     // A flight shows both ends with their own clocks: Korea is an hour ahead of China.
     if (it.type === "flight" && it.arr) {
       var end = function (t, place, zone) { return "<p><b class=\"flt-t\">" + t + "</b><span>" + place + "</span><small>" + zone + "</small></p>"; };
-      return '<li class="p-flight"' + row + '><div class="flt"><p class="flt-head"><b>' + it.no + "</b>" + SEP + it.dur + (it.note ? SEP + it.note : "") + '</p><div class="flt-row">' +
-        end(it.t, it.from, it.k || "중국 시간") + '<span class="flt-arrow" aria-hidden="true">→</span>' + end(it.arr, it.to, it.arrK || "중국 시간") + "</div></div></li>";
+      var footParts = [];
+      if (it.board) footParts.push("<span>탑승 <b>" + it.board + "</b></span>");
+      if (it.seats) footParts.push("<span>좌석 <b>" + it.seats + "</b></span>");
+      if (it.meal || it.note) footParts.push("<span>" + (it.meal || it.note) + "</span>");
+      var foot = footParts.length ? '<p class="flt-foot">' + footParts.join(SEP) + "</p>" : "";
+      return '<li class="p-flight"' + row + '><div class="flt"><p class="flt-head"><b>' + it.no + "</b><span>" + it.dur + '</span></p><div class="flt-row">' +
+        end(it.t, it.from, it.k || "중국 시간") + '<span class="flt-track" aria-hidden="true">' + ICONS.flight + "</span>" + end(it.arr, it.to, it.arrK || "중국 시간") + "</div>" + foot + "</div></li>";
     }
     if (it.type === "rest") {
       return '<li class="rest-line"' + row + '><time>' + it.t + '</time><span>' + (it.text === "숙소" ? "숙소 복귀" : it.text) + (it.sub ? '<small>' + it.sub + '</small>' : '') + '</span></li>';
@@ -2433,7 +2446,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     var ph = realPhotos(it.p), title = it.name;
     if (!ph.length) ph = photosOf(it.p);
     if (it.p === "cruise") title = "유람선 · 20:25\u00a0출항";
-    var booked = BOOKINGS.some(function (b) { return b[0] === it.p && b[1]; });
+    var booked = it.p !== "icn" && it.p !== "szx" && BOOKINGS.some(function (b) { return b[0] === it.p && b[1]; });
     // One badge at most: a booking comes before how light or optional the stop is. It wraps together with the last word.
     var badge = booked ? '<span class="pc-badge confirmed">확정</span>' : it.badge ? '<span class="pc-badge">' + it.badge + "</span>" : "";
     var name = badge ? meta(title).replace(/[^ \t\n>]+$/, function (w) { return '<span class="nowrap">' + w + badge + "</span>"; }) : meta(title);
@@ -2561,7 +2574,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
   var BIG_ONLY = { "icnlunch-3": 1, "panxi-6": 1, "panxi-7": 1, "panxi-8": 1, "panxi-9": 1, "dessert-5": 1 };
   // What a popup says differently from PLACES: a shorter title, a picture for each dish, and tips that stand in for the place's own.
   var COMPACT_STOPS = {
-    icn: { tips: [["늦게 도착하면", "14:15 마감 전에 짐부터 부쳐요. 점심은 4층 푸드엠파이어에서 20분 안에 먹어요."],
+    icn: { tips: [["체크인 마감", "14:15 마감 전에 3층 카운터로 내려와 짐부터 부쳐요. 점심이 길어지면 서둘러 내려가요."],
       ["기내 짐", "보조배터리는 용량(Wh·mAh) 표기가 선명한 100Wh 이하만 기내로 가져가요."]] },
     icnlunch: { dishes: ["icnlunch-1", "icnlunch-3"] },
     latenight: { dishes: ["latenight-3"] },
@@ -2634,7 +2647,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       return [op[0], lines.join("<br>"), phrase];
     }));
     if (planB) {
-      rows = [[ICONS.bolt + " 플랜B" + SEP + planB.tag, '<span data-nokrw>' + planB.text + '</span>']].concat(rows);
+      rows = [["플랜B" + SEP + planB.tag, '<span data-nokrw>' + planB.text + '</span>']].concat(rows);
     }
     if (!rows.length) return "";
     return '<section class="sh-tips"><h4>필수 팁</h4><ul>' + rows.map(function (t, i) {
@@ -3407,8 +3420,8 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
   var FILM = {
     d1: { live: true, v2: true, placeLabel: "인천 → 광저우", water: ["주강", 220, -165, -8], hq: true, mood: true, introMood: 0, moods: [2, 2, 2, 2], endMood: 2, cover: true, coverKey: "hotelgz", recap: true, facts: ["12:40→22:55", "비행 4시간 15분"], endSub: "인천 12:40 모임 · 광저우 첫날 완료", music: "audio/film-3.mp3", detail: "film-d1.json", focus: { "cathedral-1": 18, "icn-1": 45, "flight-1": 42, "can-1": 42 },
       pre: [
-        { key: "icn", kind: "place", part: "인천 출국", what: "한국 시간", recapWhat: "짐 부치기", t: "13:15", end: "13:40", name: "인천공항 1터미널", sub: "형과 만나 짐을 부치고 출국 준비를 해요", ph: ["icn-1"], dur: 3500, mood: 0 },
-        { key: "icnlunch", kind: "place", part: "인천공항", what: "한식 점심", t: "13:45", end: "14:30", name: "점심 · 손수헌", sub: "비빔밥과 명란 순두부로 든든히 먹어요", ph: ["icnlunch-1", "icnlunch-3"], dur: 4400, mood: 0 },
+        { key: "icnlunch", kind: "place", part: "인천공항", what: "한식 점심", t: "12:45", end: "13:30", name: "점심 · 손수헌", sub: "가족 모두 만나 비빔밥과 순두부를 먹어요", ph: ["icnlunch-1", "icnlunch-3"], dur: 4400, mood: 0 },
+        { key: "icn", kind: "place", part: "인천 출국", what: "한국 시간", recapWhat: "짐 부치기", t: "13:35", end: "14:05", name: "인천공항 1터미널", sub: "점심 후 짐을 부치고 출국 준비를 해요", ph: ["icn-1"], dur: 3500, mood: 0 },
         { key: "can", kind: "go", part: "비행", from: "인천 1터미널", to: "광저우 2터미널", word: "비행", min: "4시간 15분", mode: "flight", t: "16:15", name: "광저우 비행", what: "CZ3062", cueTime: "16:15 CZ3062", cueText: "19:30 광저우(중국)", ph: ["flight-1", "can-1"], dur: 4800, mood: 1 }
       ],
       at: {
@@ -4860,7 +4873,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
   // The day's rows on China's clock. Items marked 한국 시간 run an hour ahead, and a flight lasts until it lands.
   // `short` is the name for the one-line bar.
   var NOW_SHORT = { icn: "짐 부치기", can: "입국 심사", hotelgz: "숙소 체크인", hotelsz: "짐 맡기기", latenight: "린지 죽집", dessert: "남신·연향루", cruise: "유람선", szlunch: "소병승", szx: "바오안공항",
-    "엄마·막내 파리바게트에서 만나기": "파리바게트 만남", "보안검색과 출국 심사": "출국 심사", "인천공항 제1터미널 도착": "인천 도착", "기상, 짐 확인": "기상" };
+    "가족 모두 파리바게트에서 만나기": "파리바게트 만남", "보안검색과 출국 심사": "출국 심사", "인천공항 제1터미널 도착": "인천 도착", "기상, 짐 확인": "기상" };
   function momentsOf(day) {
     var leave = leaveOf(day), list = [];
     optOf(day).items.forEach(function (it, i) {
@@ -4899,20 +4912,9 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     });
   }
   function renderJump() {
-    var el = view.querySelector(".dv-now"), day = todayDay();
-    if (!el) return;
-    el.hidden = !day || day.id !== current;
-    var at = el.hidden ? null : momentsAt(day, chinaNow().min);
+    var day = todayDay();
+    var at = day && day.id === current ? momentsAt(day, chinaNow().min) : null;
     markRows(at);
-    if (el.hidden) return;
-    var tail = '<span class="sr-only"> 일정으로 이동</span></button>';
-    var html = (at.cur ? '<button type="button" data-go="' + at.cur.i + '"><small>지금</small> <b>' + at.cur.short + "</b>" + (at.cur.end ? " <time>~" + at.cur.end + "</time>" : "") + tail : "") +
-      (at.nxt ? '<button type="button" data-go="' + at.nxt.i + '"><small>다음</small> <time>' + at.nxt.t + "</time> <b>" + at.nxt.short + "</b>" + tail : "");
-    if (!html) html = "<p>오늘 일정은 끝났어요. 푹 쉬어요</p>";
-    // Untouched while nothing changed, so a focused button and screen readers are left alone.
-    if (el.dataset.at === html) return;
-    el.dataset.at = html;
-    el.innerHTML = html;
   }
   function renderNow() {
     var n = chinaNow(), left = Math.round((Date.UTC(2026, 11, 23) - Date.UTC(n.y, n.m - 1, n.d)) / 86400000), html;

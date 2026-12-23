@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="only light">
 <title>광저우·선전 가족여행</title>
-<!-- live-sync: 2026-12-23 10:16 KST -->
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* One light reading column. Only the film changes with the hour. */
@@ -1412,7 +1411,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       routeTitle: "순서",
       facts: [["체크인","13:15쯤 열림 · 14:15 마감"],["탑승","15:45 시작 · 16:15 출발"],["짐","각자 23kg 1개 + 기내 8kg"],["비행","4시간 15분 · 기내식"]],
       about: "중국남방항공은 제1터미널에서 타요. 카운터 위치는 당일 출발 안내판이나 항공사 앱에서 확인해요.",
-      route: [["12:30","엄마와 막내가 인천공항1터미널역 개찰구 앞에서 만나 3층 카운터로 가요."],["13:15","3층 CZ3062 카운터 앞에서 형과 만나 체크인·짐 부치기(마감 14:15, 세 변 합 158cm 이하)"],["13:45","4층 손수헌에서 점심"],["14:35","보안검색과 출국 심사. 스마트패스를 등록해 뒀으면 더 빨리 들어가요."],["15:15","면세구역에서 쉬다가 탑승구 위치 확인"],["15:45","탑승"]]
+      route: [["12:40","엄마와 막내가 인천공항 1터미널 파리바게트에서 만나 3층 카운터로 가요."],["13:15","3층 CZ3062 카운터 앞에서 형과 만나 체크인·짐 부치기(마감 14:15, 세 변 합 158cm 이하)"],["13:45","4층 손수헌에서 점심"],["14:35","보안검색과 출국 심사. 스마트패스를 등록해 뒀으면 더 빨리 들어가요."],["15:15","면세구역에서 쉬다가 탑승구 위치 확인"],["15:45","탑승"]]
     },
     icnlunch: {
       name: "손수헌",
@@ -1809,7 +1808,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
   /* ---------- days ---------- */
   // No midday return to the hotel: each day leaves in the morning and comes back at night (user, 2026-11-01).
   var DAYS = [
-    { id: "d1", at: [["모여요","12:30"],["돌아와요","22:55"]], meet: [["12:30","엄마·막내","인천공항1터미널역 개찰구 앞"],["13:15","형","3층 남방항공 카운터 앞"]], num: "23", dow: "수", dowL: "수요일", cities: ["gz"], where: "인천 → 광저우", cover: ["hotelgz"], wx: "광저우 아침\u00a012°\u00a0→\u00a0낮\u00a021°", money: [["항공권","왕복, 994,200원",true],["점심","손수헌, 약 4.5만 원",false],["택시","공항 → 숙소, 100~130위안",false],["야식","린지 죽집, 60~90위안",false],["편의점","내일 아침 30~50위안",false]],
+    { id: "d1", at: [["모여요","12:40"],["돌아와요","22:55"]], meet: [["12:40","엄마·막내","인천공항 1터미널 파리바게트"],["13:15","형","3층 남방항공 카운터 앞"]], num: "23", dow: "수", dowL: "수요일", cities: ["gz"], where: "인천 → 광저우", cover: ["hotelgz"], wx: "광저우 아침\u00a012°\u00a0→\u00a0낮\u00a021°", money: [["항공권","왕복, 994,200원",true],["점심","손수헌, 약 4.5만 원",false],["택시","공항 → 숙소, 100~130위안",false],["야식","린지 죽집, 60~90위안",false],["편의점","내일 아침 30~50위안",false]],
       opts: { "1": {
         title: "광저우로 떠나는 날",
         shortLead: "한식으로 든든히 먹고, 밤에는 따끈한 죽 한 그릇",
@@ -1817,8 +1816,8 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
         todo: ["입국신고서 QR 3장(갤러리 저장 확인)","인천공항에서 eSIM 등록 · 광저우에서 켜기",'밤에 위챗 <span class="nowrap" lang="zh-CN">海珠湿地</span>에서 25일 입장 확인'],
         items: [
           { type: "part", name: "인천공항", zone: "한국 시간" },
-          { type: "rest", t: "12:30", k: "한국 시간", text: "엄마·막내 공항역에서 만나기" },
-          { type: "leg", mode: "walk", text: "3층 체크인 카운터로 · 엘리베이터 10분" },
+          { type: "rest", t: "12:40", k: "한국 시간", text: "엄마·막내 파리바게트에서 만나기" },
+          { type: "leg", mode: "walk", text: "3층 체크인 카운터로 이동" },
           { t: "13:15", k: "한국 시간", end: "13:40", p: "icn", name: "형 합류 · 짐 부치기", sum: "3층 카운터에서 형과 만나 함께 짐을 부쳐요" },
           { type: "leg", mode: "walk", text: "4층 서편 식당가로 · 3분" },
           { t: "13:45", k: "한국 시간", end: "14:30", p: "icnlunch", name: "점심 · 손수헌", sum: "4층 서편 한식당. 고추장 불고기 비빔밥과 명란 순두부" },
@@ -2843,11 +2842,11 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     haizhusq: [23.1173, 113.2607]
   };
   var SHORT = {
-    can: "공항 2터미널", hotelgz: "숙소", latenight: "야식", cathedral: "성심대성당", huishijia: "혜식가", beijinglu: "베이징루", chen: "진가사", panxi: "판시주자",
+    can: "광저우 공항(2터미널)", hotelgz: "숙소", latenight: "야식", cathedral: "성심대성당", huishijia: "혜식가", beijinglu: "베이징루", chen: "진가사", panxi: "판시주자",
     lizhiwan: "리즈완", yongqingfang: "영경방", opera: "오페라박물관", dessert: "상하주", shamian: "사몐", whiteswan: "백천아빈관", cantodinner: "교미식가", cruise: "톈쯔 부두",
     gdmuseum: "광둥성박물관", k11: "K11", towerplaza: "타워 광장", robotaxi: "로보택시", haizhu: "하이주습지", haixin: "하이신차오", tower: "광저우타워", gzsouth: "광저우남역",
     sznorth: "선전북역", hotelsz: "숙소", inno100: "INNO100", talent: "인재공원", dji: "환러하이안", szbay: "선전만", szdinner: "팔합리", szlunch: "하이안청", akira: "아치라 탕천",
-    mixcworld: "완샹톈디", seaworld: "해상세계", seadinner: "남해춘", szx: "공항 3터미널", icn: "인천공항", icnlunch: "손수헌"
+    mixcworld: "완샹톈디", seaworld: "해상세계", seadinner: "남해춘", szx: "선전 공항(3터미널)", icn: "인천공항", icnlunch: "손수헌"
   };
   var EXTRA = { sznorth: { name: "선전북역 도착", city: "sz", zh: "深圳北站" }, haizhusq: { name: "해주광장", city: "gz", zh: "海珠广场" } };
   var MAPLBL = {
@@ -3406,7 +3405,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
   // A film that is live can also hold `next`: changes under review, in the same form. They apply on the preview link only, until the user
   // says they replace what the family sees; then they move up into the day and `next` goes.
   var FILM = {
-    d1: { live: true, v2: true, placeLabel: "인천 → 광저우", water: ["주강", 220, -165, -8], hq: true, mood: true, introMood: 0, moods: [2, 2, 2, 2], endMood: 2, cover: true, coverKey: "hotelgz", recap: true, facts: ["12:30→22:55", "비행 4시간 15분"], endSub: "인천 12:30 출발 · 광저우 첫날 완료", music: "audio/film-3.mp3", detail: "film-d1.json", focus: { "cathedral-1": 18, "icn-1": 45, "flight-1": 42, "can-1": 42 },
+    d1: { live: true, v2: true, placeLabel: "인천 → 광저우", water: ["주강", 220, -165, -8], hq: true, mood: true, introMood: 0, moods: [2, 2, 2, 2], endMood: 2, cover: true, coverKey: "hotelgz", recap: true, facts: ["12:40→22:55", "비행 4시간 15분"], endSub: "인천 12:40 모임 · 광저우 첫날 완료", music: "audio/film-3.mp3", detail: "film-d1.json", focus: { "cathedral-1": 18, "icn-1": 45, "flight-1": 42, "can-1": 42 },
       pre: [
         { key: "icn", kind: "place", part: "인천 출국", what: "한국 시간", recapWhat: "짐 부치기", t: "13:15", end: "13:40", name: "인천공항 1터미널", sub: "형과 만나 짐을 부치고 출국 준비를 해요", ph: ["icn-1"], dur: 3500, mood: 0 },
         { key: "icnlunch", kind: "place", part: "인천공항", what: "한식 점심", t: "13:45", end: "14:30", name: "점심 · 손수헌", sub: "비빔밥과 명란 순두부로 든든히 먹어요", ph: ["icnlunch-1", "icnlunch-3"], dur: 4400, mood: 0 },
@@ -4861,7 +4860,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
   // The day's rows on China's clock. Items marked 한국 시간 run an hour ahead, and a flight lasts until it lands.
   // `short` is the name for the one-line bar.
   var NOW_SHORT = { icn: "짐 부치기", can: "입국 심사", hotelgz: "숙소 체크인", hotelsz: "짐 맡기기", latenight: "린지 죽집", dessert: "남신·연향루", cruise: "유람선", szlunch: "소병승", szx: "바오안공항",
-    "엄마·막내 공항역에서 만나기": "공항역 만남", "보안검색과 출국 심사": "출국 심사", "인천공항 제1터미널 도착": "인천 도착", "기상, 짐 확인": "기상" };
+    "엄마·막내 파리바게트에서 만나기": "파리바게트 만남", "보안검색과 출국 심사": "출국 심사", "인천공항 제1터미널 도착": "인천 도착", "기상, 짐 확인": "기상" };
   function momentsOf(day) {
     var leave = leaveOf(day), list = [];
     optOf(day).items.forEach(function (it, i) {

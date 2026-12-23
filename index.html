@@ -481,7 +481,8 @@ dialog.sheet[open] { display: flex; flex-direction: column; }
 .booking-badge { background: #f3f5f8; color: var(--ink-2); border-radius: 14px; font-size: 13.5px; line-height: 1.5; padding: 2px 7px; font-weight: 700; white-space: nowrap; }
 .confirmed, .status-ok { color: #155d40; background: #e7f5ee; }
 .booking-badge .ic { width: 14px; height: 14px; vertical-align: -2px; }
-.sh-body { flex: auto; min-height: 0; overscroll-behavior: contain; overflow-y: auto; padding: 10px var(--pad) 24px; line-height: 1.55; scrollbar-width: thin; }
+/* Positioned, so the hidden words for screen readers scroll with it. Held by the popup, they let a moving focus push the whole popup up. */
+.sh-body { position: relative; flex: auto; min-height: 0; overscroll-behavior: contain; overflow-y: auto; padding: 10px var(--pad) 24px; line-height: 1.55; scrollbar-width: thin; }
 .sh-names { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; }
 .sh-names h3 { font-size: 24px; font-weight: 800; letter-spacing: -.04em; }
 .sh-zh, .sh-sum { font-size: 15px; font-weight: 500; color: var(--ink-2); }
@@ -565,11 +566,157 @@ dialog.lightbox { inset: 0; border: 0; margin: 0; width: 100%; height: 100%; max
 .staff-tip > div, .sh-sec-head { display: flex; gap: 6px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 .sh-sec-head { margin-bottom: 6px; }
 .sh-sec-head h4 { margin-bottom: 0; }
-.show-menu, .show-phrase, .on-map { color: var(--accent); font-size: 14px; min-height: 44px; padding: 5px 12px; gap: 4px; border-color: transparent; background: var(--accent-soft); }
-.show-menu .ic, .show-phrase .ic, .on-map .ic { width: 18px; height: 18px; }
+.show-menu, .show-phrase, .on-map, .copy-chip { color: var(--accent); font-size: 14px; min-height: 44px; padding: 5px 12px; gap: 4px; border-color: transparent; background: var(--accent-soft); }
+.show-menu .ic, .show-phrase .ic, .on-map .ic, .copy-chip .ic { width: 18px; height: 18px; }
+.copy-chip { display: flex; width: fit-content; margin-top: 8px; }
 .route .staff-tip { grid-column: 1/-1; }
 .route .staff-tip b { color: var(--accent); }
 .staff-tip span[lang] { display: block; margin: 7px 0; padding: 10px; border-radius: 10px; background: var(--surface-2); font-size: 18px; }
+.staff-tip .pron { display: block; margin-bottom: 4px; line-height: 1.5; color: var(--accent); font-weight: 600; }
+.fact-note { display: block; font-size: 13.5px; line-height: 1.4; color: var(--ink-2); }
+.sh-facts .sh-app { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; }
+.sh-app small { flex: 1 0 100%; }
+.sh-app b { flex: 1 0 auto; }
+.sh-app .copy-chip { margin: 0; background: white; border-color: #d3dae4; }
+
+/* The boat's own boarding pass: the name to look for, the times and seat, and what to have in hand. */
+.bpass { padding: 13px 15px 4px; border: 1px solid var(--line); border-radius: 16px; background: #f8f9fb; }
+.bp-ship { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.bp-ship b { font-size: 24px; font-weight: 800; line-height: 1.3; color: var(--accent); }
+.bp-when { display: grid; grid-template-columns: auto auto 1fr; gap: 0 18px; margin-top: 9px; padding: 10px 0 11px; border-block: 1px dashed #d3dae4; }
+.bp-ship small, .bp-when dt { font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
+.bp-when dd { font-size: 19px; font-weight: 780; line-height: 1.3; letter-spacing: -.035em; }
+.bp-ready li { display: flex; gap: 8px; align-items: center; padding: 9px 0; font-size: 15.5px; font-weight: 600; }
+.bp-ready li + li { border-top: 1px solid var(--line); }
+.bp-ready .ic { color: var(--accent); }
+
+/* Checkpoints of a tight stretch. Only the one that cannot slip carries a filled time. */
+.gold li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 0 12px; padding: 12px 0; }
+.gold li + li { border-top: 1px solid var(--line); }
+.gold time { justify-self: start; align-self: start; font-size: 19px; font-weight: 800; line-height: 1.35; letter-spacing: -.03em; color: var(--accent); }
+.gold .must time { margin-inline: -7px; padding: 0 7px; border-radius: 9px; background: var(--accent); color: var(--accent-ink); }
+.gold div > b { font-size: 16.5px; }
+.gold p { margin-top: 1px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.gold p b { color: var(--ink); }
+
+/* 진가사: the drawn map, its five numbers, and one card for the stop we are at. */
+.tour-map { position: relative; margin-top: 10px; border-radius: 16px; background: var(--surface-2); overflow: hidden; }
+.tour-map svg { display: block; width: 100%; height: auto; }
+.tour-map .g { fill: #fff; stroke: #d3dae4; stroke-width: .7; }
+.tour-map .q { fill: #eef1f6; stroke: #c3ccd9; stroke-width: .8; }
+.tour-map .p { fill: none; stroke: #e2e6ec; stroke-width: .7; }
+.tour-map .s { fill: #1b3a6b; opacity: .09; }
+.tour-map .w { fill: #eceff4; }
+.tour-map .e { fill: #d3dae4; }
+.tour-map .r { fill: #8593a9; }
+.tour-map .b { fill: #a5b0c1; }
+.tour-map .l { fill: none; stroke: #fff; stroke-opacity: .2; stroke-width: .6; }
+.tour-map .t { fill: none; stroke: #5c6a82; stroke-width: 1.3; stroke-linecap: round; }
+.tour-map .f, .tour-map .d { fill: #5c6a82; }
+.tour-map .c { fill: #c3ccd9; }
+.tour-map .k { fill: #c9d1dd; }
+.tour-map .v { fill: #bcc8d7; }
+.tour-map .m { fill: none; stroke: var(--accent); stroke-width: 1.4; }
+.tour-map .o { fill: var(--accent); stroke: #fff; stroke-width: 1; }
+/* The part of the hall this stop is about, in navy tones. */
+.tour-map .here .g { fill: #dbe5f4; stroke: var(--accent); stroke-width: .9; }
+.tour-map .here .p { stroke: #c3d1e6; }
+.tour-map .here .w { fill: #e4ecf8; }
+.tour-map .here .e { fill: #bccbe2; }
+.tour-map .here .r, .tour-map .here .f { fill: var(--accent); }
+.tour-map .here .b { fill: #476598; }
+.tour-map .here .t { stroke: #0f2447; }
+.tour-map .here .d { fill: #0f2447; }
+.tour-map .here .k { fill: #6d89b8; }
+.tour-way path { fill: none; stroke: #5c6a82; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: .1 4.4; }
+.tour-way .done { stroke: var(--accent); stroke-width: 2.4; stroke-dasharray: none; }
+.tour-way-over { opacity: .55; }
+.tour-way-over .done { stroke-dasharray: 3 3.4; }
+.tour-pin { position: absolute; width: 44px; height: 44px; display: grid; place-items: center; transform: translate(-50%, -50%); }
+.tour-pin span { display: grid; place-items: center; width: 31px; height: 31px; border: 2px solid var(--accent); border-radius: 50%; background: white; color: var(--accent); font-size: 16px; font-weight: 800; line-height: 1; box-shadow: 0 2px 6px rgba(9,18,34,.2); }
+.tour-pin[aria-pressed=true] { z-index: 1; }
+.tour-pin[aria-pressed=true] span { width: 36px; height: 36px; border-color: white; background: var(--accent); color: white; font-size: 18px; }
+.tour-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin-top: 10px; }
+.tour-tab { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 0 4px; min-height: 46px; border-radius: 23px; background: var(--surface-2); color: var(--ink-2); font-size: 14px; font-weight: 650; line-height: 1.25; text-align: center; white-space: nowrap; }
+.tour-tab b { color: var(--accent); font-weight: 800; }
+.tour-tab[aria-pressed=true], .tour-tab[aria-pressed=true] b { background: var(--accent); color: white; }
+/* Every card holds the height of the longest one, so the buttons under it stay put. */
+.tour-cards, .dish-list { display: grid; }
+.tour-card, .dish { grid-area: 1/1; min-width: 0; visibility: hidden; }
+.tour-card.on, .dish.on { visibility: visible; }
+.tour-cards { margin-top: 12px; }
+.tour-photo { position: relative; display: block; width: 100%; aspect-ratio: 2; border-radius: 14px; overflow: hidden; background: var(--surface-2) center/cover; color: white; cursor: zoom-in; }
+.tour-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tour-name { display: flex; align-items: baseline; gap: 8px; margin-top: 11px; font-size: 18px; letter-spacing: -.03em; }
+.tour-name time { font-weight: 800; color: var(--accent); }
+.tour-do { margin-top: 4px; font-size: 16px; }
+.tour-say { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); font-size: 15.5px; line-height: 1.5; }
+.tour-say small { display: block; font-size: 13.5px; font-weight: 700; color: var(--accent); }
+.tour-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.tour-nav [data-tour-step="-1"] .ic { transform: rotate(180deg); }
+.tour-nav .btn:disabled, .dish-send:disabled { background: #e8edf5; border-color: transparent; color: #566072; }
+
+/* The dish viewer: one dish fills the card, and the order is made up plate by plate. */
+.dish-tabs { display: flex; gap: 6px; margin: 4px calc(-1 * var(--pad)) 12px; padding-inline: var(--pad); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.dish-tabs::-webkit-scrollbar, .dish-track::-webkit-scrollbar { display: none; }
+.dish-tab { flex: none; padding-inline: 14px; border-radius: 24px; background: var(--surface-2); color: var(--ink-2); font-size: 15px; font-weight: 650; white-space: nowrap; }
+.dish-tab.out { text-decoration: line-through; color: #5f6875; }
+.dish-tab[aria-pressed=true] { background: var(--accent); color: white; }
+.dish-card { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.dish-stage { position: relative; aspect-ratio: 16/10; background: var(--surface-2); isolation: isolate; }
+.dish-track { display: flex; height: 100%; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.dish-slide { position: relative; flex: none; width: 100%; height: 100%; overflow: hidden; scroll-snap-align: center; scroll-snap-stop: always; background-size: cover; background-position: center; }
+.dish-slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* A photo of a whole table closes in on the one dish (CLOSE_UP). */
+.dish-slide img[style], .zh-pic img[style] { object-position: var(--at); transform-origin: var(--at); transform: scale(1.5); }
+.zh-pic img[style] { transform: scale(2.3); }
+.dish-slide.out { filter: grayscale(1) opacity(.42); }
+/* No photo: the name as the menu prints it, large enough to point at. */
+.dish-type { display: grid; place-content: center; justify-items: center; gap: 14px; background: var(--accent); color: white; }
+.dish-type b { max-width: 4.8em; font-size: clamp(34px, 11vw, 44px); font-weight: 700; line-height: 1.25; letter-spacing: .06em; text-align: center; text-wrap: balance; }
+.dish-mark { display: flex; align-items: center; gap: 12px; opacity: .7; }
+.dish-mark::before, .dish-mark::after { content: ""; width: 36px; height: 1px; background: currentColor; opacity: .6; }
+.dish-mark .ic { width: 26px; height: 26px; }
+/* On a phone held sideways a picture still fits the screen. */
+.tour-map { max-width: calc(62dvh * 1.38); margin-inline: auto; }
+.tour-photo, .dish-stage { max-height: 62dvh; }
+.dish-note, .dish-count { position: absolute; color: white; background: rgba(9,18,34,.72); font-size: 13.5px; font-weight: 650; line-height: 1.5; white-space: nowrap; }
+.dish-note { left: 10px; bottom: 10px; padding: 2px 9px; border-radius: 8px; }
+.dish-count { top: 10px; right: 10px; padding: 3px 10px; border: 1px solid rgba(255,255,255,.42); border-radius: 20px; }
+.dish-list { padding: 12px 14px 14px; }
+.dish-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.dish-name { font-size: 19px; font-weight: 780; line-height: 1.35; letter-spacing: -.035em; text-wrap: balance; }
+.dish-qty { flex: none; display: grid; grid-template-columns: 44px minmax(40px, auto) 44px; align-items: center; border: 1px solid #cbd3df; border-radius: 24px; color: var(--accent); }
+.dish-qty button { display: grid; place-items: center; }
+.dish-qty button:disabled { color: #a9b3c1; }
+.dish-n { font-size: 17px; font-weight: 800; text-align: center; white-space: nowrap; }
+.dish-n[lang=ko] { padding: 1px 6px; border-radius: 8px; background: #e8edf5; color: #566072; font-size: 14px; font-weight: 700; }
+.dish-zh { margin-top: 4px; color: var(--accent); font-size: 17px; font-weight: 700; line-height: 1.5; }
+.dish-zh span { margin-right: 4px; }
+.dish-zh small { display: inline-block; font-weight: 550; }
+.dish-desc { margin-top: 4px; font-size: 15.5px; line-height: 1.55; }
+.dish.out .dish-name, .dish.out .dish-zh, .dish.out .dish-desc { color: #5f6875; }
+.dish-send { width: 100%; min-height: 52px; margin-top: 12px; font-size: 17px; }
+.dish-hint { margin-top: 8px; text-align: center; font-size: 14.5px; color: var(--ink-2); }
+.dish-hint:empty { display: none; }
+@media (max-height: 680px) {
+  .dish-tabs { margin-bottom: 8px; }
+  .dish-stage { aspect-ratio: auto; height: min(172px, 28dvh); }
+  .dish-list { padding: 9px 12px 10px; }
+  .dish-name { font-size: 17.5px; }
+  .dish-zh { margin-top: 2px; font-size: 15.5px; }
+  .dish-desc { margin-top: 2px; font-size: 14.5px; line-height: 1.45; }
+  .dish-send { min-height: 46px; margin-top: 8px; font-size: 16px; }
+}
+@media (max-height: 590px) {
+  .dish-stage { height: min(136px, 24dvh); }
+  .dish-type b { font-size: clamp(28px, 9.5vw, 36px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tour-map path { transition: fill .2s ease-out, stroke .2s ease-out; }
+  .tour-card.on, .dish.on { animation: card-in .18s ease-out; }
+}
+@keyframes card-in { from { opacity: 0; } }
 .tale { padding: 4px 12px; border-radius: 13px; background: var(--surface-2); }
 .tale summary { padding-block: 7px; font-size: 15.5px; gap: 9px; color: var(--accent); }
 .tale summary .sep { margin-inline: .32em; }
@@ -609,6 +756,9 @@ dialog.lightbox { inset: 0; border: 0; margin: 0; width: 100%; height: 100%; max
   .sh-facts > div { padding-inline: 9px; }
   .sh-when { font-size: 13.5px; }
   .leg-go .ic { display: none; }
+  .tour-tab { flex-direction: column; flex-wrap: nowrap; align-items: center; border-radius: 14px; font-size: 13.5px; }
+  .bp-when { gap: 0 14px; }
+  .bp-when dd { font-size: 17px; }
 }
 
 @media (min-width: 600px) and (max-height: 559px) {
@@ -709,12 +859,32 @@ dialog.zhcard::backdrop { background: var(--surface); }
 .zh-didi .btn { min-height: 52px; font-size: 17px; }
 .zh-note { font-size: .875rem; color: var(--ink-3); }
 .zh-note:empty { display: none; }
-.zhcard[data-mode=menu] .zh-name { font-size: clamp(21px, 5vw, 24px); color: var(--accent); padding-bottom: 12px; }
-.zh-menu li { border-top: 1px solid var(--line); padding: 10px 0; }
-.zh-menu li:last-child { padding-bottom: 0; }
-.zh-menu b { font-size: clamp(22px, 6.4vw, 26px); line-height: 1.4; }
-.zh-menu small { display: block; font-size: 15px; }
-.zhcard[data-mode=phrase] .zh-name { font-size: clamp(27px, 7vw, 36px); line-height: 1.45; }
+.zh-pron { margin-top: 12px; font-size: 17px; line-height: 1.5; color: var(--ink-2); }
+/* The order card: our own switches first, then the framed card the waiter reads. */
+.zh-ctl, .zh-chips { flex: none; display: flex; flex-wrap: wrap; gap: 8px 6px; }
+.zh-chips { flex: 1 0 100%; }
+.zh-chip { padding-inline: 13px; border: 1px solid #c3ccd9; border-radius: 24px; background: white; color: var(--ink-2); font-size: 15px; font-weight: 650; white-space: nowrap; }
+.zh-chip[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: white; }
+.zhcard[data-mode=menu] .zh-destination { margin-block: 0 auto; padding: 16px 14px 8px; }
+.zhcard[data-mode=menu] .zh-name { font-size: clamp(20px, 5.6vw, 22px); line-height: 1.35; color: var(--accent); }
+.zhcard[data-mode=menu] .zh-pron { margin: 3px 0 12px; font-size: 13.5px; }
+.zh-tea { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; margin-bottom: 8px; padding: 8px 12px; border-radius: 10px; background: var(--surface-2); }
+.zh-tea b { font-size: 19px; font-weight: 800; }
+.zh-tea small, .zh-menu small, .zh-cut small { font-size: 13.5px; line-height: 1.45; }
+.zh-menu li { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 0 11px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.zh-tea:not([hidden]) + .zh-menu li:first-child, .zh-cut:not([hidden]) + .zh-menu li:first-child { border-top: 0; }
+.zh-pic { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 10px; overflow: hidden; background: var(--surface-2) center/cover; color: var(--accent); }
+.zh-pic img { width: 100%; height: 100%; object-fit: cover; }
+.zh-pic .ic { width: 24px; height: 24px; }
+.bit { display: inline-block; }
+.zh-menu b, .zh-menu small { display: block; }
+.zh-menu b { font-size: clamp(20px, 6.2vw, 24px); font-weight: 800; line-height: 1.3; }
+.zh-menu em { padding: 2px 11px; border-radius: 18px; background: var(--accent); color: white; font-size: 18px; font-style: normal; font-weight: 800; white-space: nowrap; }
+.zh-cut { margin: 0 0 10px; padding: 11px 14px; border-radius: 12px; background: var(--accent); color: white; }
+.zh-cut b { display: block; font-size: 20px; font-weight: 800; line-height: 1.4; }
+.zh-cut small { display: block; color: #e5edf8; }
+.zhcard[data-mode=phrase] .zh-name { font-size: clamp(27px, 7vw, 36px); line-height: 1.45; overflow-wrap: break-word; }
+.zh-raw { width: 100%; padding: 10px 12px; border: 1px solid #cbd3df; border-radius: 12px; background: var(--surface-2); color: var(--ink); font: 600 16px/1.5 var(--font-zh); resize: none; text-align: left; }
 .zh-meaning { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 17px; color: var(--ink-2); }
 /* Our own reminder stays outside the frame the driver reads. */
 .taxi-note { padding: 10px 12px; background: var(--surface-2); color: var(--ink-2); font-size: 14.5px; font-weight: 550; border-radius: 10px; }
@@ -1088,7 +1258,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       <div class="sec-head"><h2 id="pack-h">가족이 챙길 것</h2><span class="status" id="pack-count" role="status"></span></div>
       <h3>12/23~28 날씨</h3>
       <dl class="glance glance-2">
-        <div><dt>광저우 23~26일</dt><dd>7~22°</dd></div>
+        <div><dt>광저우 23~26일</dt><dd>7~21°</dd></div>
         <div><dt>선전 26~28일</dt><dd>6~16°</dd></div>
       </dl>
       <p class="fine">23~24일은 포근하지만 25일 약한 비 뒤 26~28일 아침은 6~8°까지 떨어져요. 해는 17:45쯤 져요.</p>
@@ -1228,10 +1398,14 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     <div><p class="zh-hint">기사님께 보여 주세요</p><p class="zh-ko" id="zh-ko"></p></div>
     <button type="button" class="zh-close" id="zh-close" aria-label="닫기" data-icon="close"></button>
   </div>
+  <div class="zh-ctl" hidden></div>
   <div class="zh-destination">
     <p class="zh-name" id="zh-name" lang="zh-CN"></p>
+    <p class="zh-pron" hidden></p>
+    <p class="zh-cut" hidden></p>
     <p class="zh-addr" id="zh-addr" lang="zh-CN"></p>
     <p class="zh-say" lang="zh-CN">您好！麻烦送我们到这里，谢谢。</p>
+    <p class="zh-tea" hidden></p>
     <ul class="zh-menu" hidden></ul>
     <p class="zh-meaning" hidden></p>
   </div>
@@ -1239,7 +1413,9 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
   <button type="button" class="btn zh-swap" id="zh-swap" hidden></button>
   <a class="btn zh-walk" id="zh-walk" target="_blank" rel="noopener" hidden></a>
   <div class="zh-didi">
+    <button type="button" class="btn" id="zh-save" hidden>주문 카드 이미지 저장</button>
     <button type="button" class="btn btn-primary" id="zh-copy">중국어 이름 복사</button>
+    <textarea class="zh-raw" id="zh-raw" readonly rows="4" lang="zh-CN" aria-label="중국어 원문" hidden></textarea>
     <p class="zh-note" id="zh-note" role="status">디디로 부를 때 도착지 칸에 붙여 넣어요.</p>
   </div>
 </dialog>
@@ -1365,6 +1541,10 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
   ICONS.meal = ICONS.bowl;
   ICONS.hotel = ICONS.rest;
   var CHEVRON = '<span class="chev" aria-hidden="true">' + ICONS.next + '</span>';
+  // A Chinese name to paste into another app: one tap copies it (see [data-copy] below).
+  function copyChip(zh, label) {
+    return '<button type="button" class="btn copy-chip" data-copy="' + zh + '">' + ICONS.copy + (label || '<span><span lang="zh-CN">' + zh + '</span> 복사</span>') + '</button>';
+  }
   document.querySelectorAll("[data-icon]").forEach(function (el) {
     el.insertAdjacentHTML("afterbegin", ICONS[el.dataset.icon]);
   });
@@ -1376,7 +1556,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     yongqingfang: [["yongqingfang-1","영경방 골목"],["yongqingfang-2","은닝루 거리"],["yongqingfang-3","이소룡 조상집"],["yongqingfang-4","이소룡 조상집 전시"],["yongqingfang-5","광둥 오페라 배우들의 옛 회관 대문"]],
     opera: [["opera-1","광둥오페라박물관"],["opera-2","박물관 정원과 건물"],["opera-3","정원 연못과 회랑"]],
     dessert: [["dessert-2","팥을 올린 쌍피나이"],["dessert-5","생강우유 예시 · 중산"],["dessert-4","상하주 보행가의 연향루"]],
-    chen: [["chen-1","진가사 정면"],["chen-2","지붕 장식"],["chen-3","나무 조각 장식"],["chen-4","벽돌 조각"],["chen-5","지붕 위 도자 인형"]],
+    chen: [["chen-1","진가사 정면"],["chen-2","진가사 지붕 장식 (회랑 참고 사진)"],["chen-3","나무 조각 장식"],["chen-4","벽돌 조각"],["chen-5","지붕 위 도자 인형"]],
     shamian: [["shamian-1","사몐의 옛 서양식 건물"],["shamian-2","루르드 성모 성당"],["shamian-3","사몐 거리"],["shamian-5","가로수 길의 옛 건물"]],
     cantodinner: [["qiaomei-1","광둥식 데친 새우 예시"],["qiaomei-2","차슈 예시 · 말레이시아 이포"]],
     cruise: [["cruise-1","주강 유람선"],["cruise-ai-1","유람선 예시 · 실내석에 앉았다가 광저우타워가 보이면 위층 갑판으로"],["cruise-2","밤의 주강 유람선"],["cruise-3","주강 다리 야경"],["cruise-4","주강 야경"]],
@@ -1473,9 +1653,9 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       about: "1947년 문을 연 정원식 광둥 레스토랑이에요. 리완 호숫가에 링난식 정원과 회랑, 연못이 있어서 경치를 보며 딤섬을 먹어요. 광저우시가 2026년 전통 아침차점으로 뽑았어요.",
       story: [["광저우 3대 정원 식당","판시주자는 1947년에 문을 열었어요. 북원(北园)·남원(南园)과 함께 '광저우 3대 정원 식당'으로 꼽혀요. 연못과 폭포, 돌다리가 있는 정원을 보면서 딤섬을 먹는 게 이 집의 멋이에요.","panxi-3"],["이름에 숨은 물밤 이야기","'판시(泮溪)'는 이 동네 옛 마을 판탕(泮塘)의 물길이라는 뜻이에요. 판탕은 물밤 같은 물가 작물로 유명했어요. 오늘 시키는 마제고(马蹄糕)가 바로 물밤 가루로 만든 떡이에요. 쫄깃하면서 아삭한 물밤이 씹혀요.","panxi-10"],["손가락 두 번 '톡톡'의 비밀","차를 따라 주면 손가락으로 테이블을 두세 번 두드려요. 청나라 건륭제가 몰래 민가를 돌다가 신하에게 차를 따라 줬는데, 신하가 황제 앞이라고 절을 하면 정체가 들통나니까 손가락을 굽혀 두드려 절을 대신했다는 이야기예요. 오늘 한번 해 봐요.","panxi-ai-1"]],
       route: [["10:35","입구에서 셋이라고 말하고 자리를 받아요. 창가나 호수 쪽이 좋아요","我们三位，可以坐窗边或者湖边吗？","셋이에요. 창가나 호수 쪽에 앉을 수 있을까요?"],["10:40","차 고르기. 처음이면 보이차(普洱)나 국화차(菊花). 물이 떨어지면 주전자 뚜껑을 비스듬히 올려 둬요"],["10:45","주문표에 다섯 가지를 체크하거나 테이블의 주문 코드를 위챗으로 찍어 주문"],["11:30","정원과 호숫가 회랑 한 바퀴, 사진. 이제부터 오래 걸으니 화장실에 들르고 조금 쉬었다 나가요"]],
-      eat: [["泮溪虾饺","하가우","쫄깃한 투명 피에 통새우를 꽉 채운 대표 딤섬"],["脆皮红米肠","바삭 홍미 창펀","붉은 쌀피 안에 바삭한 새우튀김을 말아 낸 딤섬"],["泮溪叉烧包","차슈바오","폭신한 찐빵 안에 달콤짭짤한 광둥식 돼지고기"],["蒜香蒸排骨","마늘 갈비찜","은은한 마늘 향으로 부드럽게 쪄 낸 돼지갈비"],["泮塘马蹄糕","마제고","물밤 가루로 만든 달콤하고 아삭한 광저우 전통 떡"]],
-      each: "一份",
-      info: [["성탄 전야","사람이 많으면 자리가 날 때까지 조금 기다릴 수 있어요."],["차 인사","차를 받으면 감사의 뜻으로 탁자를 두세 번 톡톡 두드려요."]]
+      eat: [["泮溪虾饺","하가우","쫄깃한 투명 피에 통새우를 꽉 채운 대표 딤섬","판시 샤자오"],["脆皮红米肠","바삭 홍미 창펀","붉은 쌀피 안에 바삭한 새우튀김을 말아 낸 딤섬","추이피 홍미창","홍미 창펀"],["泮溪叉烧包","차슈바오","폭신한 찐빵 안에 달콤짭짤한 광둥식 돼지고기","판시 차사오바오"],["蒜香蒸排骨","마늘 갈비찜","은은한 마늘 향으로 부드럽게 쪄 낸 돼지갈비","쏸샹 정파이구"],["泮塘马蹄糕","마제고","물밤 가루로 만든 달콤하고 아삭한 광저우 전통 떡","판탕 마티가오"]],
+      order: { tea: "pu", cilantro: true },
+      info: [["호수석 대기 시","창가·호수석 줄이 길면 일반 홀석으로 바로 앉고, 식사 뒤 정원만 무료로 둘러봐요."],["30분 이상 대기 시",'근처 타오타오쥐 본점(<span lang="zh-CN">陶陶居 第十甫路20号</span> · 08:00~16:30)이나 디엔두더(<span lang="zh-CN">点都德</span>)로 옮겨요. 디디로 5분이에요. 가기 전에 위챗 <span lang="zh-CN">大众点评</span>에서 대기 줄을 먼저 봐요.' + copyChip("陶陶居")],["차 인사","차를 받으면 감사의 뜻으로 탁자를 두세 번 톡톡 두드려요."]]
     },
     lizhiwan: {
       name: "리즈완 물길",
@@ -1485,7 +1665,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       facts: [["머무는 시간","20분"],["비용","무료"],["걷기","평지 1km 안팎"],["예약","없음"]],
       about: "판시주자 옆에서 시작하는 옛 서관의 물길이에요. 돌다리와 옛집, 기루(1층에 기둥을 세워 길을 덮은 옛 상가 건물)가 늘어선 수로를 따라 영경방까지 걸어가요.",
       story: [["리치 나무가 늘어섰던 물굽이","이름 그대로 '리치(荔枝)가 늘어선 물굽이'예요. 명나라 때는 광저우 8경 중 하나인 '리완위창(荔湾渔唱, 리완의 어부 노래)'으로 꼽혔어요. 한동안 덮개 아래로 숨었던 물길을 2010년 아시안게임을 앞두고 다시 열어서 지금 모습이 됐어요.","lizhiwan-2"],["'서관 아가씨'라는 말","이 일대 서관(西关)은 청나라 때 부자 상인들이 살던 동네예요. 높은 문과 나무 미닫이가 달린 이 집들을 '서관 대옥(西关大屋)'이라고 불러요. 그래서 지금도 '서관 아가씨(西关小姐)'는 곱게 자란 광저우 여성을 가리키는 말이에요.","lizhiwan-1"]],
-      route: [["11:50","판시주자 앞에서 물길을 따라 남쪽으로"],["11:55","돌다리를 건너며 수로 양쪽 옛집 보기"],["12:10","물길이 끝나는 은닝루(恩宁路)가 영경방 입구예요"]]
+      route: [["11:50","화장실은 판시주자에서 미리 들러요. 정문을 나서면 바로 물길이 시작돼요."],["11:55","물길을 따라 남쪽으로 걸으며 돌다리와 수로 양쪽 옛집을 봐요."],["12:10","물길이 끝나는 은닝루(<span class=\"nowrap\" lang=\"zh-CN\">恩宁路</span>)가 영경방 입구예요."]]
     },
     yongqingfang: {
       name: "영경방과 이소룡 조상집",
@@ -1495,8 +1675,8 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       facts: [["머무는 시간","40분"],["비용","거리 무료"],["걷기","평지"],["예약","없음"]],
       about: "은닝루 기루 거리의 옛 골목을 되살린 거리예요. 서관식 옛집 사이에 전통 공예 가게, 카페, 작은 기념관이 모여 있어요.",
       story: [["이소룡 아버지의 집","이소룡(李小龙)의 아버지 리하이취안(李海泉)은 광둥 오페라 배우였고, 이 골목에 집이 있었어요. 이소룡은 1940년 아버지가 미국 순회공연을 하던 중에 샌프란시스코에서 태어났어요. 아버지 무대를 따라다니며 자란 아이가 나중에 세계적인 액션 배우가 된 거예요.","yongqingfang-3"],["배우들이 모여 살던 동네","골목 안 팔화회관(八和会馆)은 광둥 오페라 배우들의 동업 조합 건물이에요. 이 동네에 배우들이 많이 살았어요.","yongqingfang-5"],["비도 햇볕도 피하는 '기루'","1층을 길 쪽으로 비워 지붕 있는 보도를 만든 건물을 기루(骑楼)라고 해요. 비가 잦고 햇볕이 강한 광둥에 맞춘 모양이라, 비 오는 날에도 우산 없이 골목을 걸을 수 있어요.","yongqingfang-2"]],
-      route: [["12:15","지붕 있는 옛 상가 거리(기루) 아래로 걷기"],["12:25","이소룡 조상집(永庆一巷13号): 서관식 옛집에서 이소룡 이야기"],["12:35","팔화회관: 옛 광둥 오페라 배우들의 회관, 큰 나무 대문"],["12:45","광저우 전통 도자기·자수 공예 가게 구경"]],
-      info: [["이소룡 조상집","08:30~17:30에 열어요. 문이 닫혔으면 바깥만 보고 공예 가게를 구경해요."]]
+      route: [["12:15","지붕 있는 옛 상가 거리(기루) 아래로 걷기"],["12:25","이소룡 조상집(永庆一巷13号): 서관식 옛집에서 이소룡 이야기"],["12:35","팔화회관: 옛 광둥 오페라 배우들의 회관, 큰 나무 대문"],["12:45","광저우 전통 도자기·자수 공예 가게 구경"],["12:50","달다리(<span class=\"nowrap\" lang=\"zh-CN\">月亮桥</span>)에서 사진 한 장. 오페라박물관으로 가는 물가의 아치 다리예요. 물에 비친 모습까지 담으면 보름달처럼 둥글어요."]],
+      info: [["쉬어 가기","은닝루는 지붕 있는 옛 상가 거리(<span class=\"nowrap\" lang=\"zh-CN\">骑楼</span>)라 그늘로 걷다가 카페에 앉아 쉬기 좋아요. 화장실은 카페에서 들르거나 <span class=\"nowrap\" lang=\"zh-CN\">洗手间</span> 표지를 따라가요."],["이소룡 조상집","08:30~17:30에 열어요. 문이 닫혔으면 바깥만 보고 공예 가게를 구경해요."]]
     },
     opera: {
       name: "광둥오페라박물관",
@@ -1505,8 +1685,9 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       city: "gz",
       map: "粤剧艺术博物馆",
       story: [["유네스코가 인정한 광둥 오페라","광둥 오페라 웨쥐(粤剧)는 노래, 대사, 무술, 곡예가 한 무대에 다 나와요. 2009년 유네스코 인류무형문화유산이 됐어요. 화려한 얼굴 화장과 옷은 맡은 역할마다 정해져 있어요.","story-opera"],["붉은 배를 타고 다닌 극단","옛날 극단은 붉게 칠한 배(红船)를 타고 강을 따라 마을마다 공연을 다녔어요. 배가 숙소이자 분장실이었죠. 정원 연못의 붉은 배가 그 모습을 본뜬 거예요.","opera-ai-1"]],
-      facts: [["구경","외관 · 15~20분"],["비용","무료"]],
-      about: "물 위로 이어지는 회랑과 정원 무대를 바라봐요. 영경방에서 지나가는 길이라 가볍게 한 바퀴면 돼요."
+      facts: [["구경","정원·회랑 · 15~20분"],["비용","무료 · 예약 없음"]],
+      about: "물 위로 이어지는 회랑과 정원 무대를 바라봐요. 영경방에서 지나가는 길이라 가볍게 한 바퀴면 돼요.",
+      info: [["바깥만 봐요","실내 전시관은 안 들어가니 예약이 필요 없어요. 물가 정원과 회랑만 무료로 15~20분 둘러봐요. 직원이 실내 입장 QR을 찾으면 들어가지 말고 그대로 지나가요."],["다리가 무거우면","남신까지는 걸어서 15분이에요. 힘들면 디디로 5분이면 가요." + copyChip("南信牛奶甜品专家")]]
     },
     dessert: {
       name: "남신 우유디저트와 연향루",
@@ -1516,8 +1697,8 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       map: "南信牛奶甜品专家",
       story: [["껍질이 두 겹인 우유 푸딩","쌍피나이(双皮奶)는 이웃 도시 순더(顺德)에서 시작했어요. 데운 우유가 식을 때 생기는 막을 두 번 만들어서 '껍질이 두 겹(双皮)'이라는 이름이 붙었어요. 숟가락으로 살짝 눌러 보면 막이 느껴져요.","dessert-2"],["풀 초(艹) 하나로 바뀐 이름","연향루는 1889년 '连香楼'라는 이름으로 문을 열었어요. 1910년 이 집 연밥 소(莲蓉) 과자를 맛본 한림학사가 '连'에 풀 초를 얹어 연꽃 '莲'으로 바꾸자고 해서 지금 이름이 됐대요. 이름부터 이 집 대표 과자를 담고 있는 거예요.","dessert-4"],["닭이 없는 닭 과자","'닭 과자(鸡仔饼)'에는 닭고기가 없어요. 모양이 병아리를 닮아 붙은 이름이에요. 대신 돼지비계가 들어가서 한국에는 가져갈 수 없으니, 여기서 맛만 봐요.",""]],
       facts: [["간식","40~70위안"],["연향루","남신 바로 옆 · 걸어서\u00a01분"]],
-      eat: [["红豆双皮奶","팥 쌍피나이 1개","부드러운 두 겹 우유 푸딩 위에 달콤한 팥을 얹은 간식"],["热姜撞奶","따뜻한 생강우유 1개","생강즙에 따뜻한 우유를 부어 즉석에서 굳힌 알싸·달콤 푸딩"]],
-      each: "一份",
+      eat: [["红豆双皮奶","팥 쌍피나이","부드러운 두 겹 우유 푸딩 위에 달콤한 팥을 얹은 간식","홍더우 솽피나이"],["热姜撞奶","따뜻한 생강우유","생강즙에 따뜻한 우유를 부어 즉석에서 굳힌 알싸·달콤 푸딩","러 장좡나이","생강우유"]],
+      order: {},
       route: [["13:35","남신에서 우유 디저트 맛보기"],["14:10","연향루 본점(<span class=\"nowrap\" lang=\"zh-CN\">第十甫路67号</span>)에서 낱개만 맛보기. 선물은 내일 베이징루에서 사요."],["14:30","다리 상태를 보고 정해요. 14:35에 걸어서 15분, 힘들면 택시로 5분이면 사몐이에요."]]
     },
     chen: {
@@ -1529,7 +1710,13 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       facts: [["예약 입장","09:00~13:00"],["결제","확정 완료 · 3명 30위안"],["걷기","평지, 문턱 조금"],["입장","여권 + 주문 바코드"]],
       about: "1888~1894년 광둥 72개 현의 진(陈)씨들이 함께 지은 사당 겸 서원이에요. 건물 19채가 세 줄로 이어지고, 지붕과 벽이 도자 인형·회반죽·나무·돌·벽돌 조각으로 덮여 있어요. 지금은 광둥 민간공예 박물관이에요.",
       story: [["진씨 72개 문중이 함께 지은 '연합 사당'","여기는 한 집안 사당이 아니에요. 1888년, 광둥 72개 현의 진(陈)씨 문중이 돈을 모아 6년 동안 지었어요. 과거 시험을 보러 광저우에 온 진씨 집안 젊은이들이 묵으며 공부하던 기숙 서원이기도 해서, 정식 이름도 '진씨서원(陈氏书院)'이에요.","chen-1"],["지붕 위에 사는 사람들, 찾아보세요","고개를 들어 지붕 꼭대기를 보세요. 포산 석만(石湾) 가마에서 구운 도자 인형들이 옛이야기 장면을 연기하고 있어요. 사람, 말, 누각까지 지붕 하나가 무대 하나예요. 셋이서 누가 더 재밌는 장면을 찾나 내기해 봐요.","chen-5"],["그림이 아니라 벽돌이에요","정면 양쪽 회색 벽은 그림이 아니라 벽돌을 한 장씩 깎아 붙인 벽돌 조각(砖雕)이에요. 가까이 가면 사람 얼굴 표정과 나뭇잎 결까지 보여요. 이런 솜씨 덕분에 1959년부터 이곳이 광둥민간공예박물관이 됐어요.","chen-4"]],
-      route: [["09:00","<b>정문</b> 여권 원본과 위챗 주문 바코드(QR)를 보여 주고 들어가요. 대문에 그린 수호신 그림과 앞벽의 벽돌 조각을 봐요."],["09:15","<b>취현당</b> 가운데 길을 따라 중심 건물로 이동"],["09:30","<b>마당</b> 지붕 용마루의 도자 인형 올려다보기"],["09:45","<b>회랑과 전시실</b> 상아 조각과 자수 감상"]],
+      app: "广东民间工艺博物馆",
+      // Each stop of the drawn tour: time, title, short name for the button, photo, what to do there, a line to tell mom.
+      tour: [["09:00","정문","정문","chen-4","여권 원본 3개와 위챗 <span class=\"nowrap\" lang=\"zh-CN\">广东民间工艺博物馆</span> 주문 바코드(QR)를 보여 주고 들어가요. 대문의 수호신 그림과 앞벽의 <b>벽돌 조각(<span lang=\"zh-CN\">砖雕</span>)</b>을 봐요.","앞벽 회색 무늬가 그림이 아니라 벽돌을 한 장씩 깎아 붙인 조각이에요."],
+        ["09:15","앞마당·지붕","앞마당","chen-5","마당 가운데서 고개를 들어 <b>지붕 용마루의 도자 인형</b>을 찾아봐요. 석만 가마에서 구운 인형이에요.","지붕 꼭대기마다 사람·말·누각 인형이 옛이야기를 연기하고 있어요."],
+        ["09:30","취현당","취현당","chen-3","한가운데 큰 대청 <b>취현당(<span lang=\"zh-CN\">聚贤堂</span>)</b>에서 대들보와 금박 나무 조각을 봐요. 72개 현의 진씨가 함께 지은 서원이에요.","과거 시험 보러 온 진씨 젊은이들이 묵던 기숙 서원 겸 연합 사당이에요."],
+        ["09:45","동·서 회랑","회랑","chen-2","양쪽 회랑을 천천히 한 바퀴 돌며 <b>상아 조각·광둥 자수·민간 공예</b>를 봐요. 잠깐 앉아 쉬어 가요.","지금은 광둥 전통 공예 박물관이라 안쪽 회랑에 자수랑 조각이 모여 있어요."],
+        ["10:10","정문 광장","광장","chen-1","나오면서 정문 앞 광장 끝에서 <b>지붕 장식까지 한 장에 가족사진</b>을 찍어요. 그다음 도로 앞에서 판시주자로 가는 디디(5분)를 불러요.","광장 끝까지 살짝 물러나면 지붕 인형까지 셋이 한 장에 예쁘게 담겨요."]],
       info: [["가족사진","정문 앞 광장 끝에서 찍으면 지붕 장식까지 셋이 한 장에 들어와요"]]
     },
     shamian: {
@@ -1550,11 +1737,15 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       city: "gz",
       map: "侨美食家 沙面总店",
       facts: [["저녁","300~450위안"],["영업","17:00~22:30"]],
-      eat: [["叉烧","광둥식 차슈","겉은 달콤하게 구워 윤기 나고 속은 촉촉한 돼지고기"],["白灼虾","살짝 데친 새우","신선한 새우를 맑게 데쳐 간장 소스에 찍어 먹는 광둥 별미"],["上汤时蔬","맑은 육수 제철 채소","담백한 육수에 데쳐 고기와 함께 먹기 좋은 제철 채소"],["老式菜远炒牛河","광둥식 소고기 볶음쌀국수","넓은 쌀국수와 부드러운 소고기를 불향 나게 볶은 식사"]],
-      each: "一份",
-      routeTitle: "순서",
-      route: [["17:25","빈자리가 있으면 바로 저녁을 먹고, 20~30분 대기면 번호표를 받아요. 10팀 남았을 때 돌아와요."],["17:48","기다리는 동안 시간이 넉넉할 때만 1분 앞 주강 강변에서 노을을 봐요."],["18:15","이때까지 못 앉으면 유람선 시간을 지키기 위해 사몐의 다른 식당으로 옮겨요."],["19:25","계산을 마치고 택시로 톈쯔 부두로 출발해요."]],
-      info: [["번호표","중국 맛집 앱(<span lang=\"zh-CN\">大众点评 → 排队</span>)에서 1~4인 테이블 번호표를 받고, 남은 팀 수도 여기서 봐요. 순서가 지나면 5팀 안이어도 바로 못 앉을 수 있어요."],["유람선 출발·취소","비가 많이 오거나 지쳤으면 18:25 전에 정해요. 그때까지 무료로 취소돼요.<br>19:15에 미리 계산하고 디디나 택시를 불러요. 길이 통제되면 위 ‘다음 길’의 택시 보여주기에서 <span class=\"nowrap\" lang=\"zh-CN\">海珠广场</span>으로 바꿔요."]]
+      eat: [["叉烧","광둥식 차슈","겉은 달콤하게 구워 윤기 나고 속은 촉촉한 돼지고기","차사오","차슈"],["白灼虾","살짝 데친 새우","신선한 새우를 맑게 데쳐 간장 소스에 찍어 먹는 광둥 별미","바이줘샤","데친 새우"],["上汤时蔬","맑은 육수 제철 채소","담백한 육수에 데쳐 고기와 함께 먹기 좋은 제철 채소","상탕 스수","제철 채소"],["老式菜远炒牛河","광둥식 소고기 볶음쌀국수","넓은 쌀국수와 부드러운 소고기를 불향 나게 볶은 식사","라오스 차이위안 차오뉴허","볶음쌀국수"]],
+      order: { cilantro: true },
+      // Checkpoints between tea and the boat: time, title, what to do, and true on the one that cannot slip.
+      gold: { when: "17:15~19:55", rows: [["17:15","줄 확인","백천아빈관에서 쉬면서 위챗 <span class=\"nowrap\" lang=\"zh-CN\">大众点评 → 排队</span>에서 대기를 봐요." + copyChip("侨美食家")],
+        ["17:25","빈자리면 바로 식사","20~30분 대기면 번호표를 받아요. 순번이 넉넉할 때만 1분 앞 강변에서 17:48 일몰을 보고, 10팀 남으면 돌아와요."],
+        ["18:15","착석 마지노선","못 앉으면 유람선 시간을 지키러 사몐 안 다른 식당으로 바꿔요. 비가 많이 오거나 지쳤으면 유람선은 18:25까지 무료로 취소돼요.",true],
+        ["19:15","미리 계산하고 디디 호출","<b>19:25에 톈쯔 부두로 출발</b>해요. 길이 통제되면 아래 ‘택시 보여주기’에서 <span class=\"nowrap\" lang=\"zh-CN\">海珠广场</span>으로 바꿔 내리고 8분 걸어요."],
+        ["19:55","톈쯔 부두 검표","배 이름은 <span class=\"nowrap\" lang=\"zh-CN\">珠水信息号</span> · 2층 204번 테이블. 여권 원본과 트립닷컴 QR 3장으로 바로 타요."]] },
+      info: [["번호표","위챗 <span class=\"nowrap\" lang=\"zh-CN\">大众点评 → 排队</span>에서 1~4인 테이블 번호표를 받고, 남은 팀 수도 여기서 봐요. 순서가 지나면 5팀 안이어도 바로 못 앉을 수 있어요."]]
     },
     cruise: {
       name: "주강 야경 유람선",
@@ -1563,10 +1754,10 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       addr: "广州市越秀区沿江中路 天字码头",
       city: "gz",
       map: "天字码头",
-      facts: [["검표","19:55까지"],["출항","20:25"],["자리","2층 204번"],["입장","여권 + QR 3장"]],
+      boarding: { ship: "珠水信息号", when: [["검표","19:55"],["출항","20:25"],["자리","2층 204번 테이블"]], ready: ["여권 원본 3개","트립닷컴 QR 3장","20:50 갑판에서 광저우타워 사진"] },
       about: "톈쯔 부두에서 출발해 해인교, 이사도, 광저우대교, 하이신사, 광저우타워를 지나 렵더대교 근처에서 돌아오는 코스예요. 많이 걸은 날 앉아서 야경을 봐요.",
       story: [["강 이름이 된 진주 바위","'주강(珠江)'의 '주'는 진주예요. 옛날 강 한가운데 진주처럼 둥근 바위섬 '해주석(海珠石)'이 있었대요. 서양 사람들은 그 섬의 포대를 '더치 폴리(Dutch Folly)'라고 불렀는데, 그림 속 강 가운데 섬이 바로 거기예요. 1930년대 강가를 메울 때 땅에 묻혀 지금은 볼 수 없어요.","story-dutchfolly"],["중국에서 세 번째로 긴 강","주강은 중국에서 세 번째로 긴 강이고, 흐르는 물의 양으로는 양쯔강 다음이에요. 광저우는 이 강을 따라 2,000년 넘게 무역을 해 온 도시예요.","cruise-4"],["'가는 허리' 광저우타워","강 위에서 보이는 광저우타워의 별명은 '샤오만야오(小蛮腰)', 가는 허리예요. 밤마다 불빛 색이 바뀌니 배 위에서 사진을 여러 장 찍어 봐요.","tower-6"]],
-      route: [["19:55","톈쯔 부두 검표소에 도착해요. 배 이름은 <span class=\"nowrap\" lang=\"zh-CN\">珠水信息号</span>예요. 여권 원본과 전자표(QR) 3장을 보여 주고 타서 2층 204번에 앉아요."],["20:25","출항해요."],["20:50","하이신사와 광저우타워 야경이에요. 겉옷을 입고 갑판에 나가 사진을 찍어요."],["21:40","부두로 돌아와 숙소 쪽으로 걸어요."]],
+      route: [["19:55","톈쯔 부두 검표소에서 여권 원본과 전자표(QR) 3장을 보여 주고 타요."],["20:25","출항해요."],["20:50","하이신사와 광저우타워 야경이에요. 겉옷을 입고 갑판에 나가 사진을 찍어요."],["21:40","부두로 돌아와 숙소 쪽으로 걸어요."]],
       info: [["취소","비가 많이 오면 트립닷컴에서 취소해요. 당일 18:25까지 무료예요."]]
     },
     haizhu: {
@@ -1748,7 +1939,8 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       map: "白天鹅宾馆",
       story: [["개혁개방의 상징이 된 호텔","백천아빈관은 1983년에 문을 열었어요. 홍콩 사업가 훠잉둥(霍英东)이 광둥성과 함께 지었고, 중국 첫 중외 합작 5성급 호텔로 불려요. 1986년엔 엘리자베스 2세 여왕도 이곳을 찾았어요.","whiteswan-4"],["'고향의 물' 폭포","로비의 폭포 정원 이름은 '고향의 물(故乡水)'이에요. 해외에 사는 화교들이 고향을 그리는 마음을 담았대요. 개업 때 누구나 들어와 구경할 수 있게 문을 열어서, 광저우 사람들이 이 폭포를 보러 줄을 섰다고 해요.","whiteswan-1"]],
       facts: [["로비","무료"],["차","200~300위안"]],
-      route: [["15:55","로비 바위 정원의 폭포 ‘고향의 물’을 찾아봐요."],["16:10","라운지에서 차를 마시며 쉬어요."],["17:15","막내가 중국 맛집 앱(<span class=\"nowrap\" lang=\"zh-CN\">大众点评</span>)으로 교미식가 줄을 확인해요. 화장실에 들렀다 나가요."],["17:20","호텔 맞은편 교미식가로 걸어가요."]]
+      route: [["15:55","로비 바위 정원의 폭포 ‘고향의 물’을 찾아봐요."],["16:10","라운지에서 차를 마시며 쉬어요."],["17:15","위챗 <span class=\"nowrap\" lang=\"zh-CN\">大众点评 → 排队</span>에서 교미식가 줄을 확인해요. 화장실에 들렀다 나가요." + copyChip("侨美食家")],["17:20","호텔 맞은편 교미식가로 걸어가요."]],
+      info: [["저녁 골든타임","17:25 교미식가 도착 · 18:15까지 못 앉으면 다른 식당 · 19:25 부두로 출발"]]
     },
     beijinglu: {
       name: "베이징루 · 연향루",
@@ -1852,7 +2044,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
           { type: "leg", mode: "walk", text: "걸어서 8분" },
           { type: "rest", t: "22:55", text: "숙소", sub: "오는 길에 편의점에서 24일 아침거리를 사요" }
         ] } } },
-    { id: "d2", at: [["나가요","08:40"],["돌아와요","22:15"]], num: "24", dow: "목", dowL: "목요일", cities: ["gz"], where: "광저우 서관 → 주강", wx: "아침\u00a014°\u00a0→\u00a0낮\u00a022°", sun: "17:48", money: [["택시","3~4번 45~65위안"],["입장","진가사 30위안",true],["브런치","판시주자 190~300위안"],["간식","남신·연향루 40~70위안"],["차","백천아빈관 200~300위안"],["저녁","교미식가 300~450위안"],["유람선","2층 88,800원",true],["편의점","내일 아침 30~50위안"]], cover: ["chen"],
+    { id: "d2", at: [["나가요","08:40"],["돌아와요","22:15"]], num: "24", dow: "목", dowL: "목요일", cities: ["gz"], where: "광저우 서관 → 주강", wx: "아침\u00a016°\u00a0→\u00a0낮\u00a021°", sun: "17:48", money: [["택시","3~4번 45~65위안"],["입장","진가사 30위안",true],["브런치","판시주자 190~300위안"],["간식","남신·연향루 40~70위안"],["차","백천아빈관 200~300위안"],["저녁","교미식가 300~450위안"],["유람선","2층 88,800원",true],["편의점","내일 아침 30~50위안"]], cover: ["chen"],
       opts: { "1": {
         title: "서관 골목과 주강의 밤",
         shortLead: "정원 딤섬, 폭포 옆 차 한잔, 밤 유람선까지 쉬엄쉬엄",
@@ -1885,7 +2077,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
           { type: "leg", mode: "walk", text: "걸어서 20분 · 1.3km" },
           { p: "cathedral", badge: "선택", t: "22:00", end: "22:10", name: "성심대성당 앞", sum: "불이 켜져 있으면 트리와 두 첨탑을 5~10분 봐요." },
           { type: "leg", mode: "walk", text: "걸어서 5분" },
-          { type: "rest", t: "22:15", text: "숙소", sub: "이때쯤 도착이 목표예요. 편의점에서 내일 아침거리를 사요." }
+          { type: "rest", t: "22:15", text: "숙소", sub: '이때쯤 도착이 목표예요. 편의점에서 25일 아침거리를 사고, 위챗 <span class="nowrap" lang="zh-CN">海珠湿地</span>도 한 번 확인해요.' }
         ] } } },
     { id: "d3", at: [["나가요","08:25"],["돌아와요","21:25"]], num: "25", dow: "금", dowL: "금요일", cities: ["gz"], cover: ["haixin"], where: "광저우 하이주", wx: "아침\u00a012°\u00a0→\u00a0낮\u00a016°", sun: "17:48", money: [["택시","5~6번 95~135위안"],["로보택시","WeRide 15~25위안"],["입장","박물관 무료 · 습지 0~60위안"],["점심","K11·IGC 150~250위안"],["카페","타워 광장 60~100위안"],["저녁","혜식가 500~600위안"],["편의점","내일 아침 30~50위안"]],
       opts: { "1": {
@@ -2062,6 +2254,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       latenight: { tag: "비·피로", kind: "rain", text: "가까운 편의점 야식으로" }
     },
     d2: {
+      panxi: { tag: "대기", kind: "wait", text: "실내석 바로 착석 · 30분 이상이면 타오타오쥐 본점으로" },
       opera: { tag: "피로", kind: "wait", text: "힘들면 건너뛰고 바로 남신으로" },
       whiteswan: { tag: "만석", kind: "wait", text: "폭포만 보고 사몐 강변 카페로" },
       cathedral: { tag: "소등·통제", kind: "wait", text: "들르지 않고 바로 숙소로" },
@@ -2505,11 +2698,11 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
   function capHTML(x) {
     return "<b>" + meta(x[1]) + "</b>";
   }
-  var lightbox = document.getElementById("lightbox"), lightPhotos, lightIndex, lightTrack;
+  var lightbox = document.getElementById("lightbox"), lightPhotos, lightIndex, lightTrack, lightOnClose;
   function lightSlide(delta) {
     var count = lightPhotos.length;
     lightIndex = (lightIndex + delta + count) % count;
-    lightTrack.scrollLeft = lightIndex * lightTrack.clientWidth;
+    if (lightTrack) lightTrack.scrollLeft = lightIndex * lightTrack.clientWidth;
     var shot = lightPhotos[lightIndex], img = document.getElementById("lb-photo");
     img.alt = shot[1];
     img.src = "img/" + shot[0] + ".webp";
@@ -2517,6 +2710,16 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     document.getElementById("lb-count").textContent = (lightIndex + 1) + " / " + count;
     lightbox.querySelector(".ai-tag").hidden = !isAI(shot[0]);
     lightbox.querySelectorAll(".gal-btn").forEach(function (btn) { btn.hidden = count === 1; });
+  }
+  // Opened from a gallery, its track follows along, so closing lands on the photo last seen.
+  function enlargePhotos(photos, i, track, onClose) {
+    lightTrack = track || null;
+    lightOnClose = onClose || null;
+    lightPhotos = photos;
+    lightIndex = i;
+    lightSlide(0);
+    lightbox.showModal();
+    syncLock();
   }
   lightbox.addEventListener("click", function (e) {
     if (e.target.closest(".gal-prev")) lightSlide(-1);
@@ -2532,10 +2735,12 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
   });
   lightbox.addEventListener("close", function () {
     if (lightbox.open) return;
+    var cb = lightOnClose, last = lightIndex;
     var img = document.getElementById("lb-photo");
     img.removeAttribute("src");
     img.alt = "";
-    lightPhotos = lightTrack = null;
+    lightPhotos = lightTrack = lightOnClose = null;
+    if (cb) cb(last);
     syncLock();
   });
   function bindGallery(root) {
@@ -2543,14 +2748,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       var key = g.dataset.key, ph = photosOf(key), track = g.querySelector(".gal-track");
       var n = g.querySelector(".gal-n"), cap = g.querySelector(".gal-cap"), pv = g.querySelector(".gal-prev"), nx = g.querySelector(".gal-next");
       var dots = g.querySelectorAll(".gal-dots i");
-      function enlarge() {
-        lightTrack = track;
-        lightPhotos = ph;
-        lightIndex = at();
-        lightSlide(0);
-        lightbox.showModal();
-        syncLock();
-      }
+      function enlarge() { enlargePhotos(ph, at(), track); }
       cap.setAttribute("aria-live", "polite");
       function at() { return Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); }
       function update() {
@@ -2586,6 +2784,9 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
   function sectionHTML(title, body) { return '<section class="sh-sec"><h4>' + title + "</h4>" + body + "</section>"; }
   // Dish pictures that come in 960px only. pwa/build.mjs checks this list against the files.
   var BIG_ONLY = { "icnlunch-3": 1, "panxi-6": 1, "panxi-7": 1, "panxi-8": 1, "panxi-9": 1, "dessert-5": 1 };
+  // Where the dish is in a photo that shows the whole table, so its picture can close in on it.
+  var CLOSE_UP = { "panxi-7": "62% 100%" };
+  function closeUp(id) { return CLOSE_UP[id] ? ' style="--at:' + CLOSE_UP[id] + '"' : ""; }
   // What a popup says differently from PLACES: a shorter title, a picture for each dish, and tips that stand in for the place's own.
   var COMPACT_STOPS = {
     icn: { tips: [["체크인 마감", "14:15 마감 전에 3층 카운터로 내려와 짐부터 부쳐요. 점심이 길어지면 서둘러 내려가요."],
@@ -2604,15 +2805,16 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     szdinner: { dishes: ["szdinner-1"], tips: [["줄서기", '일몰을 보며 17:30에 중국 맛집 앱(<span class="nowrap" lang="zh-CN">大众点评</span>)에서 줄서기(<span class="nowrap" lang="zh-CN">排队</span>)를 눌러요.'],
       ["다른 식당", '순더 요리집(<span class="nowrap" lang="zh-CN">巡味顺德菜</span>)이나 거위 요리집(<span class="nowrap" lang="zh-CN">陈鹏鹏卤鹅饭店</span>)으로 가요. 걸어서 5분이에요.']] },
     seadinner: { dishes: ["seadinner-ai-1"] },
-    chen: { tips: [["가족사진", "정문 앞 광장 끝에서 찍으면 지붕 장식까지 한\u00a0장에 담겨요."],
-      ["환불", "못 가게 되면 24일 18:00 전에 위챗에서 전액 환불받아요."]] },
-    panxi: { dishes: ["panxi-6", "panxi-7", "panxi-8", "panxi-9", "panxi-10"] },
+    chen: { tips: [["환불", "못 가게 되면 24일 18:00 전에 위챗에서 전액 환불받아요."]] },
+    // `notes` go on the big dish photo: which plate to look at, or that the picture was taken elsewhere.
+    panxi: { dishes: ["panxi-6", "panxi-7", "panxi-8", "panxi-9", "panxi-10"], notes: ["", "가운데 붉은 접시"] },
     yongqingfang: { title: "영경방" },
-    dessert: { title: "남신과 연향루", dishes: ["dessert-2", "dessert-5"],
-      tips: [["시식", '닭 과자(<span lang="zh-CN">鸡仔饼</span>)는 돼지비계가 들어 한국에 못 가져가요. 여기서 맛만 봐요.']] },
+    dessert: { title: "남신과 연향루", dishes: ["dessert-2", "dessert-5"], notes: ["", "예시 사진"],
+      tips: [["오늘은 맛보기만", '연향루 닭 과자(<span lang="zh-CN">鸡仔饼</span>)는 돼지비계가 들어 한국에 못 가져가요. 선물 상자는 내일 베이징루에서 사요.'],
+        ["직원에게 보여줄 중국어", "돼지기름·비계·육송·노른자가 없는 제품은 어떤 건가요?", "我要带回韩国，请问哪款不含猪油、肥肉、肉松和蛋黄？"]] },
     shamian: { title: "사몐 섬" },
     whiteswan: { title: "백천아빈관" },
-    cantodinner: { dishes: ["qiaomei-2", "qiaomei-1"] },
+    cantodinner: { dishes: ["qiaomei-2", "qiaomei-1"], notes: ["예시 사진", "예시 사진"] },
     cruise: { title: "주강 유람선" }
   };
   function compactFacts(key, p) {
@@ -2620,14 +2822,26 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     if (key === "beijinglu") facts = [["연향루", '<span lang="zh-CN">北京路313号</span> · 21:00 마감'], ["대불사 야경", "19:00~21:30"]];
     if (key === "chen") {
       var byLabel = Object.fromEntries(facts);
-      facts = [["예약 입장", byLabel["예약 입장"]], ["입장 준비", byLabel["입장"]],
+      facts = [["예약 입장", byLabel["예약 입장"], "13:00 전이면 언제든 입장"], ["입장 준비", byLabel["입장"]],
         ["결제", "확정 · " + wonLabel(moneyRange(byLabel["결제"])[0])], ["걷기", byLabel["걷기"]]];
     }
     if (!facts.length) return "";
     return '<div class="sh-facts n' + Math.min(facts.length, 4) + '">' + facts.map(function (f, i) {
       var wide = i === facts.length - 1 && facts.length % 2;
-      return '<div' + (wide ? ' class="wide"' : "") + '><small>' + f[0] + '</small><b>' + meta(moneyDisplay(f[1])) + '</b></div>';
-    }).join("") + '</div>';
+      return '<div' + (wide ? ' class="wide"' : "") + '><small>' + f[0] + '</small><b>' + meta(moneyDisplay(f[1])) + '</b>' + (f[2] ? '<span class="fact-note">' + f[2] + '</span>' : "") + '</div>';
+    }).join("") + (p.app ? '<div class="wide sh-app"><small>위챗 미니프로그램</small><b lang="zh-CN">' + p.app + '</b>' + copyChip(p.app, "위챗 검색어 복사") + '</div>' : "") + '</div>';
+  }
+  // The boat at a glance: its name to find at the pier, the times and seat, and what to have in hand.
+  function boardingHTML(b) {
+    return '<div class="bpass"><p class="bp-ship"><small>배 이름</small><b lang="zh-CN">' + b.ship + '</b></p><dl class="bp-when">' +
+      b.when.map(function (w) { return '<div><dt>' + w[0] + '</dt><dd>' + w[1] + '</dd></div>'; }).join("") + '</dl><ul class="bp-ready">' +
+      b.ready.map(function (r) { return '<li>' + ICONS.check + '<span>' + r + '</span></li>'; }).join("") + '</ul></div>';
+  }
+  // The checkpoints of a tight stretch, one line each. The one that cannot slip carries a filled time.
+  function goldHTML(g) {
+    return '<section class="sh-sec"><h4>골든타임 체크<span class="h4-sub">' + SEP + g.when + '</span></h4><ol class="gold">' + g.rows.map(function (r) {
+      return '<li' + (r[3] ? ' class="must"' : "") + '><time>' + r[0] + '</time><div><b>' + r[1] + '</b><p>' + r[2] + '</p></div></li>';
+    }).join("") + '</ol></section>';
   }
   // The map button sits with the legs. The hotel card that the map itself opens has no need of it.
   function onMapButton(key) {
@@ -2649,10 +2863,15 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     var map = onMapButton(key);
     return legs || map ? '<section class="sh-sec"><div class="sh-sec-head"><h4>' + (legs ? "오가는 길" : "위치") + '</h4>' + map + '</div>' + (legs ? '<div class="go">' + legs + '</div>' : "") + '</section>' : "";
   }
-  // A sentence to hold out to the staff: the Chinese, what it means, and a button that fills the screen with it.
+  // How to say a sentence to the staff, for when showing the screen is not enough. The key is the sentence as the page prints it.
+  var PRON = {
+    "我们三位，可以坐窗边或者湖边吗？": "워먼 산웨이, 커이 쭤 촹볜 훠저 후볜 마?",
+    "我要带回韩国，请问哪款不含猪油、肥肉、肉松和蛋黄？": "워 야오 따이후이 한궈, 칭원 나콴 부한 주여우·페이러우·러우송 허 딴황?"
+  };
+  // A sentence to hold out to the staff: the Chinese, how it sounds, what it means, and a button that fills the screen with it.
   function phraseHTML(label, zh, ko, key) {
     return '<div><b>' + label + '</b><button type="button" class="btn show-phrase" data-place="' + key + '" aria-haspopup="dialog">' + ICONS.expand +
-      '크게 보기</button></div><span lang="zh-CN">' + zh + '</span><p>' + ko + '</p>';
+      '크게 보기</button></div><span lang="zh-CN">' + zh + '</span>' + (PRON[zh] ? '<small class="pron">' + PRON[zh] + '</small>' : "") + '<p>' + ko + '</p>';
   }
   function compactTips(p, brief, planB, key) {
     var rows = brief.tips || (p.info || []).concat((p.tips || []).map(function (t) { return ["", t]; }), (p.ops || []).map(function (op) {
@@ -2671,6 +2890,214 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       return "<li" + attr + ">" + label + meta(t[1]) + "</li>";
     }).join("") + "</ul></section>";
   }
+
+  /* ---------- 진가사: a map to walk by ---------- */
+  // Drawn from the plan of the hall: three rows of three halls with six courtyards between them, a wing down each side and the
+  // square in front. x runs west to east and y from the front wall to the back, in hundredths of the building's width.
+  // TOUR_STOPS is where we stand at each stop, with its number floating `up` above that spot; TOUR_WALK is the way to stops 2–5.
+  var TOUR_BOX = { w: 320, h: 232, ox: 50, oy: 107, kx: 1.36, ky: .86, kz: 1.36 };
+  // The numbers keep far enough apart for a 44px target each on a 320px phone.
+  var TOUR_STOPS = [{ x: 49, y: -14, up: 22 }, { x: 49, y: 27, up: 41 }, { x: 49, y: 46, up: 74 }, { x: 90, y: 50, up: 32 }, { x: 94, y: -26, up: 22 }];
+  var TOUR_WALK = [[[49, -14], [49, 27]], [[49, 27], [49, 46]], [[49, 46], [49, 65], [90, 65], [90, 50]], [[90, 50], [90, 20], [57, 20], [57, -26], [94, -26]]];
+  var tourAt = 0; // the stop last looked at; it stays while the page is open
+  function tourXY(x, y, z) {
+    var b = TOUR_BOX;
+    return [b.ox + (x + y) * b.kx, b.oy + (x - y) * b.ky - (z || 0) * b.kz];
+  }
+  // Groups z1–z5 light up at their stop (see showStop). Everything is drawn from the back to the front, so nearer roofs cover what is behind them.
+  function tourSVG() {
+    function pt(p) { return tourXY(p[0], p[1], p[2]).map(function (v) { return v.toFixed(1); }).join(" "); }
+    function face(cls, pts) { return '<path class="' + cls + '" d="M' + pts.map(pt).join("L") + 'Z"/>'; }
+    function lines(cls, list) { return '<path class="' + cls + '" d="' + list.map(function (l) { return "M" + l.map(pt).join("L"); }).join("") + '"/>'; }
+    function group(cls, body) { return '<g class="' + cls + '">' + body + "</g>"; }
+    function between(a, b, t) { return a.map(function (v, i) { return v + (b[i] - v) * t; }); }
+    function upright(cls, x0, x1, y, z0, z1) { return face(cls, [[x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1]]); }
+    function yard(cls, x0, x1, y0, y1) { return group(cls, face("g", [[x0, y0], [x1, y0], [x1, y1], [x0, y1]])); }
+    function roof(ridge0, ridge1, far0, far1, near0, near1, n) {
+      var tiles = [];
+      for (var i = 1; i < n; i++) tiles.push([between(ridge0, ridge1, i / n), between(near0, near1, i / n)]);
+      return face("b", [ridge0, ridge1, far1, far0]) + face("r", [ridge0, ridge1, near1, near0]) + lines("l", tiles) + lines("t", [[ridge0, ridge1]]);
+    }
+    function shade(x, y0, y1, top) { return face("s", [[x, y0], [x + top * .5, y0 + top * .17], [x + top * .5, y1 + top * .17], [x, y1]]); }
+    // A hall faces the square, its ridge running west to east. `front` holds its doors, columns and carvings.
+    function hall(cls, x0, x1, y0, y1, wall, top, front) {
+      var o = 1.2, ym = (y0 + y1) / 2;
+      return group(cls, shade(x1, y0, y1, top) + upright("w", x0, x1, y0, 0, wall) + face("e", [[x1, y0], [x1, y1], [x1, y1, wall], [x1, ym, top], [x1, y0, wall]]) + (front || "") +
+        roof([x0 - o, ym, top], [x1 + o, ym, top], [x0 - o, y1 + o, wall], [x1 + o, y1 + o, wall], [x0 - o, y0 - o, wall], [x1 + o, y0 - o, wall], Math.round((x1 - x0) / 2.6)));
+    }
+    // A wing or a covered walk runs from front to back.
+    function walkway(x0, x1, y0, y1, wall, top) {
+      var o = .8, xm = (x0 + x1) / 2;
+      return group("z4", shade(x1, y0, y1, top) + face("w", [[x0, y0], [x1, y0], [x1, y0, wall], [xm, y0, top], [x0, y0, wall]]) + face("e", [[x1, y0], [x1, y1], [x1, y1, wall], [x1, y0, wall]]) +
+        roof([xm, y0 - o, top], [xm, y1 + o, top], [x0 - o, y0 - o, wall], [x0 - o, y1 + o, wall], [x1 + o, y0 - o, wall], [x1 + o, y1 + o, wall], Math.round((y1 - y0) / 3.2)));
+    }
+    // The clay figures on a ridge: small steps up and down, tallest in the middle.
+    function figures(x0, x1, y, z) {
+      var n = 13, line = [[x0, y, z]];
+      for (var i = 0; i <= n; i++) line.push([x0 + (x1 - x0) * i / n, y, z + (i % 2 ? 1.5 + 2.1 * (1 - Math.abs(i / n - .5) * 2) : .6)]);
+      return group("z2", face("f", line.concat([[x1, y, z]])));
+    }
+    function porch(xs, y, tall, x0, x1, door) { return xs.map(function (x) { return upright("c", x - .7, x + .7, y, 0, tall); }).join("") + upright("d", x0, x1, y, 0, door); }
+    function brick(list) { return list.map(function (x) { return upright("k", x[0], x[1], 1, 2, 5.6); }).join(""); }
+    function tree(x, y) {
+      var a = tourXY(x, y);
+      return '<ellipse class="s" cx="' + (a[0] + 2.3).toFixed(1) + '" cy="' + (a[1] + 1).toFixed(1) + '" rx="4.6" ry="2.3"/><circle class="v" cx="' + a[0].toFixed(1) + '" cy="' + (a[1] - 4.8).toFixed(1) + '" r="4.6"/>';
+    }
+    // The walk shows solid on open ground and faintly through the roofs.
+    function way(cls) { return group("tour-way " + cls, TOUR_WALK.map(function (leg, i) { return '<path data-leg="' + i + '" d="M' + leg.map(pt).join("L") + '"/>'; }).join("")); }
+    var paving = [[[-6, -10], [106, -10]], [[-6, -20], [106, -20]], [[22, -30], [22, -1]], [[50, -30], [50, -1]], [[78, -30], [78, -1]]];
+    var stems = TOUR_STOPS.map(function (s) {
+      var a = tourXY(s.x, s.y), x = a[0].toFixed(1), y = a[1].toFixed(1);
+      return '<path class="m" d="M' + x + " " + y + "V" + (a[1] - s.up).toFixed(1) + '"/><circle class="o" cx="' + x + '" cy="' + y + '" r="2.4"/>';
+    }).join("");
+    return '<svg viewBox="0 0 ' + TOUR_BOX.w + " " + TOUR_BOX.h + '" aria-hidden="true">' +
+      group("z5", face("g", [[-6, -30], [106, -30], [106, -1], [-6, -1]]) + lines("p", paving)) + face("q", [[-1, -1], [101, -1], [101, 91], [-1, 91]]) +
+      yard("", 13, 33, 15, 37) + yard("", 67, 87, 15, 37) + yard("", 13, 33, 55, 75) + yard("", 67, 87, 55, 75) + yard("", 37, 63, 56, 75) + yard("z2", 37, 63, 15, 36) + way("") +
+      hall("", 13, 33, 76, 88, 7, 12.5) + hall("", 37, 63, 75, 89, 9, 16) + hall("", 67, 87, 76, 88, 7, 12.5) +
+      walkway(0, 8.5, 1, 89, 6, 10) + walkway(33.6, 36.2, 54, 75, 4.5, 6.5) + walkway(63.8, 66.4, 54, 75, 4.5, 6.5) + tree(23, 66) + tree(77, 66) +
+      hall("", 13, 33, 39, 53, 7, 12.8) + hall("z3", 36.5, 63.5, 37, 55, 9.5, 19, porch([40, 45.2, 54.8, 60], 37, 9, 47.2, 52.8, 7.4)) + figures(38, 62, 46, 19) + hall("", 67, 87, 39, 53, 7, 12.8) +
+      walkway(33.6, 36.2, 14, 37, 4.5, 6.5) + walkway(63.8, 66.4, 14, 37, 4.5, 6.5) + tree(23, 26) + tree(77, 26) + walkway(91.5, 100, 1, 89, 6, 10) +
+      hall("z1", 12, 34, 1, 14, 7, 13, brick([[14.5, 19.5], [21, 26], [27.5, 32]])) + hall("z1", 36.2, 63.8, 0, 14, 9.5, 17.5, porch([39.4, 43.2, 56.8, 60.6], 0, 9.2, 46.6, 53.4, 7.6)) + figures(37.5, 62.5, 7, 17.5) +
+      hall("z1", 66, 88, 1, 14, 7, 13, brick([[68, 72.5], [74, 79], [80.5, 85.5]])) + way("tour-way-over") + stems + "</svg>";
+  }
+  function tourPhotos(p) {
+    return p.tour.map(function (r) { return PH.chen.find(function (x) { return x[0] === r[3]; }); });
+  }
+  function tourHTML(p) {
+    var shots = tourPhotos(p);
+    var pins = p.tour.map(function (r, i) {
+      var s = TOUR_STOPS[i], a = tourXY(s.x, s.y);
+      return '<button type="button" class="tour-pin" data-stop="' + i + '" aria-label="' + (i + 1) + " " + r[1] + '" style="left:' + (a[0] / TOUR_BOX.w * 100).toFixed(2) + "%;top:" + ((a[1] - s.up) / TOUR_BOX.h * 100).toFixed(2) + '%"><span>' + (i + 1) + "</span></button>";
+    }).join("");
+    var tabs = p.tour.map(function (r, i) { return '<button type="button" class="tour-tab" data-stop="' + i + '"><b>' + (i + 1) + "</b> <span>" + r[2] + "</span></button>"; }).join("");
+    var cards = p.tour.map(function (r, i) {
+      return '<article class="tour-card"><button type="button" class="tour-photo" data-tour-zoom aria-haspopup="dialog" aria-label="' + shots[i][1] + ', 사진 크게 보기" style="background-image:' + lqURL(r[3]) + '">' +
+        '<img class="ph" src="img/' + r[3] + '.webp" alt="" loading="lazy" decoding="async"><span class="gal-bar"><span class="gal-cap"><b>' + shots[i][1] + '</b></span></span><span class="gal-zoom">' + ICONS.zoom + "</span></button>" +
+        '<p class="tour-name"><time>' + r[0] + "</time><b>" + r[1] + '</b></p><p class="tour-do">' + r[4] + '</p><p class="tour-say"><small>엄마께 한마디</small>' + r[5] + "</p></article>";
+    }).join("");
+    return '<section class="sh-sec tour"><h4>이렇게 돌아봐요<span class="h4-sub">' + SEP + p.tour.length + '곳</span></h4><div class="tour-map" role="group" aria-label="진가사 안내 지도">' + tourSVG() + pins + "</div>" +
+      '<div class="tour-tabs" role="group" aria-label="둘러보는 순서">' + tabs + '</div><div class="tour-cards">' + cards + "</div>" +
+      '<div class="tour-nav"><button type="button" class="btn" data-tour-step="-1">' + ICONS.next + '이전</button><button type="button" class="btn btn-primary" data-tour-step="1">다음' + ICONS.next + "</button></div></section>";
+  }
+  function showStop(i) {
+    var sec = shBody.querySelector(".tour"), last = TOUR_STOPS.length - 1;
+    if (!sec) return;
+    tourAt = Math.max(0, Math.min(last, i));
+    sec.querySelectorAll(".tour-map g").forEach(function (g) { g.classList.toggle("here", g.classList.contains("z" + (tourAt + 1))); });
+    sec.querySelectorAll("[data-stop]").forEach(function (b) { b.setAttribute("aria-pressed", String(Number(b.dataset.stop) === tourAt)); });
+    sec.querySelectorAll("[data-leg]").forEach(function (w) { w.classList.toggle("done", Number(w.dataset.leg) < tourAt); });
+    sec.querySelectorAll(".tour-card").forEach(function (c, k) { c.classList.toggle("on", k === tourAt); });
+    sec.querySelector('[data-tour-step="-1"]').disabled = tourAt === 0;
+    sec.querySelector('[data-tour-step="1"]').disabled = tourAt === last;
+  }
+
+  /* ---------- the dish viewer: one dish at a time, and how many of each we want ---------- */
+  // What we order in each place, kept while the page is open. Every recommended dish starts at one plate (一份).
+  var ORDERS = {};
+  function orderOf(key) {
+    var p = PLACES[key];
+    if (!p.order) return null;
+    return ORDERS[key] || (ORDERS[key] = { at: 0, qty: p.eat.map(function () { return 1; }), tea: p.order.tea || "", noCilantro: false });
+  }
+  function menuHTML(key) {
+    var p = PLACES[key], brief = COMPACT_STOPS[key], notes = brief.notes || [], caps = Object.fromEntries(photosOf(key));
+    var tabs = p.eat.map(function (e, i) { return '<button type="button" class="dish-tab" data-dish="' + i + '">' + (i + 1) + " " + (e[4] || e[1]) + "</button>"; }).join("");
+    var slides = p.eat.map(function (e, i) {
+      var pic = brief.dishes[i];
+      // A dish we have no picture of shows its name large instead, as it stands on the menu.
+      if (!pic) return '<figure class="dish-slide dish-type"><b lang="zh-CN">' + e[0] + '</b><span class="dish-mark">' + ICONS.bowl + "</span></figure>";
+      return '<figure class="dish-slide" style="background-image:' + lqURL(pic) + '"><img class="ph" src="img/' + pic + '.webp" alt="' + (caps[pic] || e[1]) + '"' + (i > 1 ? ' loading="lazy"' : "") + ' decoding="async"' + closeUp(pic) + ">" +
+        (notes[i] ? '<figcaption class="dish-note">' + notes[i] + "</figcaption>" : "") + "</figure>";
+    }).join("");
+    var dishes = p.eat.map(function (e) {
+      return '<div class="dish"><div class="dish-head"><b class="dish-name">' + e[1] + '</b><div class="dish-qty" role="group" aria-label="' + e[1] + ' 개수"><button type="button" data-qty="-1" aria-label="하나 빼기">' + ICONS.minus +
+        '</button><span class="dish-n" role="status"></span><button type="button" data-qty="1" aria-label="하나 더하기">' + ICONS.plus + '</button></div></div>' +
+        '<p class="dish-zh"><span lang="zh-CN">' + e[0] + "</span> <small>" + e[3] + '</small></p><p class="dish-desc">' + e[2] + "</p></div>";
+    }).join("");
+    return '<section class="sh-sec dish-view" data-order="' + key + '"><h4>먹을 것<span class="h4-sub">' + SEP + p.eat.length + '</span></h4><div class="dish-tabs" role="group" aria-label="메뉴 고르기">' + tabs + "</div>" +
+      '<div class="dish-card"><div class="dish-stage"><div class="dish-track">' + slides + '</div><button type="button" class="gal-btn gal-prev" data-dish-step="-1" aria-label="이전 메뉴">' + ICONS.next +
+      '</button><button type="button" class="gal-btn gal-next" data-dish-step="1" aria-label="다음 메뉴">' + ICONS.next + '</button><span class="dish-count"></span></div><div class="dish-list">' + dishes + "</div></div>" +
+      '<button type="button" class="btn btn-primary dish-send" data-menu="' + key + '" aria-haspopup="dialog"></button><p class="dish-hint" role="status"></p></section>';
+  }
+  function syncMenu(sec) {
+    var o = orderOf(sec.dataset.order), kinds = o.qty.filter(Boolean).length, tabs = sec.querySelector(".dish-tabs"), send = sec.querySelector(".dish-send");
+    sec.querySelectorAll(".dish-tab").forEach(function (b, i) {
+      b.setAttribute("aria-pressed", String(i === o.at));
+      b.classList.toggle("out", !o.qty[i]);
+      if (i === o.at) tabs.scrollLeft = b.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - b.offsetWidth) / 2;
+    });
+    sec.querySelectorAll(".dish-slide").forEach(function (s, i) { s.classList.toggle("out", !o.qty[i]); });
+    sec.querySelectorAll(".dish").forEach(function (d, i) {
+      var n = d.querySelector(".dish-n"), text = o.qty[i] ? o.qty[i] + "份" : "제외";
+      d.classList.toggle("on", i === o.at);
+      d.classList.toggle("out", !o.qty[i]);
+      if (n.textContent !== text) { n.textContent = text; n.lang = o.qty[i] ? "zh-CN" : "ko"; }
+      d.querySelector('[data-qty="-1"]').disabled = !o.qty[i];
+      d.querySelector('[data-qty="1"]').disabled = o.qty[i] > 8;
+    });
+    sec.querySelector(".dish-count").textContent = (o.at + 1) + " / " + o.qty.length;
+    send.disabled = !kinds;
+    send.textContent = "직원에게 주문 보여주기 (" + kinds + "가지)";
+    sec.querySelector(".dish-hint").textContent = kinds ? "" : "보여 줄 메뉴를 하나 이상 골라 주세요.";
+  }
+  function bindMenu(sec) {
+    var o = orderOf(sec.dataset.order), track = sec.querySelector(".dish-track"), count = o.qty.length;
+    var animFrom = -1, animTo = -1, animTimer = 0;
+    function visibleIdx() {
+      var w = track.clientWidth;
+      if (!w) return o.at;
+      return Math.max(0, Math.min(count - 1, Math.round(track.scrollLeft / w)));
+    }
+    function syncFromTrack() {
+      var i = visibleIdx();
+      if (i !== o.at) { o.at = i; syncMenu(sec); }
+      return o.at;
+    }
+    function clearAnim() { animFrom = animTo = -1; clearTimeout(animTimer); }
+    function go(i) {
+      var prev = o.at, jump = REDUCED || Math.abs(i - prev) > 1;
+      o.at = i;
+      syncMenu(sec);
+      clearAnim();
+      if (jump) {
+        track.scrollTo({ left: i * track.clientWidth, behavior: "instant" });
+        return;
+      }
+      animFrom = prev; animTo = i;
+      animTimer = setTimeout(function () { clearAnim(); syncFromTrack(); }, 400);
+      track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" });
+    }
+    track.scrollLeft = o.at * track.clientWidth;
+    ["pointerdown", "touchstart", "wheel"].forEach(function (ev) {
+      track.addEventListener(ev, clearAnim, { passive: true });
+    });
+    track.addEventListener("scroll", function () {
+      var w = track.clientWidth;
+      if (!w) return;
+      var i = visibleIdx();
+      if (animTo >= 0) {
+        var lo = Math.min(animFrom, animTo), hi = Math.max(animFrom, animTo);
+        if (Math.abs(track.scrollLeft - animTo * w) < 2) { clearAnim(); return; }
+        if (i < lo || i > hi) { clearAnim(); }
+        else return;
+      }
+      if (i !== o.at) { o.at = i; syncMenu(sec); }
+    }, { passive: true });
+    sec.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      if (b.dataset.dish) go(Number(b.dataset.dish));
+      else if (b.dataset.dishStep) { clearAnim(); syncFromTrack(); go((o.at + Number(b.dataset.dishStep) + count) % count); }
+      else if (b.dataset.qty) {
+        clearAnim();
+        var cur = syncFromTrack();
+        o.qty[cur] = Math.max(0, Math.min(9, o.qty[cur] + Number(b.dataset.qty)));
+        syncMenu(sec);
+      }
+    });
+    syncMenu(sec);
+  }
+
   // Folded at the foot of the popup. Without stories there is nothing to fold: compactBody shows `about` itself.
   function compactStories(p) {
     var stories = p.story;
@@ -2686,8 +3113,12 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     var p = PLACES[key], brief = COMPACT_STOPS[key] || {};
     var h = '<div class="sh-overview"><div class="sh-title"><div class="sh-names"><h3 id="sh-name">' + meta(brief.title || p.name) + '</h3>' +
       (p.zh ? '<span class="sh-zh" lang="zh-CN">' + meta(p.zh) + '</span>' : "") + '</div>' + (ctx.sum ? '<p class="sh-sum">' + meta(ctx.sum) + '</p>' : "") +
-      placeActions(key, p, !!ctx.from && ctx.from.mode === "walk") + '</div>' + galleryHTML(key) + compactFacts(key, p) + (p.about && !p.story ? '<p class="sh-about">' + p.about + '</p>' : "") + '</div>';
-    if (p.eat) {
+      // The tour shows the same photos one by one, so there the map moves up into the gallery's place.
+      placeActions(key, p, !!ctx.from && ctx.from.mode === "walk") + '</div>' + (p.tour ? "" : galleryHTML(key)) + (p.boarding ? boardingHTML(p.boarding) : compactFacts(key, p)) +
+      (p.about && !p.story ? '<p class="sh-about">' + p.about + '</p>' : "") + '</div>';
+    if (p.gold) h += goldHTML(p.gold);
+    if (p.order) h += menuHTML(key);
+    else if (p.eat) {
       var menu = p.eat.some(function (e) { return /[\u4e00-\u9fff]/.test(e[0]); }) ?
         '<button type="button" class="btn show-menu" data-menu="' + key + '" aria-haspopup="dialog">' + ICONS.expand + '메뉴 크게 보여주기</button>' : "";
       h += '<section class="sh-sec"><div class="sh-sec-head"><h4>먹을 것<span class="h4-sub">' + SEP + p.eat.length + '</span></h4>' + menu + '</div><div class="eat">' + p.eat.map(function (e, i) {
@@ -2696,6 +3127,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
           (e[1] ? '<span lang="zh-CN">' + e[0] + '</span>' : "") + (e[2] ? "<p>" + e[2] + "</p>" : "") + '</div>';
       }).join("") + '</div></section>';
     }
+    if (p.tour) h += tourHTML(p);
     if (p.route) h += sectionHTML(p.routeTitle || "이렇게 돌아봐요", '<ol class="route">' + p.route.map(function (r) {
       // A step may carry a sentence for the staff, shown where it is needed.
       return '<li><span class="rt-t">' + r[0] + '</span><span>' + r[1] + '</span>' +
@@ -2736,6 +3168,9 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       shNextN.innerHTML = nav.pos < nav.list.length - 1 ? meta(nav.names[nav.pos + 1]) : "";
     }
     if (!sheet.open) { sheet.showModal(); document.documentElement.classList.add("locked"); }
+    // The dish viewer measures its track to return to the dish last looked at, so it waits until the sheet is showing.
+    shBody.querySelectorAll(".dish-view").forEach(bindMenu);
+    showStop(tourAt);
     // A closed dialog keeps its old scroll offset, so go back to the top only once the sheet is showing.
     shBody.scrollTop = 0;
     shWhen.parentElement.classList.remove("scrolled");
@@ -2798,8 +3233,12 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       return;
     }
     var menu = e.target.closest("[data-menu]"), phrase = e.target.closest(".show-phrase");
-    if (menu) showMenu(PLACES[menu.dataset.menu]);
+    if (menu) showMenu(menu.dataset.menu);
     if (phrase) showPhrase(phrase.closest(".staff-tip"));
+    var spot = e.target.closest("[data-stop]"), step = e.target.closest("[data-tour-step]");
+    if (spot) showStop(Number(spot.dataset.stop));
+    if (step) showStop(tourAt + Number(step.dataset.tourStep));
+    if (e.target.closest("[data-tour-zoom]")) enlargePhotos(tourPhotos(PLACES.chen), tourAt, null, showStop);
     var a = e.target.closest('a[href^="#"]');
     if (a) sheet.close();
   });
@@ -4975,9 +5414,17 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
   // A second drop-off for when the road to the first is closed, with the walk from there. Every card opens on the first.
   var TAXI_ALT = { cruise: { name: "海珠广场", addr: "广州市越秀区海珠广场", ko: "해주광장", at: "haizhusq", walk: "부두까지 걷는 길(고덕)" } };
   var zhDlg = document.getElementById("zhcard"), zhSwap = document.getElementById("zh-swap"), zhWalk = document.getElementById("zh-walk");
-  var zhNote = document.getElementById("zh-note"), zhCur = "";
-  function presentCard(mode, ko, heading, copy, label, note) {
-    var driver = mode === "taxi";
+  var zhNote = document.getElementById("zh-note"), zhSave = document.getElementById("zh-save"), zhRaw = document.getElementById("zh-raw"), zhCur = "", zhSeq = 0;
+  function presentCard(mode, ko, heading, copy, label, note, pron) {
+    zhSeq++;
+    var driver = mode === "taxi", pronEl = zhDlg.querySelector(".zh-pron");
+    pronEl.innerHTML = pron || "";
+    pronEl.hidden = !pron;
+    zhSave.hidden = mode !== "menu";
+    zhRaw.hidden = true;
+    zhRaw.value = "";
+    // The order card fills these in itself (drawOrder).
+    [".zh-ctl", ".zh-tea", ".zh-cut"].forEach(function (s) { zhDlg.querySelector(s).hidden = true; });
     zhCur = copy;
     zhDlg.dataset.mode = mode;
     zhDlg.querySelector(".zh-hint").textContent = driver ? "기사님께 보여 주세요" : "직원에게 보여 주세요";
@@ -4990,6 +5437,9 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       sub.className = "zh-sub";
       sub.textContent = hp.slice(1).join(" · ");
       zhNameEl.appendChild(sub);
+    } else if (mode === "phrase") {
+      // Keep meaningful 2-character Chinese words intact across line wraps.
+      zhNameEl.innerHTML = heading.replace(/(请问|肥肉|猪油|肉松|蛋黄|韩国|窗边|湖边|三位)/g, '<span class="nowrap">$1</span>');
     } else {
       zhNameEl.textContent = heading;
     }
@@ -5007,21 +5457,186 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     zhDlg.scrollTop = 0;
     syncLock();
   }
-  function showMenu(p) {
-    // Where we order one of each, every dish says so (一份), on the card and in the copied text.
-    var each = p.each ? "(" + p.each + ")" : "";
-    zhDlg.querySelector(".zh-menu").innerHTML = p.eat.map(function (e) {
-      return '<li><b lang="zh-CN">' + e[0] + (each && ' <span class="nowrap">' + each + '</span>') + '</b><small>' + e[1] + '</small></li>';
-    }).join("");
-    var dishes = p.eat.map(function (e) { return e[0] + (each && " " + each); }).join("\n");
-    presentCard("menu", p.name, "请帮我们点这些，谢谢。", dishes, "중국어 메뉴 복사");
+  // The order card, held up to the waiter: tea, dishes and plates, and a line about cilantro when we want none.
+  // A line is the Chinese first, then what goes under it in Korean: how it sounds and what it means.
+  var ORDER_SAY = ["您好，请帮我们点这些，谢谢！", "닌하오, 칭 방 워먼 디엔 저시에, 시에시에", "이것들로 주문 부탁드려요"];
+  var CUT_SAY = ["请不要放香菜，谢谢！", "칭 부야오 팡 샹차이, 시에시에", "고수는 빼 주세요"];
+  var TEA = { pu: ["보이차", "普洱", "普洱茶", "푸얼차"], ju: ["국화차", "菊花", "菊花茶", "쥐화차"] };
+  var ORDER_COPY = "중국어 주문 복사", zhMenu = "";
+  // What the card, the copied text and the saved picture all show. Places without a dish viewer list every dish, with no count.
+  function orderLines(key) {
+    var p = PLACES[key], o = orderOf(key), pics = (COMPACT_STOPS[key] || {}).dishes || [], tea = o && TEA[o.tea];
+    return {
+      tea: tea ? ["茶水：" + tea[2] + " (3位)", "차수이: " + tea[3], "3인"] : null,
+      cut: o && o.noCilantro ? CUT_SAY : null,
+      dishes: p.eat.map(function (e, i) {
+        // A waiter goes by the picture, so a drawn dish stays off the card.
+        return { say: [e[0], e[1]].concat(e[3] || []), pic: pics[i] && !isAI(pics[i]) ? pics[i] : "", n: o ? o.qty[i] : null };
+      }).filter(function (d) { return d.n !== 0; })
+    };
   }
+  function orderText(key) {
+    var L = orderLines(key);
+    return [ORDER_SAY[0]].concat(L.tea ? L.tea[0] : [], L.dishes.map(function (d) { return d.say[0] + (d.n ? " " + d.n + "份" : ""); }), L.cut ? L.cut[0] : []).join("\n");
+  }
+  // A Korean part moves to the next line whole before it breaks inside.
+  function underHTML(line) { return line.slice(1).map(function (t) { return '<span class="bit">' + t + "</span>"; }).join(SEP); }
+  function lineHTML(line) { return '<b lang="zh-CN">' + line[0] + "</b> <small>" + underHTML(line) + "</small>"; }
+  function drawOrder() {
+    zhSeq++;
+    var o = orderOf(zhMenu), L = orderLines(zhMenu);
+    function fill(sel, line) {
+      var el = zhDlg.querySelector(sel);
+      el.hidden = !line;
+      el.innerHTML = line ? lineHTML(line) : "";
+    }
+    fill(".zh-tea", L.tea);
+    fill(".zh-cut", L.cut);
+    zhDlg.querySelector(".zh-menu").innerHTML = L.dishes.map(function (d) {
+      return "<li>" + (d.pic ? '<span class="zh-pic" style="background-image:' + lqURL(d.pic) + '"><img src="img/' + (BIG_ONLY[d.pic] ? "" : "s/") + d.pic + '.webp" alt=""' + closeUp(d.pic) + "></span>" : '<span class="zh-pic">' + ICONS.bowl + "</span>") +
+        "<span>" + lineHTML(d.say) + "</span>" + (d.n ? ' <em lang="zh-CN">' + d.n + "份</em>" : "") + "</li>";
+    }).join("");
+    zhDlg.querySelectorAll("[data-tea]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.tea === o.tea)); });
+    zhDlg.querySelectorAll("[data-cut]").forEach(function (b) { b.setAttribute("aria-pressed", String(o.noCilantro)); });
+    zhCur = orderText(zhMenu);
+    zhRaw.hidden = true;
+    zhRaw.value = "";
+    document.getElementById("zh-copy").innerHTML = ICONS.copy + ORDER_COPY;
+    zhNote.textContent = "";
+  }
+  function showMenu(key) {
+    var want = PLACES[key].order || {}, ctl = zhDlg.querySelector(".zh-ctl");
+    zhMenu = key;
+    // Our own switches stay above the frame the waiter reads.
+    ctl.innerHTML = (want.tea ? '<div class="zh-chips" role="group" aria-label="차 고르기">' + Object.keys(TEA).map(function (t) {
+      return '<button type="button" class="zh-chip" data-tea="' + t + '">' + TEA[t][0] + ' <span lang="zh-CN">' + TEA[t][1] + "</span></button>";
+    }).join("") + '<button type="button" class="zh-chip" data-tea="">차 없이</button></div>' : "") +
+      (want.cilantro ? '<div class="zh-chips"><button type="button" class="zh-chip" data-cut>고수 빼주세요 <span lang="zh-CN">(不要香菜)</span></button></div>' : "");
+    presentCard("menu", PLACES[key].name, ORDER_SAY[0], "", ORDER_COPY, "", underHTML(ORDER_SAY));
+    ctl.hidden = !ctl.innerHTML;
+    drawOrder();
+  }
+  zhDlg.querySelector(".zh-ctl").addEventListener("click", function (e) {
+    var b = e.target.closest(".zh-chip"), o = orderOf(zhMenu);
+    if (!b) return;
+    if ("tea" in b.dataset) o.tea = b.dataset.tea;
+    else o.noCilantro = !o.noCilantro;
+    drawOrder();
+  });
+  // The same card as a picture, twice the size for a sharp print. It is drawn as text only, so it needs no file and no internet.
+  function orderCanvas(key) {
+    var L = orderLines(key), css = getComputedStyle(document.documentElement), W = 400, X = 30, wide = W - 2 * X, y = 34;
+    function token(name) { return css.getPropertyValue(name).trim(); }
+    var navy = token("--accent"), ink = token("--ink"), grey = token("--ink-2"), FONT = { zh: token("--font-zh"), ko: token("--font") };
+    var cv = document.createElement("canvas"), c = cv.getContext("2d"), paint = [];
+    cv.lang = "zh-CN";
+    // Lays a text out from the current height down. Chinese breaks anywhere; Korean parts share a line only if they all fit, and break at spaces.
+    function say(text, lang, size, weight, colour, x, width) {
+      var font = weight + " " + size + "px " + FONT[lang], rows = [];
+      c.font = font;
+      function fits(s) { return c.measureText(s.trim()).width <= width; }
+      (lang === "zh" || fits(text) ? [text] : text.split(" · ")).forEach(function (part) {
+        var row = "";
+        (lang === "zh" ? Array.from(part) : part.match(/\S+\s*/g)).forEach(function (piece) {
+          if (row && !fits(row + piece)) { rows.push(row); row = piece; }
+          else row += piece;
+        });
+        rows.push(row);
+      });
+      rows.forEach(function (row) {
+        var at = y + size * .7;
+        paint.push(function () { c.font = font; c.fillStyle = colour; c.textBaseline = "middle"; c.fillText(row.trim(), x, at); });
+        y += size * 1.4;
+      });
+    }
+    function under(line, colour, x, width) { say(line.slice(1).join(" · "), "ko", 14, 500, colour, x, width); }
+    function block(x, top, w, h, r, fill, stroke) {
+      c.beginPath();
+      if (c.roundRect) c.roundRect(x, top, w, h, r);
+      else c.rect(x, top, w, h);
+      if (fill) { c.fillStyle = fill; c.fill(); }
+      if (stroke) { c.strokeStyle = stroke; c.lineWidth = 2.5; c.stroke(); }
+    }
+    function boxed(line, fill, colour, soft, size) {
+      var top = y, slot = paint.push(null) - 1;
+      y += 12;
+      say(line[0], "zh", size, 800, colour, X + 14, wide - 28);
+      y += 2;
+      under(line, soft, X + 14, wide - 28);
+      y += 10;
+      var h = y - top;
+      paint[slot] = function () { block(X, top, wide, h, 12, fill); };
+    }
+    say(ORDER_SAY[0], "zh", 23, 800, navy, X, wide);
+    y += 3;
+    under(ORDER_SAY, grey, X, wide);
+    y += 12;
+    if (L.cut) { boxed(L.cut, navy, "#fff", "#e5edf8", 21); y += 8; }
+    if (L.tea) { boxed(L.tea, token("--surface-2"), ink, grey, 20); y += 4; }
+    L.dishes.forEach(function (d, i) {
+      var top = y, first = !i;
+      paint.push(function () { if (!first) block(X, top, wide, 1, 0, token("--line")); });
+      y += 12;
+      var line = y;
+      say(d.say[0], "zh", 25, 800, ink, X, wide - 70);
+      y += 1;
+      under(d.say, grey, X, wide - 70);
+      y += 11;
+      if (d.n) paint.push(function () {
+        block(X + wide - 56, line + 2, 56, 32, 16, navy);
+        c.font = "800 18px " + FONT.zh; c.fillStyle = "#fff"; c.textBaseline = "middle"; c.textAlign = "center";
+        c.fillText(d.n + "份", X + wide - 28, line + 18.5);
+        c.textAlign = "left";
+      });
+    });
+    var H = Math.ceil(y + 20);
+    cv.width = W * 2;
+    cv.height = H * 2;
+    c.scale(2, 2);
+    c.fillStyle = "#fff";
+    c.fillRect(0, 0, W, H);
+    block(12, 12, W - 24, H - 24, 18, "", navy);
+    paint.forEach(function (draw) { draw(); });
+    return cv;
+  }
+  zhSave.addEventListener("click", function () {
+    var key = zhMenu, seq = zhSeq;
+    function active() { return seq === zhSeq && zhDlg.open && zhDlg.dataset.mode === "menu" && key === zhMenu; }
+    function fail(err) {
+      console.warn("order picture:", err);
+      if (active()) zhNote.textContent = "이미지를 저장하지 못했어요. 이 화면을 캡처해 주세요.";
+    }
+    try {
+      orderCanvas(key).toBlob(function (blob) {
+        if (!active()) return;
+        if (!blob) { fail("empty picture"); return; }
+        var a = null, url = "";
+        try {
+          url = URL.createObjectURL(blob);
+          a = document.createElement("a");
+          a.href = url;
+          a.download = "order-" + key + ".png";
+          a.hidden = true;
+          zhDlg.appendChild(a);
+          a.click();
+          // The page is not told whether the browser kept the file, so the note also says what to do if it did not.
+          if (active()) zhNote.textContent = "주문 카드 이미지를 저장했어요. 갤러리에 안 보이면 이 화면을 캡처해 주세요.";
+        } catch (err) {
+          fail(err);
+          if (url) { URL.revokeObjectURL(url); url = ""; }
+        } finally {
+          if (a) a.remove();
+          if (url) setTimeout(function (u) { URL.revokeObjectURL(u); }, 60000, url);
+        }
+      }, "image/png");
+    } catch (err) { fail(err); }
+  });
   function showPhrase(row) {
     var phrase = row.querySelector("[lang]").textContent;
     var btn = row.querySelector(".show-phrase"), pk = btn && btn.dataset.place;
     var ko = (pk && PLACES[pk] && PLACES[pk].name) || document.getElementById("sh-name").textContent;
     zhDlg.querySelector(".zh-meaning").textContent = row.querySelector("p").textContent;
-    presentCard("phrase", ko, phrase, phrase, "중국어 문구 복사");
+    presentCard("phrase", ko, phrase, phrase, "중국어 문구 복사", "", PRON[phrase]);
   }
   function showZh(name, addr, ko, key) {
     var a = document.getElementById("zh-addr");
@@ -5057,7 +5672,9 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
   zhDlg.addEventListener("keydown", function (e) {
     if (e.key === "Escape") { e.preventDefault(); zhDlg.close(); }
   });
-  zhDlg.addEventListener("close", syncLock);
+  zhDlg.addEventListener("close", function () { zhSeq++; syncLock(); });
+  zhRaw.addEventListener("focus", function () { zhRaw.select(); });
+  zhRaw.addEventListener("click", function () { zhRaw.select(); });
   document.getElementById("zh-close").addEventListener("click", function () { zhDlg.close(); });
   /* ---------- passport and booking numbers ---------- */
   // The numbers ship encrypted (key from the password by PBKDF2, then AES-GCM); artifacts/vault.mjs rebuilds VAULT from private/.
@@ -5125,10 +5742,31 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     };
     try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(zh).then(ok, fail); else fail(); } catch (err) { fail(); }
   });
+  // A copy chip copies the name it carries; if the copy is blocked, the big card shows it for a long press.
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-copy]");
+    if (!b || b.classList.contains("done")) return;
+    var zh = b.dataset.copy, label = b.innerHTML;
+    var ok = function () { b.classList.add("done"); b.innerHTML = ICONS.check + "복사했어요"; setTimeout(function () { b.classList.remove("done"); b.innerHTML = label; }, 2000); };
+    var fail = function () {
+      presentCard("phrase", "앱에서 검색할 이름", zh, zh, "중국어 이름 복사");
+      zhDlg.querySelector(".zh-hint").textContent = "길게 눌러 복사";
+      zhDlg.querySelector(".zh-meaning").hidden = true;
+      zhNote.textContent = "복사가 막혀 있어요. 위의 중국어를 길게 눌러 복사해 주세요.";
+    };
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(zh).then(ok, fail); else fail(); } catch (err) { fail(); }
+  });
   document.getElementById("zh-copy").addEventListener("click", function () {
-    var btn = this, copy = zhCur;
-    var ok = function () { if (copy === zhCur) btn.innerHTML = ICONS.check + "복사했어요"; };
-    var fail = function () { if (copy === zhCur) zhNote.textContent = "복사가 막혀 있어요. 위의 중국어를 길게 눌러 복사해 주세요."; };
+    var btn = this, copy = zhCur, seq = zhSeq;
+    var ok = function () { if (seq === zhSeq && copy === zhCur) { zhRaw.hidden = true; btn.innerHTML = ICONS.check + "복사했어요"; } };
+    var fail = function () {
+      if (seq !== zhSeq || copy !== zhCur) return;
+      zhRaw.value = copy;
+      zhRaw.rows = Math.min(8, Math.max(2, copy.split("\n").length));
+      zhRaw.hidden = false;
+      try { zhRaw.focus(); zhRaw.select(); } catch (err) {}
+      zhNote.textContent = "자동 복사가 막혀 있어요. 위 중국어 칸을 길게 눌러 복사해 주세요.";
+    };
     try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(copy).then(ok, fail); else fail(); } catch (err) { fail(); }
   });
   document.addEventListener("click", function (e) {

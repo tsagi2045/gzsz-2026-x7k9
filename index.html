@@ -391,6 +391,21 @@ dialog.mapdlg::backdrop { background: var(--bg); }
 .md-map { position: relative; flex: 1 1 auto; min-height: 0; background: var(--map-land); overflow: hidden; touch-action: none; }
 .md-map svg.mv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; -webkit-user-select: none; user-select: none; }
 .md-map.dragging svg.mv { cursor: grabbing; }
+.mv-fine { opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+svg.mv.zoom-mid .mv-fine { opacity: 1; }
+svg.mv.zoom-mid .mv-fine .f-blk { opacity: 0; }
+svg.mv.zoom-hi .mv-fine .f-blk { opacity: 1; }
+.gps-acc { fill: rgba(26,115,232,.14); stroke: rgba(26,115,232,.35); stroke-width: 1; pointer-events: none; }
+.gps-pulse { fill: rgba(26,115,232,.25); pointer-events: none; }
+.gps-dot { fill: #1a73e8; stroke: #fff; stroke-width: 2.6; pointer-events: none; }
+.gps-guide { fill: none; stroke: #1a73e8; stroke-width: 2.2; stroke-dasharray: 5 5; stroke-linecap: round; opacity: .75; pointer-events: none; }
+.map-gps { position: absolute; top: 10px; right: 10px; z-index: 3; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 22px; background: rgba(255,255,255,.96); color: var(--ink); border: 1px solid rgba(15,23,42,.14); box-shadow: 0 2px 10px rgba(15,23,42,.14); font-size: 14px; font-weight: 700; letter-spacing: -.02em; }
+.map-gps .gps-ic { width: 16px; height: 16px; flex: none; }
+.map-gps[aria-pressed="true"] { background: #1a73e8; color: #fff; border-color: #1558b0; }
+.map-gps-bar { position: absolute; top: 10px; left: 10px; right: 112px; z-index: 3; display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 8px 6px 13px; border-radius: 22px; background: rgba(15,23,42,.88); color: #fff; box-shadow: 0 2px 10px rgba(15,23,42,.18); font-size: 13.5px; font-weight: 650; line-height: 1.3; }
+.map-gps-bar[hidden] { display: none; }
+.map-gps-bar > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.map-gps-off { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.16); color: #fff; font-size: 18px; line-height: 1; }
 .md-foot { padding-bottom: env(safe-area-inset-bottom, 0px); background: var(--surface); }
 
 .md-close, .sh-close, .map-tool { display: grid; place-items: center; width: 46px; height: 46px; color: var(--ink); }
@@ -1385,7 +1400,10 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     <button type="button" class="md-close" id="md-close" aria-label="지도 닫기" data-icon="close"></button>
   </div>
   <div id="md-cities" class="map-cities" role="group" aria-label="도시 고르기" hidden></div>
-  <div class="md-map" id="md-map"></div>
+  <div class="md-map" id="md-map">
+    <div class="map-gps-bar" id="md-gps-bar" hidden><span id="md-gps-txt"></span><button type="button" class="map-gps-off" id="md-gps-off" aria-label="내 위치 끄기">×</button></div>
+    <button type="button" class="map-gps" id="md-gps" aria-pressed="false"><svg class="gps-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>내 위치</button>
+  </div>
   <div class="map-key"><span>택시 이동</span><span>걸어서 이동</span><span id="key-home">숙소</span></div>
   <div class="md-foot" id="md-foot">
     <div class="stops" id="dm-stops" role="group" aria-label="장소를 골라 지도에서 보기"></div>
@@ -3513,12 +3531,13 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
 
   function MapView(host, opts) {
     var self = this;
-    this.host = host; this.opts = opts; this.city = null; this.scene = null;
+    this.host = host; this.opts = opts; this.city = null; this.scene = null; this.fineOf = ""; this.gps = null;
     this.s = 1; this.tx = 0; this.ty = 0; this.W = 0; this.H = 0; this.anim = 0; this.raf = 0; this.moved = false;
-    host.innerHTML = '<svg class="mv" role="group" aria-label="' + (opts.label || "지도") + '"><g class="mv-world"><g class="mv-base"></g><g class="mv-routes"></g></g><g class="mv-ov"></g></svg>';
-    this.svg = host.querySelector("svg");
+    host.insertAdjacentHTML("afterbegin", '<svg class="mv" role="group" aria-label="' + (opts.label || "지도") + '"><g class="mv-world"><g class="mv-base"></g><g class="mv-fine" transform="scale(.1)"></g><g class="mv-routes"></g></g><g class="mv-ov"></g></svg>');
+    this.svg = host.querySelector("svg.mv");
     this.world = this.svg.querySelector(".mv-world");
     this.baseG = this.svg.querySelector(".mv-base");
+    this.fineG = this.svg.querySelector(".mv-fine");
     this.routesG = this.svg.querySelector(".mv-routes");
     this.ov = this.svg.querySelector(".mv-ov");
     if (!GEO) { MAPS.push(this); loadGeo(); }
@@ -3559,8 +3578,8 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
   };
   MapView.prototype.target = function (box) {
     var pad = Math.min(this.opts.pad || 40, Math.floor(Math.min(this.W, this.H) * 0.25));
-    var w = Math.max(box[2] - box[0], 70), h = Math.max(box[3] - box[1], 70);
-    var s = Math.max(0.02, Math.min(2, Math.min((this.W - 2 * pad) / w, (this.H - 2 * pad) / h)));
+    var w = Math.max(box[2] - box[0], 50), h = Math.max(box[3] - box[1], 50);
+    var s = Math.max(0.02, Math.min(5, Math.min((this.W - 2 * pad) / w, (this.H - 2 * pad) / h)));
     return { s: s, cx: (box[0] + box[2]) / 2, cy: (box[1] + box[3]) / 2 };
   };
   MapView.prototype.view = function (box, animate) {
@@ -3580,7 +3599,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
   };
   MapView.prototype.zoomAt = function (x, y, f) {
     this.anim++;
-    var s = Math.max(0.02, Math.min(2, this.s * f)), wx = (x - this.tx) / this.s, wy = (y - this.ty) / this.s;
+    var s = Math.max(0.02, Math.min(5, this.s * f)), wx = (x - this.tx) / this.s, wy = (y - this.ty) / this.s;
     this.s = s; this.tx = x - wx * s; this.ty = y - wy * s;
     this.apply(false);
   };
@@ -3588,6 +3607,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
   MapView.prototype.apply = function (fast) {
     this.world.setAttribute("transform", "matrix(" + this.s.toFixed(5) + " 0 0 " + this.s.toFixed(5) + " " + this.tx.toFixed(1) + " " + this.ty.toFixed(1) + ")");
     this.svg.classList.toggle("zoom-lo", this.s < 0.32);
+    this.svg.classList.toggle("zoom-mid", this.s >= 0.75);
     this.svg.classList.toggle("zoom-hi", this.s > 1.5);
     this.draw(fast);
   };
@@ -3645,6 +3665,19 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       var placed = placeLabels(labels, taken, paths, W, H);
       h = placed.leaders + h + placed.text;
     }
+    if (this.gps && this.city) {
+      var gw = wpt(this.city, [this.gps.lat, this.gps.lon]), gp = self.scr(gw);
+      if (gp[0] > -60 && gp[0] < W + 60 && gp[1] > -60 && gp[1] < H + 60) {
+        if (this.gps.to) {
+          var tp = self.scr(wpt(this.city, this.gps.to));
+          h += '<path class="gps-guide" d="' + segPath(gp, tp) + '"/>';
+        }
+        var accR = Math.max(12, Math.min(90, (this.gps.acc || 25) / 10 * this.s));
+        h += '<circle class="gps-acc" cx="' + gp[0].toFixed(1) + '" cy="' + gp[1].toFixed(1) + '" r="' + accR.toFixed(1) + '"/>' +
+          '<circle class="gps-pulse" cx="' + gp[0].toFixed(1) + '" cy="' + gp[1].toFixed(1) + '" r="12"/>' +
+          '<circle class="gps-dot" cx="' + gp[0].toFixed(1) + '" cy="' + gp[1].toFixed(1) + '" r="7"/>';
+      }
+    }
     h += this.scale();
     this.ov.innerHTML = h;
   };
@@ -3664,7 +3697,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
       if (!(e.pointerId in pts)) return;
       pts[e.pointerId] = [e.clientX, e.clientY];
       var a = list(), r = svg.getBoundingClientRect(), c = mid(a), s = start.s;
-      if (a.length > 1 && start.d > 0) s = Math.max(0.02, Math.min(2, start.s * gap(a) / start.d));
+      if (a.length > 1 && start.d > 0) s = Math.max(0.02, Math.min(5, start.s * gap(a) / start.d));
       var wx = (start.c[0] - r.left - start.tx) / start.s, wy = (start.c[1] - r.top - start.ty) / start.s;
       if (!self.moved && (a.length > 1 || Math.hypot(c[0] - start.c[0], c[1] - start.c[1]) > 5)) { self.moved = true; self.host.classList.add("dragging"); }
       if (!self.moved) return;
@@ -3704,17 +3737,34 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     return "<g class=\"" + cls + '" ' + t + k + ">" + (m.k ? '<circle class="mk-hit" r="23"/>' : "") + (m.cur ? '<circle class="mk-ring" r="21"/>' : "") + inner + "</g>";
   }
   function segPath(p, q) { return "M" + p[0].toFixed(0) + " " + p[1].toFixed(0) + "L" + q[0].toFixed(0) + " " + q[1].toFixed(0); }
+  function polyPath(pts) {
+    return pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join("");
+  }
+  function realWay(dayId, aKey, bKey, p, q) {
+    var fx = typeof FILM !== "undefined" && FILM[dayId], way = fx && fx.routes && fx.routes[aKey + ">" + bKey];
+    if (!way) return null;
+    var x = 0, y = 0, pts = way.split(" ").map(function (t) { var d = t.split(","); x += +d[0]; y += +d[1]; return [x / 10, y / 10]; });
+    if (pts.length < 2) return null;
+    pts[0] = p; pts[pts.length - 1] = q;
+    return pts;
+  }
 
   /* ---------- day map ---------- */
   var dm = null;
   function citiesOf(r) { var c = []; r.stops.forEach(function (s) { if (c.indexOf(s.city) === -1) c.push(s.city); }); return c; }
-  function dayScene(r, k, city) {
+  function dayScene(r, k, city, dayId) {
     var routes = "", arrows = [], marks = [], fit = [], seen = {}, cur = k >= 0 ? r.stops[k] : null;
     r.segs.forEach(function (s) {
       if (s.a.city !== city || s.b.city !== city) return;
       var p = wpt(city, s.a.ll), q = wpt(city, s.b.ll), state = k < 0 || s.idx < k - 1 ? "" : s.idx === k - 1 ? " rt-hi" : " rt-dim";
-      routes += '<path class="rt-case' + state + '" d="' + segPath(p, q) + '"/><path class="rt rt-' + s.mode + state + '" d="' + segPath(p, q) + '"/>';
-      arrows.push({ p: p, q: q, color: s.mode === "walk" ? "var(--walk)" : "var(--accent)", dim: state === " rt-dim" });
+      var pts = realWay(dayId, s.a.key, s.b.key, p, q), d = pts ? polyPath(pts) : segPath(p, q);
+      routes += '<path class="rt-case' + state + '" d="' + d + '"/><path class="rt rt-' + s.mode + state + '" d="' + d + '"/>';
+      if (pts && pts.length > 2) {
+        var mi = Math.floor(pts.length / 2);
+        arrows.push({ p: pts[mi - 1], q: pts[mi], color: s.mode === "walk" ? "var(--walk)" : "var(--accent)", dim: state === " rt-dim" });
+      } else {
+        arrows.push({ p: p, q: q, color: s.mode === "walk" ? "var(--walk)" : "var(--accent)", dim: state === " rt-dim" });
+      }
     });
     r.stops.forEach(function (st) {
       if (st.city !== city) return;
@@ -3756,12 +3806,14 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     if (!dm) return;
     var r = dm.r, k = dm.k, st = k >= 0 ? r.stops[k] : null;
     if (st) dm.city = st.city;
-    dm.scene = dayScene(r, k, dm.city);
+    dm.scene = dayScene(r, k, dm.city, dm.day.id);
     mdCities.querySelectorAll("[data-mc]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.mc === dm.city)); });
     renderStops(); renderInfo();
     if (mdlg.open && full && fullMode === "day") {
       var sameCity = full.city === dm.city;
       full.setScene(dm.scene);
+      loadMapFine(dm.day.id);
+      if (gpsPos) updateGpsUI(false);
       full.view(dm.scene.fit, animate && sameCity);
     }
   }
@@ -3838,9 +3890,106 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
   mdlg.addEventListener("close", function () {
     if (mdlg.open) return;
     stopPlay();
+    stopGps();
     fullMode = null;
     syncLock();
   });
+  /* ---------- live GPS & street detail on the full-screen map ---------- */
+  var mdGpsBtn = document.getElementById("md-gps"), mdGpsBar = document.getElementById("md-gps-bar"), mdGpsTxt = document.getElementById("md-gps-txt");
+  var gpsWatch = null, gpsPos = null, gpsCentered = false;
+  function loadMapFine(dayId) {
+    if (!full || !full.fineG) return;
+    var fx = typeof FILM !== "undefined" && FILM[dayId], file = fx && fx.detail;
+    if (!file) { full.fineG.innerHTML = ""; full.fineOf = ""; return; }
+    if (full.fineOf === file) return;
+    function paint(D) {
+      if (!full || !D || !D.streets || !dm || (FILM[dm.day.id] && FILM[dm.day.id].detail) !== file) return;
+      full.fineOf = file;
+      var st = D.streets, bl = D.blocks, b = st.box, ln = function (cls, list) { return '<path class="f-ln ' + cls + '" d="' + decodePaths(list) + '"/>'; };
+      full.fineG.innerHTML = '<rect class="f-land" x="' + b[0] + '" y="' + b[1] + '" width="' + (b[2] - b[0]) + '" height="' + (b[3] - b[1]) + '"/>' +
+        '<path class="m-water" d="' + decodePaths(st.water, true) + '"/><path class="m-park" d="' + decodePaths(st.park, true) + '"/>' +
+        '<g class="f-blk">' + bl.bld.map(function (c) { return '<path class="f-bld" d="' + decodePaths(c, true) + '"/>'; }).join("") + "</g>" +
+        ln("f-river", st.river) + ln("f-stream f-blk", bl.stream) + ln("f-alley f-blk", bl.alley) + ln("f-r3c", st.r3) + ln("f-r3", st.r3) + ln("f-ped", st.ped) +
+        ln("f-r2c", st.r2) + ln("f-r2", st.r2) + ln("f-r1c", st.r1) + ln("f-r1", st.r1) + ln("f-r0c", st.r0) + ln("f-r0", st.r0);
+    }
+    if (typeof FILM_DET !== "undefined" && FILM_DET[file]) { paint(FILM_DET[file]); return; }
+    fetch(file).then(function (r) { return r.json(); }).then(function (D) {
+      if (typeof FILM_DET !== "undefined") FILM_DET[file] = D;
+      paint(D);
+    }).catch(function () {});
+  }
+  function distM(a, b) {
+    var R = 6371000, dLat = (b[0] - a[0]) * Math.PI / 180, dLon = (b[1] - a[1]) * Math.PI / 180;
+    var s1 = Math.sin(dLat / 2), s2 = Math.sin(dLon / 2);
+    var c = s1 * s1 + Math.cos(a[0] * Math.PI / 180) * Math.cos(b[0] * Math.PI / 180) * s2 * s2;
+    return Math.round(2 * R * Math.atan2(Math.sqrt(c), Math.sqrt(1 - c)));
+  }
+  function fmtDist(m) { return m < 1000 ? m + "m" : (m / 1000).toFixed(1) + "km"; }
+  function gpsTarget() {
+    if (!dm || !gpsPos) return null;
+    var stops = dm.r.stops.filter(function (s) { return s.city === dm.city; });
+    if (dm.k >= 0 && dm.r.stops[dm.k] && dm.r.stops[dm.k].city === dm.city) return { st: dm.r.stops[dm.k], picked: true };
+    var best = null, bestD = Infinity;
+    stops.forEach(function (s) { var d = distM([gpsPos.lat, gpsPos.lon], s.ll); if (d < bestD) { bestD = d; best = s; } });
+    return best ? { st: best, picked: false } : null;
+  }
+  function updateGpsUI(recenter) {
+    if (!full || !gpsPos) return;
+    var t = gpsTarget(), d = t ? distM([gpsPos.lat, gpsPos.lon], t.st.ll) : null;
+    full.gps = { lat: gpsPos.lat, lon: gpsPos.lon, acc: gpsPos.acc, to: (t && t.picked && d != null && d <= 5000) ? t.st.ll : null };
+    if (t && d != null) {
+      var name = SHORT[t.st.key] || stopName(t.st);
+      var mins = Math.max(1, Math.round(d / 70));
+      mdGpsTxt.textContent = d < 45 ? name + " 근처 도착 (" + d + "m)" :
+        (t.picked ? name + "까지 " : "가까운 곳 · " + name + " ") + fmtDist(d) + (d <= 2500 ? " (도보 약 " + mins + "분)" : "");
+    } else {
+      mdGpsTxt.textContent = "내 위치 표시 중";
+    }
+    mdGpsBar.hidden = false;
+    if (recenter && full.city) {
+      var gw = wpt(full.city, [gpsPos.lat, gpsPos.lon]);
+      if (t && t.picked && d != null && d > 80 && d <= 2000) {
+        var tw = wpt(full.city, t.st.ll);
+        var b = bboxOf([gw, tw]);
+        full.view([b[0] - 12, b[1] - 12, b[2] + 12, b[3] + 12], true);
+      } else {
+        full.view([gw[0] - 28, gw[1] - 28, gw[0] + 28, gw[1] + 28], true);
+      }
+    } else {
+      full.draw(false);
+    }
+  }
+  function stopGps() {
+    if (gpsWatch != null) { navigator.geolocation.clearWatch(gpsWatch); gpsWatch = null; }
+    gpsPos = null; gpsCentered = false;
+    if (full) { full.gps = null; if (mdlg.open) full.draw(false); }
+    mdGpsBtn.setAttribute("aria-pressed", "false");
+    mdGpsBar.hidden = true;
+  }
+  function startGps() {
+    if (!navigator.geolocation) {
+      mdGpsTxt.textContent = "이 브라우저에서는 GPS를 쓸 수 없어요.";
+      mdGpsBar.hidden = false;
+      return;
+    }
+    if (gpsWatch != null && gpsPos) { updateGpsUI(true); return; }
+    mdGpsBtn.setAttribute("aria-pressed", "true");
+    mdGpsTxt.textContent = "내 위치 찾는 중…";
+    mdGpsBar.hidden = false;
+    gpsCentered = false;
+    gpsWatch = navigator.geolocation.watchPosition(function (pos) {
+      gpsPos = { lat: pos.coords.latitude, lon: pos.coords.longitude, acc: pos.coords.accuracy };
+      var first = !gpsCentered; gpsCentered = true;
+      updateGpsUI(first);
+    }, function (err) {
+      mdGpsTxt.textContent = err && err.code === 1 ? "브라우저 위치 권한을 허용해 주세요." : "GPS 신호를 못 찾았어요. 실외에서 다시 눌러 보세요.";
+      mdGpsBar.hidden = false;
+      mdGpsBtn.setAttribute("aria-pressed", "false");
+      if (gpsWatch != null) { navigator.geolocation.clearWatch(gpsWatch); gpsWatch = null; }
+    }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 });
+  }
+  mdGpsBtn.addEventListener("click", function () { startGps(); });
+  document.getElementById("md-gps-off").addEventListener("click", function () { stopGps(); });
   document.getElementById("md-close").addEventListener("click", function () { mdlg.close(); });
   mdlg.addEventListener("click", function (e) {
     if (e.target === mdlg) { mdlg.close(); return; }

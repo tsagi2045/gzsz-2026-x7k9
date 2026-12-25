@@ -1813,13 +1813,26 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     },
     gzsouth: {
       name: "광저우남역 · G6029",
-      zh: "广州南站",
+      routeTitle: "숙소 → 탑승 순서",
+      zh: "广州南站东出发平台",
+      addr: "广州市番禺区石壁街道 广州南站 东出发平台 (近6/B6检票口)",
       city: "gz",
-      map: "广州南站",
+      map: "广州南站东出发平台",
+      boarding: { label: "열차 번호", ship: "G6029 · 广州南 → 深圳北", when: [["출발","10:48 (36분)"],["개찰구","6/B6 (10:28~)"],["좌석","2호차 14A·B·C"]], ready: ["여권 원본 3개 (종이표 교환 X · 여권이 곧 티켓)", "직원 있는 유인 통로(人工通道) 3번 통과: 입구 · 개찰구 · 출구", "개찰 마감 10:43 (출발 5분 전)"] },
+      about: "중국 고속철은 종이표 없이 여권 번호에 티켓이 자동 연동돼 있어요. 택시로 동쪽 출발 플랫폼에 내리면 B6 개찰구까지 덜 걷고, 입구·개찰구·출구 모두 직원 있는 유인 통로(人工通道)에 여권 원본 3개만 건네면 돼요.",
       story: [["100km를 36분에","광저우남역은 아시아에서 손꼽히게 큰 기차역이에요. 오늘 탈 고속철은 선전북역까지 100km 남짓을 36분쯤에 달려요. 서울에서 천안쯤 되는 거리예요.","gzsouth-4"]],
-      facts: [["이등석","02호차 14A·14B·14C"],["개찰구","6/B6 · 전광판 확인"],["1장","17,329원 · 수수료 포함"]],
-      route: [["10:00","여권 원본으로 실명 확인 후 보안검색을 받아요."],["10:10","전광판에서 G6029 개찰구를 다시 확인해요."],["10:48","광저우남역 출발. 종이표 없이 여권으로 타요."],["11:24","선전북역 도착. 11:40에 택시로 출발해요."]],
-      ops: [["열차를 놓치면","트립닷컴에서 당일 22:00 전에 떠나는 다른 열차로 한 번 무료로 바꾸거나, 여권을 들고 역 창구로 가요."]]
+      facts: [["이등석","02호차 14A·14B·14C"],["개찰구","6/B6 · 전광판 확인"],["1장","17,329원 · 수수료 포함"],["술 반입","미개봉 1인 3L까지 가능"]],
+      route: [["09:15","숙소 체크아웃 후 디디 호출. 목적지는 <b>동쪽 출발 플랫폼(<span class=\"nowrap\" lang=\"zh-CN\">广州南站东出发平台</span>)</b>으로 찍어요(약 40분). B6 개찰구가 동쪽과 가까워 덜 걸어요." + copyChip("广州南站东出发平台", "디디 목적지 복사")],
+        ["10:00","<b>① 역 입구 (1번째 여권):</b> 자동 게이트 말고 <b>직원이 있는 유인 통로(<span class=\"nowrap\" lang=\"zh-CN\">人工通道</span>)</b>에서 <b>여권 원본 3개</b>를 스캔하고, 캐리어·가방 엑스레이 보안검색을 통과해요."],
+        ["10:15","<b>② 전광판 확인 & 대기:</b> 대합실 전광판에서 <b>G6029</b> 개찰구(예정 <b>6/B6</b>)가 안 바뀌었는지 확인하고, 6/B6 앞에서 앉아 쉬며 화장실에 들러요."],
+        ["10:28","<b>③ 개찰 시작 (2번째 여권 · 10:43 마감):</b> <span class=\"nowrap\" lang=\"zh-CN\">正在检票</span>(초록불)가 뜨면 <b>맨 끝 유인 통로(<span class=\"nowrap\" lang=\"zh-CN\">人工通道</span>)</b>에서 <b>여권 원본 3개</b>만 스캔하고 내려가요. 종이표·QR은 안 내도 돼요."],
+        ["10:48","<b>④ 열차 탑승:</b> 에스컬레이터로 승강장에 내려가 바닥·천장 <b>2호차(<span class=\"nowrap\" lang=\"zh-CN\">2车</span>)</b> 위치에서 탑승해요. 자리는 <b>02호차 14A·14B·14C</b>(나란히 3석)예요."],
+        ["11:24","<b>⑤ 선전북역 하차 (3번째 여권):</b> <span class=\"nowrap\" lang=\"zh-CN\">出站</span>(출구) 표지를 따라 나가며 출구에서도 <b>유인 통로(<span class=\"nowrap\" lang=\"zh-CN\">人工通道</span>)</b>에 여권 3개를 스캔해요. 11:40에 택시(디디)를 타고 WESU 숙소로 이동해요."]],
+      ops: [["예약은 어떻게 보여줘요?","<b>종이표 교환이 필요 없어요!</b> 트립닷컴에서 예매할 때 넣은 여권 번호에 전산 티켓이 자동 연결돼 있어서, <b>여권 원본 3개</b>만 유인 통로 직원에게 건네면 바로 조회·통과돼요. 트립닷컴 예약 화면은 혹시 직원이 묻거나 개찰구 확인할 때 참고용으로만 미리 캡처해 두세요."],
+        ["직원에게 보여줄 중국어 (입장·개찰)","您好，我们是韩国游客，买了10:48的G6029去深圳北，请帮我们刷护照进站检票，谢谢！","10:48 선전북행 G6029 예매한 한국 관광객이에요. 여권 스캔 입장·개찰 도와주세요."],
+        ["열차를 놓치면 (무료 변경)","당일 22:00 전 떠나는 다른 열차로 1회 무료 변경(<span class=\"nowrap\" lang=\"zh-CN\">改签</span>)이 돼요. 트립닷컴 앱에서 바꾸거나 역 매표 창구(<span class=\"nowrap\" lang=\"zh-CN\">售票处</span>)에서 여권 3개를 보여 주세요."],
+        ["놓쳤을 때 창구용 중국어","您好，我们错过了10:48的G6029，想用护照免费改签今天下一班去深圳北的列车，3张票。","10:48 G6029를 놓쳤어요. 오늘 다음 선전북행 열차로 3장 무료 변경하고 싶어요."],
+        ["어제 산 술 · 짐 보안검색","어제 산 백주는 <b>미개봉 정품 병 기준 1인 3L</b>(500ml 6병)까지 고속철에 들고 탈 수 있어요. 과도·라이터·압축 스프레이만 가방에 없게 챙겨요."]]
     },
     hotelsz: {
       name: "WESU 서비스 아파트 선전대학점",
@@ -2853,7 +2866,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
   }
   // The boat at a glance: its name to find at the pier, the times and seat, and what to have in hand.
   function boardingHTML(b) {
-    return '<div class="bpass"><p class="bp-ship"><small>배 이름</small><b lang="zh-CN">' + b.ship + '</b></p><dl class="bp-when">' +
+    return '<div class="bpass"><p class="bp-ship"><small>' + (b.label || "배 이름") + '</small><b lang="zh-CN">' + b.ship + '</b></p><dl class="bp-when">' +
       b.when.map(function (w) { return '<div><dt>' + w[0] + '</dt><dd>' + w[1] + '</dd></div>'; }).join("") + '</dl><ul class="bp-ready">' +
       b.ready.map(function (r) { return '<li>' + ICONS.check + '<span>' + r + '</span></li>'; }).join("") + '</ul></div>';
   }
@@ -5560,7 +5573,7 @@ html.film-only dialog.film::backdrop { background: #0c0d11; -webkit-backdrop-fil
     cruise: "성탄 전야 통제 시 해주광장(海珠广场) 하차 후 강변길 도보 8분",
     hotelsz: '1층 건물 안내 데스크(<span class="nowrap" lang="zh-CN">一楼物业前台</span>)에서 8층 821호 직원 호출',
     can: '디디는 P8 주차빌딩 2층(<span class="nowrap" lang="zh-CN">P8停车楼2F</span>) · 호출 화면에 차 번호 입력',
-    gzsouth: "광저우남역 도착 후 여권 원본 실명 확인 · 개찰구 6/B6 전광판 확인"
+    gzsouth: "동쪽 출발 플랫폼(东出发平台)에서 내리면 6/B6 개찰구가 가까워요. 입구·개찰구 모두 유인 통로(人工通道)에서 여권 3개 제시!"
   };
   // A second drop-off for when the road to the first is closed, with the walk from there. Every card opens on the first.
   var TAXI_ALT = { cruise: { name: "海珠广场", addr: "广州市越秀区海珠广场", ko: "해주광장", at: "haizhusq", walk: "부두까지 걷는 길(고덕)" } };
